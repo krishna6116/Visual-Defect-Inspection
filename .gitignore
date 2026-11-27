@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: downloaded archives, unpacked images, cached features (see docs/DATASETS.md).
+# Only data/checksums.sha256 (hashes, not data) is committed.
+data/*
+!data/checksums.sha256
+
+# Model weights and exported models
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Secrets
+.env
+
+# Local reference copies and Claude Code local settings
+docs/*.pdf
+.claude/

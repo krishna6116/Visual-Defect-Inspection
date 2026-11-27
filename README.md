@@ -1,0 +1,24 @@
+# Visual Defect Inspection
+
+An inspector that learns from photos of good parts only, flags defects even when parts arrive at any angle, and decides accept / reject / send to a human with a guaranteed maximum miss rate, running in the browser at $0 serving cost.
+
+**Status: Phase 0 (setup and data).** Work in progress; results will appear here as each phase is verified.
+
+## Data
+
+Three public datasets, all CC BY-NC-SA 4.0 (non-commercial). They are not stored in this repo; see [docs/DATASETS.md](docs/DATASETS.md) for sources, licenses and counts.
+
+- **MVTec AD**: pipeline check (reproduce PatchCore's published score).
+- **MAD-Sim** (PAD benchmark, NeurIPS 2023): rendered toy assemblies seen from many angles; development.
+- **MAD-Real**: real photos of 10 of the toys; opened once, for the final test.
+
+## Run locally
+
+```bash
+python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-lock.txt
+pytest -q
+python -m scripts.download_data      # ~8 GB; checks every archive against data/checksums.sha256
+python -m scripts.verify_phase0      # independent recount and re-hash
+```

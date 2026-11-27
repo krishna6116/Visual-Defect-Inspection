@@ -1,0 +1,41 @@
+{
+  "purpose": "Published facts the Phase 0 data must match. Typed from the sources below (not from our files); scripts/verify_phase0.py compares the recounted data with them. Read 2026-11-27.",
+  "mvtec_ad": {
+    "source": "Bergmann, Fauser, Sattlegger, Steger. MVTec AD - A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection. CVPR 2019. Table 1 (PDF linked from https://www.mvtec.com/company/research/datasets/mvtec-ad).",
+    "license": "CC BY-NC-SA 4.0",
+    "classes": 15,
+    "per_class": {
+      "carpet":     {"train": 280, "test_good": 28, "test_defective": 89,  "defect_groups": 5, "side": 1024},
+      "grid":       {"train": 264, "test_good": 21, "test_defective": 57,  "defect_groups": 5, "side": 1024},
+      "leather":    {"train": 245, "test_good": 32, "test_defective": 92,  "defect_groups": 5, "side": 1024},
+      "tile":       {"train": 230, "test_good": 33, "test_defective": 84,  "defect_groups": 5, "side": 840},
+      "wood":       {"train": 247, "test_good": 19, "test_defective": 60,  "defect_groups": 5, "side": 1024},
+      "bottle":     {"train": 209, "test_good": 20, "test_defective": 63,  "defect_groups": 3, "side": 900},
+      "cable":      {"train": 224, "test_good": 58, "test_defective": 92,  "defect_groups": 8, "side": 1024},
+      "capsule":    {"train": 219, "test_good": 23, "test_defective": 109, "defect_groups": 5, "side": 1000},
+      "hazelnut":   {"train": 391, "test_good": 40, "test_defective": 70,  "defect_groups": 4, "side": 1024},
+      "metal_nut":  {"train": 220, "test_good": 22, "test_defective": 93,  "defect_groups": 4, "side": 700},
+      "pill":       {"train": 267, "test_good": 26, "test_defective": 141, "defect_groups": 7, "side": 800},
+      "screw":      {"train": 320, "test_good": 41, "test_defective": 119, "defect_groups": 5, "side": 1024},
+      "toothbrush": {"train": 60,  "test_good": 12, "test_defective": 30,  "defect_groups": 1, "side": 1024},
+      "transistor": {"train": 213, "test_good": 60, "test_defective": 40,  "defect_groups": 4, "side": 1024},
+      "zipper":     {"train": 240, "test_good": 32, "test_defective": 119, "defect_groups": 7, "side": 1024}
+    },
+    "totals": {"train": 3629, "test_good": 467, "test_defective": 1258, "images": 5354}
+  },
+  "mad_sim": {
+    "source": "Zhou, Li, Jiang, Wang, Zhou, Zhang, Zhao. PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection. NeurIPS 2023 (arXiv:2310.07716), and https://github.com/EricLee0224/PAD (archive 'MAD-Sim Dataset with 20 classes (970MB)').",
+    "license": "CC BY-NC-SA 4.0",
+    "classes": 20,
+    "class_names": ["Gorilla", "Unicorn", "Mallard", "Turtle", "Whale", "Bird", "Owl", "Sabertooth", "Swan", "Sheep",
+                    "Pig", "Zalika", "Pheonix", "Elephant", "Parrot", "Cat", "Scorpion", "Obesobeso", "Bear", "Puppy"],
+    "defect_types": ["Burrs", "Missing", "Stains"],
+    "notes": "The paper and README give no per-class counts; only '4,000+' training views, 'approximately 150-300 anomaly images' per toy and a train:test ratio of 'approximately 2:1'. Those are reported in docs/DATASETS.md, not used as pass marks."
+  },
+  "mad_real": {
+    "source": "https://github.com/EricLee0224/PAD (archive 'MAD-Real Dataset with 10 classes(2.19GB)').",
+    "license": "CC BY-NC-SA 4.0",
+    "classes": 10,
+    "notes": "Which 10 toys, the per-class counts and whether good training photos exist are not stated by the authors; Phase 0 reads them from the archive listing (file names only)."
+  }
+}

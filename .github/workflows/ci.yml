@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  # Unit tests + every verification check that needs no data (the datasets are not redistributed:
+  # non-commercial license, ~8 GB). Data checks run locally: python -m scripts.verify_phase0
+  test:
+    runs-on: ubuntu-24.04  # pinned so a runner upgrade cannot change results
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      # CPU-only PyTorch keeps the install small; same versions as the local .venv
+      - run: pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-lock.txt
+      - run: pytest -q
+      - name: Phase 0 verification (checks that need no data)
+        run: python -m scripts.verify_phase0 --no-data

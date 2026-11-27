@@ -1,0 +1,7 @@
+# SHA-256 of each downloaded archive, and of each unpacked folder (name ending in '/':
+# hash of the sorted 'sha256  relative/path' lines of its files). Written by scripts/download_data.py.
+42b86ac871a212a2d6a76f8393de9cd1ad0f1cdaff931990525f56eea61d7124  MAD-Real.zip
+22bff12030d0d53a0f6b698e5dd93080511afed3e1d135c5aaefcdf87725dd78  MAD-Sim.zip
+05b6cfada8d7f63a6d3b33c1a4684de99083096dd85686397120d098c66ff866  mad_sim/
+ec55a02bbee7c4f8414d1fd4ae6ca74a792f2ac8f7d15d05153cd9a6ba40b2bb  mvtec_ad/
+cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d  mvtec_anomaly_detection.tar.xz

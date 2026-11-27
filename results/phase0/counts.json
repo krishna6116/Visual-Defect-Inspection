@@ -1,0 +1,771 @@
+{
+  "mad_real": {
+    "archive": "MAD-Real.zip",
+    "archive_bytes": 2349365651,
+    "archive_files": 982,
+    "unpacked": false,
+    "classes": {
+      "Bear": {
+        "ground_truth": {
+          "Stains": 24
+        },
+        "test": {
+          "Stains": 24,
+          "good": 5
+        },
+        "train": {
+          "good": 45
+        }
+      },
+      "Bird": {
+        "ground_truth": {
+          "Missing": 22
+        },
+        "test": {
+          "Missing": 22,
+          "good": 5
+        },
+        "train": {
+          "good": 52
+        }
+      },
+      "Elephant": {
+        "ground_truth": {
+          "Missing": 18
+        },
+        "test": {
+          "Missing": 18,
+          "good": 5
+        },
+        "train": {
+          "good": 48
+        }
+      },
+      "Parrot": {
+        "ground_truth": {
+          "Missing": 23
+        },
+        "test": {
+          "Missing": 23,
+          "good": 5
+        },
+        "train": {
+          "good": 49
+        }
+      },
+      "Pig": {
+        "ground_truth": {
+          "Missing": 17
+        },
+        "test": {
+          "Missing": 17,
+          "good": 5
+        },
+        "train": {
+          "good": 58
+        }
+      },
+      "Puppy": {
+        "ground_truth": {
+          "Stains": 20
+        },
+        "test": {
+          "Stains": 20,
+          "good": 5
+        },
+        "train": {
+          "good": 46
+        }
+      },
+      "Scorpion": {
+        "ground_truth": {
+          "Missing": 23
+        },
+        "test": {
+          "Missing": 23,
+          "good": 5
+        },
+        "train": {
+          "good": 51
+        }
+      },
+      "Turtle": {
+        "ground_truth": {
+          "Stains": 21
+        },
+        "test": {
+          "Stains": 21,
+          "good": 5
+        },
+        "train": {
+          "good": 45
+        }
+      },
+      "Unicorn": {
+        "ground_truth": {
+          "Missing": 21
+        },
+        "test": {
+          "Missing": 21,
+          "good": 5
+        },
+        "train": {
+          "good": 48
+        }
+      },
+      "Whale": {
+        "ground_truth": {
+          "Stains": 32
+        },
+        "test": {
+          "Stains": 32,
+          "good": 5
+        },
+        "train": {
+          "good": 48
+        }
+      }
+    },
+    "unmatched_images": 0,
+    "other_files": 0,
+    "unmatched_examples": []
+  },
+  "mad_sim": {
+    "archive": "MAD-Sim.zip",
+    "archive_bytes": 1016999653,
+    "archive_files": 14760,
+    "unpacked": true,
+    "classes": {
+      "01Gorilla": {
+        "ground_truth": {
+          "Burrs": 67,
+          "Missing": 137,
+          "Stains": 35
+        },
+        "test": {
+          "Burrs": 67,
+          "Missing": 137,
+          "Stains": 35,
+          "good": 20
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "02Unicorn": {
+        "ground_truth": {
+          "Burrs": 55,
+          "Missing": 132,
+          "Stains": 35
+        },
+        "test": {
+          "Burrs": 55,
+          "Missing": 132,
+          "Stains": 35,
+          "good": 20
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "03Mallard": {
+        "ground_truth": {
+          "Burrs": 27,
+          "Missing": 157,
+          "Stains": 33
+        },
+        "test": {
+          "Burrs": 27,
+          "Missing": 157,
+          "Stains": 33,
+          "good": 20
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "04Turtle": {
+        "ground_truth": {
+          "Burrs": 32,
+          "Missing": 130,
+          "Stains": 35
+        },
+        "test": {
+          "Burrs": 32,
+          "Missing": 130,
+          "Stains": 35,
+          "good": 20
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "05Whale": {
+        "ground_truth": {
+          "Burrs": 71,
+          "Missing": 127,
+          "Stains": 53
+        },
+        "test": {
+          "Burrs": 71,
+          "Missing": 127,
+          "Stains": 53,
+          "good": 30
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "06Bird": {
+        "ground_truth": {
+          "Burrs": 51,
+          "Missing": 160,
+          "Stains": 40
+        },
+        "test": {
+          "Burrs": 51,
+          "Missing": 160,
+          "Stains": 40,
+          "good": 30
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "07Owl": {
+        "ground_truth": {
+          "Burrs": 41,
+          "Missing": 115,
+          "Stains": 44
+        },
+        "test": {
+          "Burrs": 41,
+          "Missing": 115,
+          "Stains": 44,
+          "good": 30
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "08Sabertooth": {
+        "ground_truth": {
+          "Burrs": 58,
+          "Missing": 136,
+          "Stains": 47
+        },
+        "test": {
+          "Burrs": 58,
+          "Missing": 136,
+          "Stains": 47,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "09Swan": {
+        "ground_truth": {
+          "Burrs": 66,
+          "Missing": 143,
+          "Stains": 41
+        },
+        "test": {
+          "Burrs": 66,
+          "Missing": 143,
+          "Stains": 41,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "10Sheep": {
+        "ground_truth": {
+          "Burrs": 39,
+          "Missing": 150,
+          "Stains": 63
+        },
+        "test": {
+          "Burrs": 39,
+          "Missing": 150,
+          "Stains": 63,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "11Pig": {
+        "ground_truth": {
+          "Burrs": 76,
+          "Missing": 138,
+          "Stains": 70
+        },
+        "test": {
+          "Burrs": 76,
+          "Missing": 138,
+          "Stains": 70,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "12Zalika": {
+        "ground_truth": {
+          "Burrs": 56,
+          "Missing": 130,
+          "Stains": 57
+        },
+        "test": {
+          "Burrs": 56,
+          "Missing": 130,
+          "Stains": 57,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "13Pheonix": {
+        "ground_truth": {
+          "Burrs": 86,
+          "Missing": 150,
+          "Stains": 69
+        },
+        "test": {
+          "Burrs": 86,
+          "Missing": 150,
+          "Stains": 69,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "14Elephant": {
+        "ground_truth": {
+          "Burrs": 72,
+          "Missing": 149,
+          "Stains": 55
+        },
+        "test": {
+          "Burrs": 72,
+          "Missing": 149,
+          "Stains": 55,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "15Parrot": {
+        "ground_truth": {
+          "Burrs": 29,
+          "Missing": 131,
+          "Stains": 42
+        },
+        "test": {
+          "Burrs": 29,
+          "Missing": 131,
+          "Stains": 42,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "16Cat": {
+        "ground_truth": {
+          "Burrs": 98,
+          "Missing": 151,
+          "Stains": 58
+        },
+        "test": {
+          "Burrs": 98,
+          "Missing": 151,
+          "Stains": 58,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "17Scorpion": {
+        "ground_truth": {
+          "Burrs": 61,
+          "Missing": 121,
+          "Stains": 53
+        },
+        "test": {
+          "Burrs": 61,
+          "Missing": 121,
+          "Stains": 53,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "18Obesobeso": {
+        "ground_truth": {
+          "Burrs": 101,
+          "Missing": 123,
+          "Stains": 61
+        },
+        "test": {
+          "Burrs": 101,
+          "Missing": 123,
+          "Stains": 61,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "19Bear": {
+        "ground_truth": {
+          "Burrs": 88,
+          "Missing": 112,
+          "Stains": 59
+        },
+        "test": {
+          "Burrs": 88,
+          "Missing": 112,
+          "Stains": 59,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      },
+      "20Puppy": {
+        "ground_truth": {
+          "Burrs": 63,
+          "Missing": 125,
+          "Stains": 47
+        },
+        "test": {
+          "Burrs": 63,
+          "Missing": 125,
+          "Stains": 47,
+          "good": 36
+        },
+        "train": {
+          "good": 210
+        }
+      }
+    },
+    "unmatched_images": 0,
+    "other_files": 20,
+    "unmatched_examples": []
+  },
+  "mvtec_ad": {
+    "archive": "mvtec_anomaly_detection.tar.xz",
+    "archive_bytes": 5264982680,
+    "archive_files": 6644,
+    "unpacked": true,
+    "classes": {
+      "bottle": {
+        "ground_truth": {
+          "broken_large": 20,
+          "broken_small": 22,
+          "contamination": 21
+        },
+        "test": {
+          "broken_large": 20,
+          "broken_small": 22,
+          "contamination": 21,
+          "good": 20
+        },
+        "train": {
+          "good": 209
+        }
+      },
+      "cable": {
+        "ground_truth": {
+          "bent_wire": 13,
+          "cable_swap": 12,
+          "combined": 11,
+          "cut_inner_insulation": 14,
+          "cut_outer_insulation": 10,
+          "missing_cable": 12,
+          "missing_wire": 10,
+          "poke_insulation": 10
+        },
+        "test": {
+          "bent_wire": 13,
+          "cable_swap": 12,
+          "combined": 11,
+          "cut_inner_insulation": 14,
+          "cut_outer_insulation": 10,
+          "good": 58,
+          "missing_cable": 12,
+          "missing_wire": 10,
+          "poke_insulation": 10
+        },
+        "train": {
+          "good": 224
+        }
+      },
+      "capsule": {
+        "ground_truth": {
+          "crack": 23,
+          "faulty_imprint": 22,
+          "poke": 21,
+          "scratch": 23,
+          "squeeze": 20
+        },
+        "test": {
+          "crack": 23,
+          "faulty_imprint": 22,
+          "good": 23,
+          "poke": 21,
+          "scratch": 23,
+          "squeeze": 20
+        },
+        "train": {
+          "good": 219
+        }
+      },
+      "carpet": {
+        "ground_truth": {
+          "color": 19,
+          "cut": 17,
+          "hole": 17,
+          "metal_contamination": 17,
+          "thread": 19
+        },
+        "test": {
+          "color": 19,
+          "cut": 17,
+          "good": 28,
+          "hole": 17,
+          "metal_contamination": 17,
+          "thread": 19
+        },
+        "train": {
+          "good": 280
+        }
+      },
+      "grid": {
+        "ground_truth": {
+          "bent": 12,
+          "broken": 12,
+          "glue": 11,
+          "metal_contamination": 11,
+          "thread": 11
+        },
+        "test": {
+          "bent": 12,
+          "broken": 12,
+          "glue": 11,
+          "good": 21,
+          "metal_contamination": 11,
+          "thread": 11
+        },
+        "train": {
+          "good": 264
+        }
+      },
+      "hazelnut": {
+        "ground_truth": {
+          "crack": 18,
+          "cut": 17,
+          "hole": 18,
+          "print": 17
+        },
+        "test": {
+          "crack": 18,
+          "cut": 17,
+          "good": 40,
+          "hole": 18,
+          "print": 17
+        },
+        "train": {
+          "good": 391
+        }
+      },
+      "leather": {
+        "ground_truth": {
+          "color": 19,
+          "cut": 19,
+          "fold": 17,
+          "glue": 19,
+          "poke": 18
+        },
+        "test": {
+          "color": 19,
+          "cut": 19,
+          "fold": 17,
+          "glue": 19,
+          "good": 32,
+          "poke": 18
+        },
+        "train": {
+          "good": 245
+        }
+      },
+      "metal_nut": {
+        "ground_truth": {
+          "bent": 25,
+          "color": 22,
+          "flip": 23,
+          "scratch": 23
+        },
+        "test": {
+          "bent": 25,
+          "color": 22,
+          "flip": 23,
+          "good": 22,
+          "scratch": 23
+        },
+        "train": {
+          "good": 220
+        }
+      },
+      "pill": {
+        "ground_truth": {
+          "color": 25,
+          "combined": 17,
+          "contamination": 21,
+          "crack": 26,
+          "faulty_imprint": 19,
+          "pill_type": 9,
+          "scratch": 24
+        },
+        "test": {
+          "color": 25,
+          "combined": 17,
+          "contamination": 21,
+          "crack": 26,
+          "faulty_imprint": 19,
+          "good": 26,
+          "pill_type": 9,
+          "scratch": 24
+        },
+        "train": {
+          "good": 267
+        }
+      },
+      "screw": {
+        "ground_truth": {
+          "manipulated_front": 24,
+          "scratch_head": 24,
+          "scratch_neck": 25,
+          "thread_side": 23,
+          "thread_top": 23
+        },
+        "test": {
+          "good": 41,
+          "manipulated_front": 24,
+          "scratch_head": 24,
+          "scratch_neck": 25,
+          "thread_side": 23,
+          "thread_top": 23
+        },
+        "train": {
+          "good": 320
+        }
+      },
+      "tile": {
+        "ground_truth": {
+          "crack": 17,
+          "glue_strip": 18,
+          "gray_stroke": 16,
+          "oil": 18,
+          "rough": 15
+        },
+        "test": {
+          "crack": 17,
+          "glue_strip": 18,
+          "good": 33,
+          "gray_stroke": 16,
+          "oil": 18,
+          "rough": 15
+        },
+        "train": {
+          "good": 230
+        }
+      },
+      "toothbrush": {
+        "ground_truth": {
+          "defective": 30
+        },
+        "test": {
+          "defective": 30,
+          "good": 12
+        },
+        "train": {
+          "good": 60
+        }
+      },
+      "transistor": {
+        "ground_truth": {
+          "bent_lead": 10,
+          "cut_lead": 10,
+          "damaged_case": 10,
+          "misplaced": 10
+        },
+        "test": {
+          "bent_lead": 10,
+          "cut_lead": 10,
+          "damaged_case": 10,
+          "good": 60,
+          "misplaced": 10
+        },
+        "train": {
+          "good": 213
+        }
+      },
+      "wood": {
+        "ground_truth": {
+          "color": 8,
+          "combined": 11,
+          "hole": 10,
+          "liquid": 10,
+          "scratch": 21
+        },
+        "test": {
+          "color": 8,
+          "combined": 11,
+          "good": 19,
+          "hole": 10,
+          "liquid": 10,
+          "scratch": 21
+        },
+        "train": {
+          "good": 247
+        }
+      },
+      "zipper": {
+        "ground_truth": {
+          "broken_teeth": 19,
+          "combined": 16,
+          "fabric_border": 17,
+          "fabric_interior": 16,
+          "rough": 17,
+          "split_teeth": 18,
+          "squeezed_teeth": 16
+        },
+        "test": {
+          "broken_teeth": 19,
+          "combined": 16,
+          "fabric_border": 17,
+          "fabric_interior": 16,
+          "good": 32,
+          "rough": 17,
+          "split_teeth": 18,
+          "squeezed_teeth": 16
+        },
+        "train": {
+          "good": 240
+        }
+      }
+    },
+    "unmatched_images": 0,
+    "other_files": 32,
+    "unmatched_examples": []
+  }
+}
