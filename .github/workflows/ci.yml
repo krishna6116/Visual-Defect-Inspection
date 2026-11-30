@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-24.04  # pinned so a runner upgrade cannot change results
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # full history: verify_phase1 checks the split was committed before the results
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
@@ -17,3 +19,5 @@ jobs:
       - run: pytest -q
       - name: Phase 0 verification (checks that need no data)
         run: python -m scripts.verify_phase0 --no-data
+      - name: Phase 1 verification (split, read log, summaries, findings doc; no data)
+        run: python -m scripts.verify_phase1 --no-data

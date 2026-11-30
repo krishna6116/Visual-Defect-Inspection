@@ -86,7 +86,7 @@ Notes:
 - Each class folder also has `transforms.json` with the camera pose of every training image (used in Phase 1).
 - The PAD README lists `license` and `readme` files inside each class folder; this archive contains neither, so the license is taken from the README.
 - Train:test is 4,200:5,589 here; the paper says "approximately 2:1". The paper gives no per-class counts, so this table (from the archive) is the reference from now on.
-- The test split stays closed until its phase: Phase 1 looks at training images, poses, counts and mask statistics only.
+- Test images are split 30/20/50 into selection / calibration / test (`prereg/split_madsim.json`, committed before any test image was read). Phases 1-4 read only the selection part, through a guard that logs every read.
 
 ## MAD-Real
 

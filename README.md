@@ -2,7 +2,7 @@
 
 An inspector that learns from photos of good parts only, flags defects even when parts arrive at any angle, and decides accept / reject / send to a human with a guaranteed maximum miss rate, running in the browser at $0 serving cost.
 
-**Status: Phase 0 (setup and data).** Work in progress; results will appear here as each phase is verified.
+**Status: Phase 1 (data exploration) done.** Work in progress; results will appear here as each phase is verified. What makes the data hard: [docs/EDA_FINDINGS.md](docs/EDA_FINDINGS.md).
 
 ## Data
 

@@ -149,7 +149,8 @@ def _notes_mad_sim(c, e):
             "so the license is taken from the README.",
             f"- Train:test is {t['train_good']:,}:{test:,} here; the paper says \"approximately 2:1\". The paper gives no "
             "per-class counts, so this table (from the archive) is the reference from now on.",
-            "- The test split stays closed until its phase: Phase 1 looks at training images, poses, counts and mask statistics only."]
+            "- Test images are split 30/20/50 into selection / calibration / test (`prereg/split_madsim.json`, committed "
+            "before any test image was read). Phases 1-4 read only the selection part, through a guard that logs every read."]
 
 
 def _notes_mad_real(c, e):
