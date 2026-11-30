@@ -1,0 +1,17 @@
+{
+  "purpose": "Phase 1 (EDA) questions and measurement definitions, fixed before any MAD-Sim test image or mask is read.",
+  "data_access": {
+    "mvtec_ad": "all files (Phase 2 reproduces a published benchmark; its test set is not used to choose anything in this project)",
+    "mad_sim": "train/good images, transforms.json, and only the SELECTION part of test/ and ground_truth/ (prereg/split_madsim.json). Every image read goes through vdi.data.GuardedReader, which refuses calibration/test images and logs every read to results/phase1/access_log.csv.gz",
+    "mad_real": "not opened"
+  },
+  "questions": {
+    "Q1_poses": "How do the training camera angles cover the sphere around each toy? Camera position = translation column of transform_matrix; elevation = asin(z / r), azimuth = atan2(y, x). Coverage = angle from each of 20,000 Fibonacci-sphere directions to the nearest training camera: report median, 95th percentile and maximum.",
+    "Q2_test_vs_train_angles": "How far is a test view from every training view? Images reduced to 64 x 64 grayscale (Pillow, bilinear, values / 255). Distance = Euclidean. For each selection test image: distance to the nearest training image of the same toy. Reference: each training image's distance to its nearest OTHER training image of the same toy. Report the ratio of medians.",
+    "Q3_defect_size": "How big are defects? Area = share of mask pixels > 127, over the whole image, per defective selection image; summarised per defect type (median, quartiles, share below 0.1% and 1% of the image). MVTec AD masks summarised the same way per category.",
+    "Q4_balance": "How are images spread over toys, defect types and splits? From counts (results/phase0/counts.json) and the split file; also how many defective calibration images exist, since a miss-rate guarantee at level alpha needs about 1/alpha of them.",
+    "Q5_background": "What do training renders look like? Image size and mode; background colour = most common border pixel; object share = pixels differing from the background colour by more than 10 (0-255) in any channel."
+  },
+  "findings": "3 to 6 numbered statements in docs/EDA_FINDINGS.md, each with its number and figure, generated from results/phase1/ and asserted by scripts/report_phase1.py.",
+  "verification": "scripts/verify_phase1.py recomputes counts with os.listdir, image sizes from PNG headers, poses with the math module, mask areas with Pillow (the main code uses torchvision's decoder), nearest-training distances with NumPy brute force on a sample, rebuilds the split from its seed, checks the access log and that the split was committed before the first Phase 1 results."
+}
