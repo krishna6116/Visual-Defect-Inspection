@@ -21,3 +21,5 @@ jobs:
         run: python -m scripts.verify_phase0 --no-data
       - name: Phase 1 verification (split, read log, summaries, findings doc; no data)
         run: python -m scripts.verify_phase1 --no-data
+      - name: Phase 2 verification (rank-formula AUROC, pass rule, commit order, doc; no data)
+        run: python -m scripts.verify_phase2 --no-data

@@ -1,0 +1,100 @@
+{
+  "machine": {
+    "cpu": "Intel Core Ultra 5 322 (6 cores)",
+    "threads": 1,
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu"
+  },
+  "categories": {
+    "bottle": {
+      "seconds_per_image_features": 0.326171875,
+      "seconds_coreset": 64.84375,
+      "seconds_per_image_scoring": 0.2635542168674699,
+      "identical_to_first_run": true
+    },
+    "cable": {
+      "seconds_per_image_features": 0.333984375,
+      "seconds_coreset": 64.5,
+      "seconds_per_image_scoring": 0.2621875,
+      "identical_to_first_run": true
+    },
+    "capsule": {
+      "seconds_per_image_features": 0.328125,
+      "seconds_coreset": 59.125,
+      "seconds_per_image_scoring": 0.25627367424242425,
+      "identical_to_first_run": true
+    },
+    "carpet": {
+      "seconds_per_image_features": 0.326171875,
+      "seconds_coreset": 105.4375,
+      "seconds_per_image_scoring": 0.3334668803418803,
+      "identical_to_first_run": true
+    },
+    "grid": {
+      "seconds_per_image_features": 0.3271484375,
+      "seconds_coreset": 85.875,
+      "seconds_per_image_scoring": 0.3094951923076923,
+      "identical_to_first_run": true
+    },
+    "hazelnut": {
+      "seconds_per_image_features": 0.3232421875,
+      "seconds_coreset": 231.5,
+      "seconds_per_image_scoring": 0.7271306818181819,
+      "identical_to_first_run": true
+    },
+    "leather": {
+      "seconds_per_image_features": 0.44140625,
+      "seconds_coreset": 159.734375,
+      "seconds_per_image_scoring": 0.4537550403225806,
+      "identical_to_first_run": true
+    },
+    "metal_nut": {
+      "seconds_per_image_features": 0.447265625,
+      "seconds_coreset": 118.734375,
+      "seconds_per_image_scoring": 0.4081521739130435,
+      "identical_to_first_run": true
+    },
+    "pill": {
+      "seconds_per_image_features": 0.447265625,
+      "seconds_coreset": 98.53125,
+      "seconds_per_image_scoring": 0.3157747005988024,
+      "identical_to_first_run": true
+    },
+    "screw": {
+      "seconds_per_image_features": 0.3251953125,
+      "seconds_coreset": 125.453125,
+      "seconds_per_image_scoring": 0.3875,
+      "identical_to_first_run": true
+    },
+    "tile": {
+      "seconds_per_image_features": 0.4423828125,
+      "seconds_coreset": 123.015625,
+      "seconds_per_image_scoring": 0.41786858974358976,
+      "identical_to_first_run": true
+    },
+    "toothbrush": {
+      "seconds_per_image_features": 0.44140625,
+      "seconds_coreset": 7.75,
+      "seconds_per_image_scoring": 0.1056547619047619,
+      "identical_to_first_run": true
+    },
+    "transistor": {
+      "seconds_per_image_features": 0.4375,
+      "seconds_coreset": 89.671875,
+      "seconds_per_image_scoring": 0.38484375,
+      "identical_to_first_run": true
+    },
+    "wood": {
+      "seconds_per_image_features": 0.4384765625,
+      "seconds_coreset": 124.078125,
+      "seconds_per_image_scoring": 0.45154272151898733,
+      "identical_to_first_run": true
+    },
+    "zipper": {
+      "seconds_per_image_features": 0.4453125,
+      "seconds_coreset": 117.09375,
+      "seconds_per_image_scoring": 0.37448261589403975,
+      "identical_to_first_run": true
+    }
+  }
+}

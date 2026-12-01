@@ -59,3 +59,31 @@ Problems met: Windows blocked a torch DLL once ("Application Control policy"); a
 | Balance and calibration size | A 1% guarantee needs about 99 defective calibration images | 988 overall, at least 39 per toy | Pooled 1% guarantee; report per defect type |
 | Render check | Know what else the model sees | White background, toy fills 18% | Cropping is cheap on renders; real photos differ |
 | `verify_phase1.py` | A second route catches bugs | 11/11, planted errors caught | Phase 2's verifier follows the pattern |
+
+## 2026-12-01 - Phase 2: reproduce PatchCore on MVTec AD
+
+**Concept: how PatchCore works.** A network pretrained on ImageNet (WideResNet-50) turns every small patch of a good image into 1,024 numbers. All of them go into a memory bank; a greedy coreset keeps a well-spread 10% so search stays fast. A test patch's score is its distance to the nearest stored vector: far means "never seen anything like this". The heatmap is the patch scores; the image score is the highest one.
+
+**Why reproduce before anything new.** MVTec AD has published PatchCore scores, so it is an answer key. If our code matches it, a later low score on the toys means "angles are hard", not "my code is broken".
+
+What we did and why:
+
+- **Read the paper and the authors' code, then pre-registered.** Targets came from the paper's supplement tables (PatchCore-10%: image AUROC 99.0, pixel AUROC 98.1, PRO 93.5); settings the paper leaves open came from the authors' released command. Targets, settings and the 1-point tolerance were committed (53b2cdf) before any score existed.
+- **Wrote it ourselves**: feature extraction (`vdi/features.py`), coreset and scoring (`vdi/patchcore.py`), metrics (`vdi/metrics.py`). Unit tests used hand-worked cases; one of my own hand calculations was wrong (PRO interpolation), the code was right, and the test was corrected.
+- **Planted defect.** A plain texture with one bright blob must produce a heatmap peaking on the blob. It did, before any real data was scored.
+- **Two categories first.** Bottle and screw matched the paper and their heatmaps sat on the defects, so nothing was changed before the full run.
+- **Result: PASS.** Mean image AUROC 99.02 against 99.0; pixel AUROC 98.14 against 98.1; PRO 92.92 against 93.5. No category was more than 2 points off.
+- **A PRO puzzle, explained.** Tile's PRO was 5.7 points low. Resizing the masks the way the authors' code does (bilinear, then keeping only pixels exactly 1) shrinks every defect to its interior and raises PRO; with that convention tile is 91.7 and the mean is 93.28. PRO depends on evaluation details, so it is reported with that caveat.
+- **Timing, honestly.** The laptop went into standby on battery during the run, which inflated wall-clock times. A second timing pass measured CPU time instead and reproduced every coreset and score exactly: about 71 CPU minutes for all 15 categories.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Copy the paper's targets and settings into `prereg/` first | A tolerance chosen after seeing the score proves nothing | The paper leaves some values open; the authors' code fills them | Phase 3 criteria are written the same way, before any MAD-Sim score |
+| Write PatchCore ourselves | Writing it teaches it; matching the paper proves it right | Image AUROC 99.02 vs 99.0 | PatchCore is now the trusted baseline B1 for the toys |
+| Hand-worked metric tests and a planted defect | A metric bug would silently shift every later number | My own hand calculation can be wrong; tests must be checked too | Every new metric gets a hand-worked test first |
+| Two categories first, heatmaps by eye | Catch a broken pipeline cheaply | Heatmaps sat on defects; one false alarm was a dust speck | No settings changed after seeing scores |
+| PRO sensitivity check | Explain the tile gap instead of hiding it | Mask resizing alone moves PRO by up to 10 points | Phase 3 fixes the mask rule in advance and reports PRO with its caveat |
+| Timing pass in CPU time | Standby made wall-clock times meaningless | About 71 CPU minutes; coreset time grows with the square of the training set | MAD-Sim (210 views per toy) costs about one MVTec category per toy; keep the laptop plugged in |
+| `verify_phase2.py` | A second route catches bugs | Rank-formula AUROC, float64 distances and a threshold-grid PRO agree | Phase 3 reuses the independent AUROC for its baselines |

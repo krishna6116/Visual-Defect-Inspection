@@ -1,0 +1,66 @@
+{
+  "bottle": {
+    "pro_authors_mask_convention": 95.25856682760708,
+    "pixel_auroc_authors_mask_convention": 98.55333295553798
+  },
+  "cable": {
+    "pro_authors_mask_convention": 92.98541653905994,
+    "pixel_auroc_authors_mask_convention": 98.45166892034632
+  },
+  "capsule": {
+    "pro_authors_mask_convention": 93.32999026223136,
+    "pixel_auroc_authors_mask_convention": 98.95462327454551
+  },
+  "carpet": {
+    "pro_authors_mask_convention": 95.38237155913147,
+    "pixel_auroc_authors_mask_convention": 99.08402471266942
+  },
+  "grid": {
+    "pro_authors_mask_convention": 94.66714555497813,
+    "pixel_auroc_authors_mask_convention": 98.81290889556675
+  },
+  "hazelnut": {
+    "pro_authors_mask_convention": 89.98584005268509,
+    "pixel_auroc_authors_mask_convention": 98.66592398544573
+  },
+  "leather": {
+    "pro_authors_mask_convention": 97.05674490462862,
+    "pixel_auroc_authors_mask_convention": 99.29574798307632
+  },
+  "metal_nut": {
+    "pro_authors_mask_convention": 92.82764759917094,
+    "pixel_auroc_authors_mask_convention": 98.54127399532896
+  },
+  "pill": {
+    "pro_authors_mask_convention": 94.41361996197921,
+    "pixel_auroc_authors_mask_convention": 97.69584989283348
+  },
+  "screw": {
+    "pro_authors_mask_convention": 96.105138201066,
+    "pixel_auroc_authors_mask_convention": 99.46839580650918
+  },
+  "tile": {
+    "pro_authors_mask_convention": 91.73283095672713,
+    "pixel_auroc_authors_mask_convention": 95.76175240824914
+  },
+  "toothbrush": {
+    "pro_authors_mask_convention": 93.17275197078405,
+    "pixel_auroc_authors_mask_convention": 98.61933442397746
+  },
+  "transistor": {
+    "pro_authors_mask_convention": 90.1193679583807,
+    "pixel_auroc_authors_mask_convention": 96.0822047503295
+  },
+  "wood": {
+    "pro_authors_mask_convention": 86.50621409683272,
+    "pixel_auroc_authors_mask_convention": 95.36493970635324
+  },
+  "zipper": {
+    "pro_authors_mask_convention": 95.70442475335842,
+    "pixel_auroc_authors_mask_convention": 98.87358159155191
+  },
+  "_mean": {
+    "pro_authors_mask_convention": 93.28320474657471,
+    "pixel_auroc_authors_mask_convention": 98.1483708868214
+  }
+}

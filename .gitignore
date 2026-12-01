@@ -22,3 +22,7 @@ data/*
 # Local reference copies and Claude Code local settings
 docs/*.pdf
 .claude/
+
+# Phase 2 timing pass log
+results/phase2/_retime.log
+results/phase2/_verify.log
