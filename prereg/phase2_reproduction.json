@@ -1,0 +1,49 @@
+{
+  "purpose": "Phase 2: our own PatchCore must reproduce the paper's MVTec AD scores. Fixed before any score was computed.",
+  "source": {
+    "paper": "Roth, Pemula, Zepeda, Schoelkopf, Brox, Gehler. Towards Total Recall in Industrial Anomaly Detection. CVPR 2022. arXiv:2106.08265v2 (read as HTML, https://arxiv.org/html/2106.08265v2, on 2026-12-01).",
+    "code": "https://github.com/amazon-science/patchcore-inspection (README, src/patchcore/patchcore.py, common.py, sampler.py, datasets/mvtec.py, bin/run_patchcore.py; read 2026-12-01). Where the paper leaves a value open, the README's MVTec command is followed: IM224_WR50_L2-3_P01_D1024-1024_PS-3_AN-1_S0.",
+    "tables": "Supplement Table S1 (image AUROC), S2 (pixel AUROC), S3 (PRO); rows in the order PatchCore-25%, -10%, -1%, confirmed by the class averages in main-text Tables 1-3."
+  },
+  "target_variant": "PatchCore-10%",
+  "targets_percent": {
+    "categories": ["bottle", "cable", "capsule", "carpet", "grid", "hazelnut", "leather", "metal_nut", "pill", "screw", "tile", "toothbrush", "transistor", "wood", "zipper"],
+    "image_auroc": {"mean": 99.0, "bottle": 100, "cable": 99.4, "capsule": 97.8, "carpet": 98.7, "grid": 97.9, "hazelnut": 100, "leather": 100, "metal_nut": 100, "pill": 96.0, "screw": 97.0, "tile": 98.9, "toothbrush": 99.7, "transistor": 100, "wood": 99.0, "zipper": 99.5},
+    "pixel_auroc": {"mean": 98.1, "bottle": 98.6, "cable": 98.5, "capsule": 98.9, "carpet": 99.1, "grid": 98.7, "hazelnut": 98.7, "leather": 99.3, "metal_nut": 98.4, "pill": 97.6, "screw": 99.4, "tile": 95.9, "toothbrush": 98.7, "transistor": 96.4, "wood": 95.1, "zipper": 98.9},
+    "pro": {"mean": 93.5, "bottle": 96.1, "cable": 92.6, "capsule": 95.5, "carpet": 96.6, "grid": 95.9, "hazelnut": 93.9, "leather": 98.9, "metal_nut": 91.3, "pill": 94.1, "screw": 97.9, "tile": 87.4, "toothbrush": 91.4, "transistor": 83.5, "wood": 89.6, "zipper": 97.1}
+  },
+  "other_variants_for_reference": {
+    "PatchCore-25%": {"image_auroc_mean": 99.1, "pixel_auroc_mean": 98.1, "pro_mean": 93.4},
+    "PatchCore-1%": {"image_auroc_mean": 99.0, "pixel_auroc_mean": 98.0, "pro_mean": 93.1}
+  },
+  "settings": {
+    "backbone": "torchvision wide_resnet50_2, IMAGENET1K_V1 weights (wide_resnet50_2-95faca4d.pth)",
+    "layers": ["layer2", "layer3"],
+    "image": "PIL RGB -> Resize(256) -> CenterCrop(224) -> ImageNet mean/std normalisation",
+    "neighbourhood": "3 x 3 unfold, stride 1, zero padding 1; layer3 upsampled bilinearly to the 28 x 28 layer2 grid",
+    "embedding": "each layer adaptive-average-pooled to 1024, stacked, pooled to 1024 (D1024-1024)",
+    "coreset": "approximate greedy, 10% of training patches, random projection to 128 dims (torch.nn.Linear default init), start from mean distance to 10 random patches, seed 0",
+    "scoring": "Euclidean distance to the nearest coreset vector (1 neighbour); image score = maximum patch score",
+    "heatmap": "28 x 28 patch scores, bilinear to 224 x 224, Gaussian smoothing sigma 4",
+    "evaluation_frame": "masks resized to 256 (nearest), centre-cropped to 224, defect = value > 0; metrics computed in this 224 x 224 frame, as the authors' code evaluates the cropped frame",
+    "threads": "torch.set_num_threads(1) for exact repeatability",
+    "seeds": {"coreset": 0}
+  },
+  "known_deviations_from_paper": [
+    "Nearest-neighbour reweighting (paper Eq. 7, b neighbours) is not applied: the authors' released command uses 1 neighbour (--anomaly_scorer_num_nn 1) and no reweighting.",
+    "PRO is our own implementation of the MVTec AD definition (8-connected regions, integrate to FPR 0.3, divide by 0.3); the authors' released code does not compute PRO.",
+    "Exact nearest-neighbour search in PyTorch instead of FAISS (FAISS on GPU finds exact neighbours too for the flat index the code uses)."
+  ],
+  "pass_rule": {
+    "primary": "Mean image AUROC over the 15 categories within 1.0 percentage point of 99.0.",
+    "secondary": "Mean pixel AUROC within 1.0 point of 98.1; mean PRO within 2.0 points of 93.5 (wider: PRO depends on implementation details the paper does not state).",
+    "per_category": "Any category whose image AUROC differs from the paper by more than 2.0 points is flagged and its cause investigated and written down; flags do not change pass/fail.",
+    "if_fail": "Find and document the cause before Phase 3 (resizing and cropping, layers, normalisation, coreset). A fix is applied to all 15 categories and the full run repeated; both runs are reported."
+  },
+  "procedure": [
+    "Unit tests for the metrics on hand-worked cases, and a planted-defect test (a bright blob must be the heatmap's peak), before any MVTec score.",
+    "Run bottle and screw first and look at the heatmaps by eye; settings may only change if a bug is found (written down as a deviation), never to raise a score.",
+    "Run all 15 categories; cache features in data/features/ (git-ignored); record seconds per image on this CPU (Intel Core Ultra 5 322, 6 cores, 1 thread used)."
+  ],
+  "verification": "scripts/verify_phase2.py recomputes image AUROC with a rank formula written from scratch (not scikit-learn) and nearest-neighbour distances with brute-force NumPy (not PyTorch) for a sample, checks both match the main code, and checks the means against this file's tolerance."
+}
