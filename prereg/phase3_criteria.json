@@ -1,0 +1,74 @@
+{
+  "purpose": "Every rule for Phases 3-7, committed before any MAD-Sim score was computed. Later phases may add detail only through a dated addendum committed before the data it governs is opened; nothing here is changed after results are seen.",
+  "written": "2026-12-03",
+
+  "data": {
+    "split": "prereg/split_madsim.json (committed dfa8914, Phase 1): MAD-Sim test images per toy and folder, 30% selection / 20% calibration / 50% test, seed 20261130.",
+    "use": {
+      "selection": "Phase 3 baselines; Phase 4 tuning and candidate comparison.",
+      "calibration": "Phase 5 thresholds only.",
+      "test": "Opened once, at the end of Phase 5, for the confirmatory comparison and the decision layer.",
+      "mad_real": "Opened once, in Phase 6."
+    },
+    "training": "All 210 good training views of each toy build that toy's memory bank. Training views never appear in any evaluation."
+  },
+
+  "evaluation": {
+    "image_frame": "As reproduced in Phase 2: PIL RGB, Resize(256), CenterCrop(224), ImageNet normalisation. One memory bank per toy.",
+    "mask_rule": "Masks resized to 256 with nearest neighbour, centre-cropped to 224, defect = value > 0 (the Phase 2 rule).",
+    "empty_masks": "A defective image whose mask has no defect pixel in the 224 x 224 frame (all-black mask, or defect fully outside the crop) counts as defective for image-level metrics and is left out of pixel AUROC and PRO.",
+    "primary_metric": "Mean over the 20 toys of per-toy image AUROC (each toy: its good test images against all its defective test images).",
+    "secondary_metrics": ["Mean over toys of per-toy pixel AUROC", "Mean over toys of per-toy PRO (FPR limit 0.3)", "Per defect type: mean over toys of image AUROC of that type against the toy's good images"],
+    "auroc_code": "vdi/metrics.py; verifiers recompute with the independent rank formula from scripts/verify_phase2.py."
+  },
+
+  "baselines_phase3": {
+    "B0_naive": "Each test image vs its most similar training view: both in the 224 frame, converted to grayscale; the most similar view is the nearest by Euclidean distance at 64 x 64; anomaly map = absolute grayscale difference at 224 x 224, Gaussian smoothing sigma 4; image score = maximum of the map.",
+    "B1_patchcore": "PatchCore-10% exactly as reproduced in Phase 2 (vdi/features.py, vdi/patchcore.py, seed 0, 1 thread).",
+    "sanity_check": "B1's mean image AUROC is compared with the MAD authors' PatchCore result on MAD-Sim, 78.5% image AUROC and 74.7% pixel AUROC (https://github.com/EricLee0224/PAD README, Section 3.4, read 2026-12-03). Their split, resolution and settings differ, so a gap of a few points is expected. A gap over 10 points is investigated as a possible bug before Phase 4.",
+    "false_alarm_analysis": "Descriptive, on good selection images: Spearman correlation between B1's within-toy rank of image score and the Phase 1 distance to the nearest training view (results/phase1/test_nearest_train.csv); and the share of the 20% highest-scoring good images whose nearest training view has azimuth between 80 and 120 degrees (the camera gap) against that share among all good images."
+  },
+
+  "phase4": {
+    "reference": "B1 (PatchCore-10%).",
+    "candidates": {
+      "C1_dinov2": {"idea": "DINOv2 ViT-S/14 (official weights) patch tokens from the last block, 3 x 3 neighbourhood average, same coreset (10%) and 1-NN scoring as B1.", "grid": {"input_size": [224, 448]}},
+      "C2_rotation": {"idea": "Memory bank also holds features of training views rotated in the image plane (and optionally flipped); the coreset keeps the same number of vectors as B1 so only the bank's content changes.", "grid": {"augmentations": ["rot 0/90/180/270", "rot 0/90/180/270 + horizontal flip"]}},
+      "C3_angle_matched": {"idea": "For each test image retrieve the k training views most similar overall (cosine similarity of mean-pooled B1 patch features) and score each test patch against the full patch features of only those k views (no coreset).", "grid": {"k": [5, 10, 20]}},
+      "C4_combination": {"idea": "C1 (at its chosen input size) combined with whichever of C2 or C3 has the higher selection-split primary metric, at its chosen setting.", "grid": {}}
+    },
+    "tuning": "Each candidate's grid value is chosen by the primary metric on the selection split. Nothing outside the declared grids is tuned.",
+    "comparison": "Each tuned candidate vs B1 on the selection split: difference in the primary metric; paired bootstrap, 5,000 resamples, seed 0, resampling good and defective images separately within each toy; one-sided p-value = share of resamples with difference <= 0. Holm correction over the 4 candidates at family-wise alpha 0.05. Also report the 95% percentile interval.",
+    "decision_rule": "Among candidates with Holm-adjusted p < 0.05 and median scoring time at most 2.0 seconds per image (1 thread, this laptop), the one with the largest point estimate wins. If none qualifies, PatchCore (B1) is kept, and that is the finding.",
+    "practicality_limit_seconds_per_image": 2.0,
+    "freeze": "The chosen model's settings, seed and memory banks are frozen with SHA-256 checksums in models/frozen_phase4.json before Phase 5 opens the calibration split."
+  },
+
+  "phase5": {
+    "scores_to_one_scale": "Each toy's image scores are standardised with the mean and standard deviation of held-out good training-view scores (5-fold over training views: each fold scored against a bank built from the other four). The exact procedure is fixed in a Phase 5 addendum before the calibration split is read.",
+    "miss_rate_target_alpha": 0.01,
+    "alpha_feasibility": "Conformal control at 1% needs about 99 defective calibration images; the calibration split has 988 (Phase 1). The guarantee is pooled over toys and defect types, not per toy.",
+    "low_threshold": "Conformal risk control (Angelopoulos et al., 2022) for the false-negative rate on calibration defective images: the largest threshold t with (n * FNR_hat(t) + 1) / (n + 1) <= alpha, where n is the number of defective calibration images and FNR_hat(t) the share of them scoring below t. Parts scoring below t are accepted.",
+    "high_threshold": "Parts scoring at or above the high threshold are rejected; parts between the two go to a human. The high threshold is the smallest value at or above the low threshold for which the expected review share is at most the capacity.",
+    "reviewer_capacity": 0.10,
+    "deployment_mix_assumption": "Shares (review share, scrap, misses per 1,000 parts) are computed for a production line with 5% defective parts, by reweighting good and defective images. ASSUMPTION, not from data: MAD-Sim's test split is about 88% defective, which no real line is.",
+    "cost_model": "vdi/decide.py: cost of a missed defect, of scrapping a good part and of one human review, each tagged as an assumption, with a sensitivity table. Policies compared: one threshold with no human, every part checked by a human, and the three-way rule.",
+    "coverage_simulation": "Before the test split is opened: 1,000 random re-splits of selection + calibration defective images; the achieved miss rate must be at most alpha in about the promised share of runs.",
+    "test_split_report": "Opened once: (a) frozen Phase 4 model vs B1, primary metric, paired bootstrap as in Phase 4 (single comparison, one-sided alpha 0.05); (b) achieved miss rate vs alpha with a Clopper-Pearson 95% interval; (c) review share at the 5% mix; (d) cost per 1,000 parts for the three policies with bootstrap intervals. Reported whatever the outcome."
+  },
+
+  "phase6": {
+    "model": "The frozen Phase 4 model with memory banks built from MAD-Sim renders of the 10 MAD-Real toys, and the Phase 5 thresholds, unchanged.",
+    "data": "All MAD-Real test images (50 good, 221 defective: Missing 124, Stains 97; no Burrs), unpacked once after the unpack is logged in a committed file.",
+    "metrics": ["Pooled image AUROC over all MAD-Real test images on the Phase 5 standardised scale (primary; per-toy AUROC rests on 5 good images per toy and is reported only descriptively)", "Mean per-toy pixel AUROC and PRO", "Achieved miss rate vs alpha with a Clopper-Pearson 95% interval", "Review share and scrap share at the 5% mix", "Per toy and per defect type"],
+    "guarantee_holds_if": "A one-sided exact binomial test of 'miss rate <= alpha' on the 221 defective images is not rejected at 0.05. If it is rejected, the guarantee is reported as broken on real photos.",
+    "reference_run": "Pre-registered: Phase 0 found 490 good real training photos, so a second bank is built from them (same model and settings; thresholds recalibrated on nothing: the reference run reports AUROC only). It shows how much of the gap is the render-to-photo difference.",
+    "drift_check": "Stretch: two-sample Kolmogorov-Smirnov test of MAD-Real good scores against MAD-Sim calibration good scores (standardised scale), alpha 0.01.",
+    "after": "Anything tried after the Phase 6 result is labelled post hoc."
+  },
+
+  "phase7": {
+    "int8_rule": "On the calibration split, if INT8 changes more than 1% of accept / reject / review decisions compared with the float model, or lowers the primary metric by more than 0.5 points, the demo ships the float model and the write-up says why.",
+    "float_tolerance": "ONNX float vs PyTorch: largest absolute difference in patch scores at most 1e-3 on 50 images."
+  }
+}
