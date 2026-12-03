@@ -87,3 +87,30 @@ What we did and why:
 | PRO sensitivity check | Explain the tile gap instead of hiding it | Mask resizing alone moves PRO by up to 10 points | Phase 3 fixes the mask rule in advance and reports PRO with its caveat |
 | Timing pass in CPU time | Standby made wall-clock times meaningless | About 71 CPU minutes; coreset time grows with the square of the training set | MAD-Sim (210 views per toy) costs about one MVTec category per toy; keep the laptop plugged in |
 | `verify_phase2.py` | A second route catches bugs | Rank-formula AUROC, float64 distances and a threshold-grid PRO agree | Phase 3 reuses the independent AUROC for its baselines |
+
+## 2026-12-03 - Phase 3: baselines on MAD-Sim and pre-registration
+
+**Concept: fix the rules before you see results.** If the metric, the comparison or the pass mark is chosen after seeing scores, any result can be argued for. So every rule for Phases 3-7 went into `prereg/phase3_criteria.json` and was committed (6b6c8ef) before the first toy was scored.
+
+What we did and why:
+
+- **Rules for the rest of the project.** Primary metric (mean over toys of per-toy image AUROC); the four Phase 4 candidates and their small tuning grids; the comparison (paired bootstrap within toys, Holm over four); a practicality limit (2 seconds per image); Phase 5's 1% miss-rate target and 10% review capacity (at an assumed 5% defect mix, labelled as an assumption); the Phase 6 final-test protocol; the Phase 7 INT8 rule.
+- **A quick crop check first.** Our 224-pixel centre crop cuts some defects; on the selection split only 22 of 1,478 masks lost pixels, so B1 could stay exactly as reproduced.
+- **B0, a naive floor:** 51.6%, no better than guessing. Comparing whole images pixel by pixel measures the viewing angle, not defects.
+- **B1, PatchCore as reproduced:** 77.5% (95% interval 74.2 to 80.6), against 99% on MVTec AD. The MAD authors report 78.5%; our gap (-1.0) is inside the 10-point bug limit.
+- **Hardest defects:** Burrs (71.4) and Missing (75.8); Stains are easy (90.4). My early read from two toys said Missing was hardest; the full set changed that, and the report text now follows the data.
+- **False alarms and the camera gap:** no link (Spearman 0.04). The heatmaps explain why: a good toy at a new angle glows along its whole outline, so the problem is everywhere, not only in the 40-degree gap.
+- **A verifier failure, and the fix.** The pixel-metric check failed by 0.26 points. The cause was my storage shortcut: heatmaps saved at half precision (float16) round B0's small difference values into ties. The stored results were right (computed at full precision). The heatmaps were re-saved in float32 (B1 from saved patch scores, B0 rerun with identical scores), and the check was *tightened* to an exact match rather than loosened. Lesson: never loosen a check to make it pass; find out why it fails.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Commit all rules for Phases 3-7 first | Rules chosen after seeing scores prove nothing | It forced concrete numbers (1%, 10%, 5% mix, 2 s) | Phase 4 tunes only inside its grids |
+| Crop check | The crop could silently remove defects | 22 of 1,478 masks lose pixels; 1 fully | B1 stays as reproduced; fully cut masks leave pixel metrics |
+| B0 naive | Is a smart method needed? | Guessing level | Whole-image comparison is out |
+| B1 PatchCore | The method to beat | 77.5% vs 99% on MVTec | Reference for every candidate |
+| Sanity check vs the MAD authors | A big gap means a bug | -1.0 points; same toy ranking | Proceed to Phase 4 |
+| Per defect type | Means hide hard cases | Burrs and Missing are hard | Report candidates per type |
+| False alarms vs the camera gap | Test the Phase 1 idea | No link; whole outlines glow | Fixes must act on patches (C1-C3) |
+| `verify_phase3.py` | Second route | It caught my float16 shortcut; fixed by saving float32 and tightening the check | Save evaluation arrays at full precision |

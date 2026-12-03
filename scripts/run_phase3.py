@@ -95,8 +95,8 @@ def run_toy(toy, split, reader, backbone) -> dict:
 
     np.save(d / "b1_patch_scores_selection.npy", patch.numpy())
     np.save(d / "b1_coreset_index.npy", b1.coreset_index)
-    np.save(d / "b1_maps_selection.npy", maps1.astype(np.float16))
-    np.save(d / "b0_maps_selection.npy", maps0.astype(np.float16))
+    np.save(d / "b1_maps_selection.npy", maps1.astype(np.float32))
+    np.save(d / "b0_maps_selection.npy", maps0.astype(np.float32))  # float16 rounds B0 into ties
 
     with open(OUT / f"scores_{toy}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")

@@ -1,0 +1,5 @@
+{
+  "source": "https://github.com/EricLee0224/PAD README, Section 3.4 'Anomaly Detection and Localization Results (Pixel/Image-AUROC)', PatchCore column, read 2026-12-03. Values printed as pixel/image; split, resolution and settings differ from ours (they use the whole MAD-Sim test set).",
+  "image_auroc": {"01Gorilla": 66.8, "02Unicorn": 92.4, "03Mallard": 59.3, "04Turtle": 87.0, "05Whale": 86.0, "06Bird": 82.9, "07Owl": 72.9, "08Sabertooth": 76.6, "09Swan": 75.2, "10Sheep": 89.4, "11Pig": 85.7, "12Zalika": 68.2, "13Pheonix": 71.4, "14Elephant": 78.6, "15Parrot": 78.0, "16Cat": 78.7, "17Scorpion": 82.1, "18Obesobeso": 89.5, "19Bear": 84.2, "20Puppy": 65.6, "mean": 78.5},
+  "pixel_auroc": {"01Gorilla": 88.4, "02Unicorn": 58.9, "03Mallard": 66.1, "04Turtle": 77.5, "05Whale": 60.9, "06Bird": 88.6, "07Owl": 86.3, "08Sabertooth": 69.4, "09Swan": 73.5, "10Sheep": 79.9, "11Pig": 83.5, "12Zalika": 64.9, "13Pheonix": 62.4, "14Elephant": 56.2, "15Parrot": 70.7, "16Cat": 85.6, "17Scorpion": 79.9, "18Obesobeso": 91.9, "19Bear": 79.5, "20Puppy": 73.3, "mean": 74.7}
+}

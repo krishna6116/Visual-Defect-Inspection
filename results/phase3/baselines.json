@@ -1,0 +1,83 @@
+{
+  "toys": 20,
+  "n_selection_images": 1676,
+  "n_defective_without_pixels": 5,
+  "summary": {
+    "B0": {
+      "image_auroc": 51.59080300539106,
+      "pixel_auroc": 85.56482053006856,
+      "pro": 59.31017316799864,
+      "image_auroc_Burrs": 46.27970584772032,
+      "image_auroc_Missing": 55.248814786187424,
+      "image_auroc_Stains": 47.85274741669865
+    },
+    "B1": {
+      "image_auroc": 77.47874125843883,
+      "pixel_auroc": 92.26741351683354,
+      "pro": 82.92545696444215,
+      "image_auroc_Burrs": 71.44226650247515,
+      "image_auroc_Missing": 75.80505805476866,
+      "image_auroc_Stains": 90.44471864421556
+    }
+  },
+  "primary_bootstrap_B0_vs_B1": {
+    "a": 0.5159080300539105,
+    "b": 0.7747874125843884,
+    "diff": 0.25887938253047793,
+    "a_ci95": [
+      0.47033065803120244,
+      0.5610535741074418
+    ],
+    "b_ci95": [
+      0.7420885494070568,
+      0.8061687903955033
+    ],
+    "diff_ci95": [
+      0.2046783396648597,
+      0.3136380753094134
+    ],
+    "p_one_sided_b_not_better": 0.0,
+    "n_boot": 5000,
+    "seed": 0
+  },
+  "sanity_vs_authors": {
+    "authors_mean_image_auroc": 78.5,
+    "gap": -1.0212587415611694,
+    "investigate_if_gap_over": 10.0,
+    "within_limit": true,
+    "per_toy_gap": {
+      "01Gorilla": -3.6544600938967093,
+      "02Unicorn": -6.288888888888891,
+      "03Mallard": 0.9564102564102654,
+      "04Turtle": -1.406779661016941,
+      "05Whale": 0.07407407407407618,
+      "06Bird": -3.048148148148158,
+      "07Owl": -2.466854990583812,
+      "08Sabertooth": 14.814141414141432,
+      "09Swan": -1.624242424242425,
+      "10Sheep": 1.9875598086124313,
+      "11Pig": 1.1449197860962528,
+      "12Zalika": -1.5748443337484446,
+      "13Pheonix": -0.8466403162055371,
+      "14Elephant": -12.225410733844456,
+      "15Parrot": -5.570789865871831,
+      "16Cat": 1.5197802197802162,
+      "17Scorpion": 4.783116883116904,
+      "18Obesobeso": -6.933155080213908,
+      "19Bear": -4.363170163170167,
+      "20Puppy": 3.7982074263764503
+    },
+    "spearman_per_toy": 0.7473684210526315
+  },
+  "false_alarms": {
+    "n_good": 194,
+    "spearman_rank_vs_distance": 0.04341945825583337,
+    "spearman_p": 0.5477478115420114,
+    "share_in_gap_top20": 0.05,
+    "share_in_gap_all": 0.06701030927835051,
+    "n_top20": 40,
+    "n_in_gap_all": 13
+  },
+  "cpu_seconds_total": 4795.09375,
+  "b1_scoring_seconds_per_image_median": 0.39203184865900387
+}

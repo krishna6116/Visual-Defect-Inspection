@@ -1,0 +1,582 @@
+{
+  "01Gorilla": {
+    "n_train": 210,
+    "n_selection": 77,
+    "n_defective": 71,
+    "n_defective_without_pixels": 1,
+    "B0": {
+      "image_auroc": 45.07042253521127,
+      "pixel_auroc": 88.84175161121406,
+      "pro": 65.53102681212815,
+      "image_auroc_Burrs": 58.333333333333336,
+      "image_auroc_Missing": 39.837398373983746,
+      "image_auroc_Stains": 40.0
+    },
+    "B1": {
+      "image_auroc": 63.14553990610329,
+      "pixel_auroc": 95.70011611908717,
+      "pro": 84.98021385742702,
+      "image_auroc_Burrs": 84.16666666666667,
+      "image_auroc_Missing": 46.7479674796748,
+      "image_auroc_Stains": 88.33333333333334
+    },
+    "cpu_seconds": {
+      "features_total": 123.78125,
+      "b1_coreset": 83.5625,
+      "b1_scoring_per_image": 0.3914366883116883,
+      "b0_per_image": 0.023944805194805196,
+      "toy_total": 242.359375
+    }
+  },
+  "02Unicorn": {
+    "n_train": 210,
+    "n_selection": 72,
+    "n_defective": 66,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 64.52020202020202,
+      "pixel_auroc": 81.99182325978728,
+      "pro": 51.30292699177118,
+      "image_auroc_Burrs": 56.25,
+      "image_auroc_Missing": 67.91666666666667,
+      "image_auroc_Stains": 64.16666666666666
+    },
+    "B1": {
+      "image_auroc": 86.11111111111111,
+      "pixel_auroc": 91.82033179077675,
+      "pro": 81.61531425030998,
+      "image_auroc_Burrs": 72.91666666666667,
+      "image_auroc_Missing": 87.91666666666667,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 121.0,
+      "b1_coreset": 84.375,
+      "b1_scoring_per_image": 0.3923611111111111,
+      "b0_per_image": 0.024739583333333332,
+      "toy_total": 238.234375
+    }
+  },
+  "03Mallard": {
+    "n_train": 210,
+    "n_selection": 71,
+    "n_defective": 65,
+    "n_defective_without_pixels": 1,
+    "B0": {
+      "image_auroc": 52.17948717948718,
+      "pixel_auroc": 83.77344886689491,
+      "pro": 53.127789620684894,
+      "image_auroc_Burrs": 70.83333333333334,
+      "image_auroc_Missing": 48.93617021276596,
+      "image_auroc_Stains": 52.5
+    },
+    "B1": {
+      "image_auroc": 60.25641025641026,
+      "pixel_auroc": 86.16155134953878,
+      "pro": 70.13253613620445,
+      "image_auroc_Burrs": 81.25,
+      "image_auroc_Missing": 54.60992907801418,
+      "image_auroc_Stains": 70.0
+    },
+    "cpu_seconds": {
+      "features_total": 113.828125,
+      "b1_coreset": 84.109375,
+      "b1_scoring_per_image": 0.38974471830985913,
+      "b0_per_image": 0.029049295774647887,
+      "toy_total": 230.421875
+    }
+  },
+  "04Turtle": {
+    "n_train": 210,
+    "n_selection": 65,
+    "n_defective": 59,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 64.40677966101694,
+      "pixel_auroc": 81.79804295913343,
+      "pro": 50.67512561929037,
+      "image_auroc_Burrs": 21.666666666666668,
+      "image_auroc_Missing": 81.19658119658119,
+      "image_auroc_Stains": 41.666666666666664
+    },
+    "B1": {
+      "image_auroc": 85.59322033898306,
+      "pixel_auroc": 94.05515274388905,
+      "pro": 84.59304271278064,
+      "image_auroc_Burrs": 83.33333333333334,
+      "image_auroc_Missing": 82.47863247863248,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 118.328125,
+      "b1_coreset": 84.046875,
+      "b1_scoring_per_image": 0.38990384615384616,
+      "b0_per_image": 0.028846153846153848,
+      "toy_total": 232.203125
+    }
+  },
+  "05Whale": {
+    "n_train": 210,
+    "n_selection": 84,
+    "n_defective": 75,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 58.74074074074074,
+      "pixel_auroc": 82.51441710126565,
+      "pro": 56.49645266763578,
+      "image_auroc_Burrs": 56.34920634920635,
+      "image_auroc_Missing": 61.69590643274854,
+      "image_auroc_Stains": 54.861111111111114
+    },
+    "B1": {
+      "image_auroc": 86.07407407407408,
+      "pixel_auroc": 92.79804964924725,
+      "pro": 86.53880794139207,
+      "image_auroc_Burrs": 74.07407407407408,
+      "image_auroc_Missing": 86.8421052631579,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 125.3125,
+      "b1_coreset": 88.90625,
+      "b1_scoring_per_image": 0.3989955357142857,
+      "b0_per_image": 0.025297619047619048,
+      "toy_total": 253.4375
+    }
+  },
+  "06Bird": {
+    "n_train": 210,
+    "n_selection": 84,
+    "n_defective": 75,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 63.33333333333334,
+      "pixel_auroc": 88.86223870163768,
+      "pro": 61.096807108339135,
+      "image_auroc_Burrs": 50.370370370370374,
+      "image_auroc_Missing": 70.60185185185186,
+      "image_auroc_Stains": 50.46296296296296
+    },
+    "B1": {
+      "image_auroc": 79.85185185185185,
+      "pixel_auroc": 90.78822601760208,
+      "pro": 78.00296475379412,
+      "image_auroc_Burrs": 63.70370370370371,
+      "image_auroc_Missing": 84.95370370370371,
+      "image_auroc_Stains": 79.62962962962963
+    },
+    "cpu_seconds": {
+      "features_total": 127.15625,
+      "b1_coreset": 89.03125,
+      "b1_scoring_per_image": 0.38783482142857145,
+      "b0_per_image": 0.025483630952380952,
+      "toy_total": 254.1875
+    }
+  },
+  "07Owl": {
+    "n_train": 210,
+    "n_selection": 68,
+    "n_defective": 59,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 34.55743879472693,
+      "pixel_auroc": 91.61155721673522,
+      "pro": 71.49874337108628,
+      "image_auroc_Burrs": 21.759259259259263,
+      "image_auroc_Missing": 48.36601307189543,
+      "image_auroc_Stains": 10.256410256410259
+    },
+    "B1": {
+      "image_auroc": 70.4331450094162,
+      "pixel_auroc": 95.2370565243862,
+      "pro": 85.07681544257821,
+      "image_auroc_Burrs": 50.92592592592593,
+      "image_auroc_Missing": 66.01307189542483,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 117.671875,
+      "b1_coreset": 72.4375,
+      "b1_scoring_per_image": 0.24609375,
+      "b0_per_image": 0.019761029411764705,
+      "toy_total": 210.40625
+    }
+  },
+  "08Sabertooth": {
+    "n_train": 210,
+    "n_selection": 83,
+    "n_defective": 72,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 81.25,
+      "pixel_auroc": 87.42456647954337,
+      "pro": 69.8830991394933,
+      "image_auroc_Burrs": 58.288770053475936,
+      "image_auroc_Missing": 95.34368070953437,
+      "image_auroc_Stains": 67.85714285714286
+    },
+    "B1": {
+      "image_auroc": 91.41414141414143,
+      "pixel_auroc": 95.69099119415543,
+      "pro": 73.68042865295936,
+      "image_auroc_Burrs": 82.35294117647058,
+      "image_auroc_Missing": 92.23946784922394,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 104.109375,
+      "b1_coreset": 88.234375,
+      "b1_scoring_per_image": 0.39439006024096385,
+      "b0_per_image": 0.024096385542168676,
+      "toy_total": 230.453125
+    }
+  },
+  "09Swan": {
+    "n_train": 210,
+    "n_selection": 86,
+    "n_defective": 75,
+    "n_defective_without_pixels": 1,
+    "B0": {
+      "image_auroc": 51.45454545454545,
+      "pixel_auroc": 85.76418799445472,
+      "pro": 64.08586621163586,
+      "image_auroc_Burrs": 54.0909090909091,
+      "image_auroc_Missing": 45.03171247357294,
+      "image_auroc_Stains": 70.07575757575758
+    },
+    "B1": {
+      "image_auroc": 73.57575757575758,
+      "pixel_auroc": 96.12436369275261,
+      "pro": 87.18538952564508,
+      "image_auroc_Burrs": 57.27272727272727,
+      "image_auroc_Missing": 81.81818181818181,
+      "image_auroc_Stains": 71.21212121212122
+    },
+    "cpu_seconds": {
+      "features_total": 125.6875,
+      "b1_coreset": 90.109375,
+      "b1_scoring_per_image": 0.3957122093023256,
+      "b0_per_image": 0.02180232558139535,
+      "toy_total": 255.015625
+    }
+  },
+  "10Sheep": {
+    "n_train": 210,
+    "n_selection": 87,
+    "n_defective": 76,
+    "n_defective_without_pixels": 1,
+    "B0": {
+      "image_auroc": 55.32296650717703,
+      "pixel_auroc": 87.96000926542416,
+      "pro": 61.39629045017906,
+      "image_auroc_Burrs": 45.833333333333336,
+      "image_auroc_Missing": 58.98989898989899,
+      "image_auroc_Stains": 52.63157894736842
+    },
+    "B1": {
+      "image_auroc": 91.38755980861244,
+      "pixel_auroc": 95.80626391964631,
+      "pro": 88.42990980070454,
+      "image_auroc_Burrs": 78.78787878787878,
+      "image_auroc_Missing": 92.92929292929293,
+      "image_auroc_Stains": 95.69377990430623
+    },
+    "cpu_seconds": {
+      "features_total": 125.390625,
+      "b1_coreset": 86.921875,
+      "b1_scoring_per_image": 0.3917025862068966,
+      "b0_per_image": 0.02065373563218391,
+      "toy_total": 251.390625
+    }
+  },
+  "11Pig": {
+    "n_train": 210,
+    "n_selection": 96,
+    "n_defective": 85,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 53.90374331550801,
+      "pixel_auroc": 89.43131632847876,
+      "pro": 63.66463771151941,
+      "image_auroc_Burrs": 49.01185770750988,
+      "image_auroc_Missing": 57.87139689578714,
+      "image_auroc_Stains": 51.515151515151516
+    },
+    "B1": {
+      "image_auroc": 86.84491978609626,
+      "pixel_auroc": 98.0977235889166,
+      "pro": 90.3332985135198,
+      "image_auroc_Burrs": 85.7707509881423,
+      "image_auroc_Missing": 86.91796008869179,
+      "image_auroc_Stains": 87.87878787878788
+    },
+    "cpu_seconds": {
+      "features_total": 131.078125,
+      "b1_coreset": 83.53125,
+      "b1_scoring_per_image": 0.39404296875,
+      "b0_per_image": 0.01953125,
+      "toy_total": 257.859375
+    }
+  },
+  "12Zalika": {
+    "n_train": 210,
+    "n_selection": 84,
+    "n_defective": 73,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 29.20298879202989,
+      "pixel_auroc": 87.14349883191332,
+      "pro": 64.34215403032697,
+      "image_auroc_Burrs": 37.967914438502675,
+      "image_auroc_Missing": 19.34731934731935,
+      "image_auroc_Stains": 43.04812834224599
+    },
+    "B1": {
+      "image_auroc": 66.62515566625156,
+      "pixel_auroc": 92.34356166087657,
+      "pro": 78.06381000847742,
+      "image_auroc_Burrs": 75.93582887700533,
+      "image_auroc_Missing": 54.77855477855478,
+      "image_auroc_Stains": 84.49197860962566
+    },
+    "cpu_seconds": {
+      "features_total": 126.046875,
+      "b1_coreset": 83.859375,
+      "b1_scoring_per_image": 0.40048363095238093,
+      "b0_per_image": 0.023251488095238096,
+      "toy_total": 249.0
+    }
+  },
+  "13Pheonix": {
+    "n_train": 210,
+    "n_selection": 103,
+    "n_defective": 92,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 54.79249011857708,
+      "pixel_auroc": 86.1805154823795,
+      "pro": 52.5778649280913,
+      "image_auroc_Burrs": 44.58041958041958,
+      "image_auroc_Missing": 64.64646464646464,
+      "image_auroc_Stains": 46.32034632034632
+    },
+    "B1": {
+      "image_auroc": 70.55335968379447,
+      "pixel_auroc": 86.31405167791617,
+      "pro": 77.42589647351288,
+      "image_auroc_Burrs": 59.44055944055944,
+      "image_auroc_Missing": 76.36363636363637,
+      "image_auroc_Stains": 71.86147186147186
+    },
+    "cpu_seconds": {
+      "features_total": 133.734375,
+      "b1_coreset": 88.28125,
+      "b1_scoring_per_image": 0.3936589805825243,
+      "b0_per_image": 0.021237864077669904,
+      "toy_total": 268.921875
+    }
+  },
+  "14Elephant": {
+    "n_train": 210,
+    "n_selection": 94,
+    "n_defective": 83,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 41.94961664841183,
+      "pixel_auroc": 70.7284062087283,
+      "pro": 43.103337800720894,
+      "image_auroc_Burrs": 37.396694214876035,
+      "image_auroc_Missing": 44.44444444444444,
+      "image_auroc_Stains": 41.19318181818182
+    },
+    "B1": {
+      "image_auroc": 66.37458926615554,
+      "pixel_auroc": 68.75980505709872,
+      "pro": 71.94817906016895,
+      "image_auroc_Burrs": 61.5702479338843,
+      "image_auroc_Missing": 59.79797979797979,
+      "image_auroc_Stains": 91.47727272727272
+    },
+    "cpu_seconds": {
+      "features_total": 133.21875,
+      "b1_coreset": 84.625,
+      "b1_scoring_per_image": 0.42819148936170215,
+      "b0_per_image": 0.021775265957446808,
+      "toy_total": 264.140625
+    }
+  },
+  "15Parrot": {
+    "n_train": 210,
+    "n_selection": 72,
+    "n_defective": 61,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 41.43070044709389,
+      "pixel_auroc": 84.56638925974941,
+      "pro": 54.905037324474506,
+      "image_auroc_Burrs": 45.45454545454545,
+      "image_auroc_Missing": 37.06293706293706,
+      "image_auroc_Stains": 51.74825174825175
+    },
+    "B1": {
+      "image_auroc": 72.42921013412817,
+      "pixel_auroc": 89.61708224010843,
+      "pro": 83.156722472505,
+      "image_auroc_Burrs": 63.63636363636363,
+      "image_auroc_Missing": 69.93006993006993,
+      "image_auroc_Stains": 86.01398601398601
+    },
+    "cpu_seconds": {
+      "features_total": 121.09375,
+      "b1_coreset": 83.984375,
+      "b1_scoring_per_image": 0.3947482638888889,
+      "b0_per_image": 0.025824652777777776,
+      "toy_total": 238.296875
+    }
+  },
+  "16Cat": {
+    "n_train": 210,
+    "n_selection": 102,
+    "n_defective": 91,
+    "n_defective_without_pixels": 1,
+    "B0": {
+      "image_auroc": 55.2947052947053,
+      "pixel_auroc": 90.78051790523935,
+      "pro": 71.82119077847906,
+      "image_auroc_Burrs": 57.993730407523515,
+      "image_auroc_Missing": 54.74747474747475,
+      "image_auroc_Stains": 52.139037433155075
+    },
+    "B1": {
+      "image_auroc": 80.21978021978022,
+      "pixel_auroc": 94.95514727728366,
+      "pro": 87.81543271339831,
+      "image_auroc_Burrs": 71.78683385579937,
+      "image_auroc_Missing": 83.23232323232324,
+      "image_auroc_Stains": 86.63101604278076
+    },
+    "cpu_seconds": {
+      "features_total": 134.265625,
+      "b1_coreset": 88.46875,
+      "b1_scoring_per_image": 0.3950674019607843,
+      "b0_per_image": 0.018075980392156864,
+      "toy_total": 268.703125
+    }
+  },
+  "17Scorpion": {
+    "n_train": 210,
+    "n_selection": 81,
+    "n_defective": 70,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 40.324675324675326,
+      "pixel_auroc": 82.84907887010999,
+      "pro": 46.97173443849714,
+      "image_auroc_Burrs": 28.535353535353536,
+      "image_auroc_Missing": 53.535353535353536,
+      "image_auroc_Stains": 23.863636363636363
+    },
+    "B1": {
+      "image_auroc": 86.8831168831169,
+      "pixel_auroc": 97.00994337555184,
+      "pro": 87.88580690820233,
+      "image_auroc_Burrs": 71.71717171717172,
+      "image_auroc_Missing": 88.63636363636364,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 124.453125,
+      "b1_coreset": 81.40625,
+      "b1_scoring_per_image": 0.3175154320987654,
+      "b0_per_image": 0.017746913580246913,
+      "toy_total": 235.96875
+    }
+  },
+  "18Obesobeso": {
+    "n_train": 210,
+    "n_selection": 96,
+    "n_defective": 85,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 52.72727272727272,
+      "pixel_auroc": 90.78253843887684,
+      "pro": 69.42556818876277,
+      "image_auroc_Burrs": 43.78787878787879,
+      "image_auroc_Missing": 63.14496314496315,
+      "image_auroc_Stains": 46.21212121212122
+    },
+    "B1": {
+      "image_auroc": 82.56684491978609,
+      "pixel_auroc": 97.36413261999378,
+      "pro": 91.50339561376907,
+      "image_auroc_Burrs": 73.03030303030305,
+      "image_auroc_Missing": 83.29238329238329,
+      "image_auroc_Stains": 96.96969696969697
+    },
+    "cpu_seconds": {
+      "features_total": 96.203125,
+      "b1_coreset": 55.015625,
+      "b1_scoring_per_image": 0.3538411458333333,
+      "b0_per_image": 0.01953125,
+      "toy_total": 190.84375
+    }
+  },
+  "19Bear": {
+    "n_train": 210,
+    "n_selection": 89,
+    "n_defective": 78,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 47.43589743589743,
+      "pixel_auroc": 84.50634403553097,
+      "pro": 54.542108118136525,
+      "image_auroc_Burrs": 42.83216783216783,
+      "image_auroc_Missing": 49.19786096256685,
+      "image_auroc_Stains": 50.75757575757576
+    },
+    "B1": {
+      "image_auroc": 79.83682983682984,
+      "pixel_auroc": 94.77654389380432,
+      "pro": 87.92671775800525,
+      "image_auroc_Burrs": 69.23076923076923,
+      "image_auroc_Missing": 77.27272727272727,
+      "image_auroc_Stains": 100.0
+    },
+    "cpu_seconds": {
+      "features_total": 130.28125,
+      "b1_coreset": 64.078125,
+      "b1_scoring_per_image": 0.24385533707865167,
+      "b0_per_image": 0.01738061797752809,
+      "toy_total": 220.671875
+    }
+  },
+  "20Puppy": {
+    "n_train": 210,
+    "n_selection": 82,
+    "n_defective": 71,
+    "n_defective_without_pixels": 0,
+    "B0": {
+      "image_auroc": 43.918053777208705,
+      "pixel_auroc": 83.78576178427457,
+      "pro": 59.7557020487201,
+      "image_auroc_Burrs": 44.25837320574163,
+      "image_auroc_Missing": 43.0622009569378,
+      "image_auroc_Stains": 45.77922077922077
+    },
+    "B1": {
+      "image_auroc": 69.39820742637644,
+      "pixel_auroc": 91.92817594403911,
+      "pro": 82.21445669348859,
+      "image_auroc_Burrs": 67.94258373205741,
+      "image_auroc_Missing": 59.330143540669866,
+      "image_auroc_Stains": 98.7012987012987
+    },
+    "cpu_seconds": {
+      "features_total": 92.390625,
+      "b1_coreset": 72.890625,
+      "b1_scoring_per_image": 0.39157774390243905,
+      "b0_per_image": 0.02305640243902439,
+      "toy_total": 202.578125
+    }
+  }
+}

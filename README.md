@@ -2,7 +2,7 @@
 
 An inspector that learns from photos of good parts only, flags defects even when parts arrive at any angle, and decides accept / reject / send to a human with a guaranteed maximum miss rate, running in the browser at $0 serving cost.
 
-**Status: Phase 2 done.** Our own PatchCore reproduces the published MVTec AD score ([docs/REPRODUCTION.md](docs/REPRODUCTION.md)). What makes the multi-angle toy data hard: [docs/EDA_FINDINGS.md](docs/EDA_FINDINGS.md). Work in progress; results appear here as each phase is verified.
+**Status: Phase 3 done.** Our own PatchCore reproduces the published MVTec AD score ([docs/REPRODUCTION.md](docs/REPRODUCTION.md)); on toy assemblies seen from many angles it drops to 77.5% image AUROC ([docs/BASELINES.md](docs/BASELINES.md)), the gap Phase 4 tries to close. Work in progress; results appear here as each phase is verified.
 
 ## Data
 
