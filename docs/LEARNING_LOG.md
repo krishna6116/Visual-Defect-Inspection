@@ -121,3 +121,10 @@ What we did and why:
 - **DINOv2 weights** (85 MB) downloaded with the user's OK and timed on training views only: 0.15 s per image at 224 px, 0.73 s at 448 px, on one thread.
 - **Phase 4 addendum** (`prereg/phase4_addendum.json`), committed before any candidate is scored: exact implementation of C1-C4, how the 2-second rule is measured (a separate timing pass in CPU time), and a compute plan. The estimate is 10-12 CPU hours, mostly C2 (eight rotated copies of every training view); C2's enlarged memory bank is streamed through a temporary file because only about 2 GB of RAM is free.
 - **Why an addendum and not a change.** The criteria say later phases may add detail before the data they govern is used. Grids, comparison and decision rule stay exactly as committed in Phase 3.
+
+## 2026-12-04 (later) - Phase 4 started, then paused
+
+- Candidates scored so far on the selection split (mean image AUROC; B1 PatchCore is 77.5): **C3 angle-matched memory** 77.6 / 78.4 / 78.9 for k = 5 / 10 / 20, better on Missing parts (+3) and worse on Stains; **C1 DINOv2 at 224 px** 69.0, because its 16 x 16 grid is too coarse for tiny stains; C1 at 448 px and C2 rotations are partly done. Early C2 results are poor (Gorilla 45.5 and 34.0): the renders are always upright, so rotated copies fill the memory bank with poses that never occur.
+- **Lesson: memory, not CPU, set the pace.** C2 scans a 1.3-million-row table 16,464 times; with about 2 GB of RAM free and the laptop on battery, a toy used 17 CPU minutes but took over an hour. Long runs need the charger and closed apps.
+- **A Windows bug, fixed:** a memory-mapped temporary file cannot be deleted while any view of it is open; the cleanup now closes every view first.
+- Paused at the user's request. Finished toys are saved; the exact resume commands are in CLAUDE.md. No rule changes: every candidate will still be fully scored before the pre-registered comparison.

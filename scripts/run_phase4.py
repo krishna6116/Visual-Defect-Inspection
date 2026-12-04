@@ -107,6 +107,7 @@ def run_c2(toy, reader, split, models):
             var[v, s:s + BATCH] = Fe.embed(backbone, x).numpy()
     var.flush()
     t_feat = time.process_time() - t0
+    flat = None
     try:
         for name, nv in Q.C2_SETTINGS.items():
             flat = var[:nv].reshape(nv * n * p, d)
@@ -126,7 +127,13 @@ def run_c2(toy, reader, split, models):
                   "share_of_bank_from_rotated_or_mirrored": float((idx >= n * p).mean())},
                  {"features_all_variants": t_feat, "coreset": t_core, "scoring": t_score})
     finally:
-        del var
+        # Windows cannot delete a file that is still memory-mapped: drop every view, close the map, then delete
+        mm = getattr(var, "_mmap", None)
+        del flat, var
+        if mm is not None:
+            mm.close()
+        import gc
+        gc.collect()
         os.remove(tmp)
 
 
