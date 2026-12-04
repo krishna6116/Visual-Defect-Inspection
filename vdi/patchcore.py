@@ -36,13 +36,10 @@ def random_projection(dim_in: int, dim_out: int, seed: int) -> torch.Tensor:
     return (torch.rand(dim_out, dim_in, generator=g) * 2 - 1) * bound
 
 
-def approx_greedy_coreset(features: torch.Tensor, ratio: float = CORESET_RATIO, seed: int = SEED,
-                          proj_dim: int = PROJECTION_DIM, n_start: int = START_POINTS) -> np.ndarray:
-    """Indices of the coreset, in selection order."""
-    n = len(features)
-    k = int(n * ratio)
+def greedy_on_projection(z: torch.Tensor, k: int, seed: int = SEED, n_start: int = START_POINTS) -> np.ndarray:
+    """Greedy minimax selection of k rows of an already projected matrix z (N, d). Indices in selection order."""
+    n = len(z)
     with torch.no_grad():
-        z = features @ random_projection(features.shape[1], proj_dim, seed).T if features.shape[1] != proj_dim else features
         rng = np.random.default_rng(seed)
         start = rng.choice(n, min(n_start, n), replace=False)
         min_d = pairwise_dist(z, z[start]).mean(1)
@@ -54,6 +51,26 @@ def approx_greedy_coreset(features: torch.Tensor, ratio: float = CORESET_RATIO, 
             d = (zz + zz[j] - 2 * (z @ z[j])).clamp_(min=0).sqrt_()
             torch.minimum(min_d, d, out=min_d)
     return chosen
+
+
+def project(features, dim_in: int, proj_dim: int = PROJECTION_DIM, seed: int = SEED, chunk: int = 65536) -> torch.Tensor:
+    """Random projection of (N, dim_in) rows, in chunks so a memory-mapped array never loads whole."""
+    if dim_in == proj_dim:
+        return torch.as_tensor(np.asarray(features))
+    w = random_projection(dim_in, proj_dim, seed).T
+    out = torch.empty(len(features), proj_dim)
+    with torch.no_grad():
+        for s in range(0, len(features), chunk):
+            out[s:s + chunk] = torch.as_tensor(np.asarray(features[s:s + chunk])) @ w
+    return out
+
+
+def approx_greedy_coreset(features: torch.Tensor, ratio: float = CORESET_RATIO, seed: int = SEED,
+                          proj_dim: int = PROJECTION_DIM, n_start: int = START_POINTS, k: int | None = None) -> np.ndarray:
+    """Indices of the coreset, in selection order (k rows, or int(N * ratio) when k is not given)."""
+    with torch.no_grad():
+        z = features @ random_projection(features.shape[1], proj_dim, seed).T if features.shape[1] != proj_dim else features
+    return greedy_on_projection(z, int(len(features) * ratio) if k is None else k, seed, n_start)
 
 
 def nearest_distance(queries: torch.Tensor, bank: torch.Tensor, chunk: int = 4096) -> torch.Tensor:
