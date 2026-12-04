@@ -1,0 +1,55 @@
+{
+  "purpose": "Phase 4 addendum to prereg/phase3_criteria.json: implementation details and the compute plan, committed before any Phase 4 candidate is scored. It adds detail only; grids, comparison and decision rule are unchanged.",
+  "written": "2026-12-04",
+  "measured_before_writing": "Timing on 8 training views of 01Gorilla, no scores: DINOv2 ViT-S/14 0.154 CPU s/image at 224 and 0.725 at 448 (1 thread); WideResNet-50 features 0.33-0.44 s/image (Phase 2-3).",
+
+  "common": {
+    "data": "Training views (all 210 per toy) and the selection split only, read through vdi.data.GuardedReader('phase4', {'selection'}); every read logged to results/phase4/access_log.csv.gz.",
+    "evaluation_frame": "Every heatmap is brought to the Phase 2/3 224 x 224 frame (same crop region of the original image) before pixel metrics; masks, empty-mask rule and metrics exactly as in Phase 3.",
+    "scoring": "Patch score = Euclidean distance to the nearest memory-bank vector (1 neighbour); image score = maximum patch score; heatmap = patch-score grid, bilinear to 224 x 224, Gaussian smoothing sigma 4.",
+    "seeds": "Coreset seed 0 (random projection and start points), as in B1.",
+    "threads": "Each process runs with torch.set_num_threads(1); results do not depend on how many processes run side by side.",
+    "per_defect_type": "Every candidate is also reported per defect type and per toy (descriptive)."
+  },
+
+  "C1_dinov2": {
+    "weights": "timm 'vit_small_patch14_dinov2.lvd142m' (Meta's DINOv2 ViT-S/14 weights; Hugging Face Hub timm/vit_small_patch14_dinov2.lvd142m; downloaded 2026-12-04 with the user's OK), dynamic_img_size=True.",
+    "image": "PIL RGB -> Resize(S * 256 / 224) -> CenterCrop(S) -> ImageNet mean/std, for S = 224 (Resize 256) or 448 (Resize 512): the same crop region as B1.",
+    "features": "forward_features (final layer norm applied); drop the class token; patch tokens reshaped to a (S/14) x (S/14) grid of 384 numbers; 3 x 3 average pooling, stride 1, zero padding counted (as PatchCore's zero-padded neighbourhood).",
+    "memory_bank": "10% approximate greedy coreset of all training patch features (projection to 128 dims, 10 start points, seed 0).",
+    "heatmap_grid": "16 x 16 (S = 224) or 32 x 32 (S = 448), then the common heatmap rule."
+  },
+
+  "C2_rotation": {
+    "transforms": "Exact pixel operations on the original 800 x 800 view before the B1 preprocessing: 'rot 0/90/180/270' = 4 rotations; 'rot 0/90/180/270 + horizontal flip' = those 4 rotations applied to the view and to its mirror image (8 variants, the dihedral group).",
+    "features": "B1's WideResNet-50 features of every variant.",
+    "memory_bank": "Approximate greedy coreset keeping exactly int(0.1 x 210 x 784) = 16,464 vectors per toy, the size of B1's bank, so only the bank's content changes. Seed 0.",
+    "memory_plan": "Variant features are written to a temporary file on disk (memory-mapped) per toy; the coreset runs on the 128-dimension projection; only the selected vectors are kept; the temporary file is deleted after each toy."
+  },
+
+  "C3_angle_matched": {
+    "descriptor": "For every training view and test image: the mean of its 784 B1 patch features, L2-normalised (from the Phase 3 feature cache).",
+    "retrieval": "The k training views with the highest cosine similarity to the test image (ties broken by the lower view number).",
+    "scoring": "Each test patch's distance to the nearest of the k views' full patch features (k x 784 vectors, no coreset)."
+  },
+
+  "C4_combination": {
+    "choice": "Uses C1 at its chosen input size, combined with whichever of C2 or C3 has the higher selection-split primary metric at its chosen setting (a tie goes to C3, the cheaper one).",
+    "if_C2": "DINOv2 features (C1 settings) of the C2 variants at C2's chosen setting; coreset keeping exactly the number of vectors in C1's bank.",
+    "if_C3": "Retrieval by the mean of the test image's C1 patch features (L2-normalised, cosine similarity), C3's chosen k; scoring against the k views' full C1 patch features."
+  },
+
+  "practicality_timing": {
+    "rule_from_criteria": "Median scoring time at most 2.0 seconds per image.",
+    "definition": "CPU seconds (time.process_time) per test image, 1 thread, from the preprocessed image tensor to the image score and heatmap: feature extraction plus nearest-neighbour search (plus retrieval for C3/C4). Memory-bank construction is a one-off cost and is reported separately.",
+    "measurement": "A separate timing pass after all scores exist: 100 selection images (5 per toy, the lowest image numbers of the selection good folder and defective folders, fixed list), each candidate and B1, with nothing else running. Scores from the timing pass must equal the stored ones."
+  },
+
+  "compute_plan": {
+    "estimate_one_thread": "About 10-12 CPU hours: C1 ~2.5 h (both sizes), C2 ~7 h (feature extraction of 7 extra variants and coresets over banks up to 8 times larger), C3 ~0.3 h, C4 0.5-3 h.",
+    "parallelism": "Up to 2 worker processes, each single-threaded, each handling whole toys; limited by memory (about 2 GB free with the user's other applications open).",
+    "repeatability_check": "verify_phase4 reruns one toy for each candidate in a single process and requires identical scores."
+  },
+
+  "verification_plan": "scripts/verify_phase4.py: re-rank the candidates and redo the Holm decision from the per-image score files with independent code; re-extract features for a sample of images and match the cache exactly; check from the read log that no calibration or test image was read; check this addendum and the criteria predate the first Phase 4 results (git log)."
+}

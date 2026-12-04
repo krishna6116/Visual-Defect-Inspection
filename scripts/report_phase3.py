@@ -85,6 +85,23 @@ def render() -> str:
     for t in toys:
         L.append(f"| {t} | {per[t]['B0']['image_auroc']:.1f} | {per[t]['B1']['image_auroc']:.1f} | "
                  f"{authors['image_auroc'][t]} | {per[t]['B1']['pixel_auroc']:.1f} | {per[t]['B1']['pro']:.1f} |")
+    ph = RES / "posthoc_missing_masks.json"
+    if ph.exists():
+        q = json.loads(ph.read_text())
+        el = q["per_toy"]["14Elephant"]
+        bg = q["median_background_share_by_type"]
+        L += ["", "## Post hoc: why Elephant's pixel AUROC is low (added after the results; not pre-registered)", "",
+              f"Elephant's B1 pixel AUROC is low only for Missing parts ({el['Missing']['pixel_auroc']:.1f}; Burrs "
+              f"{el['Burrs']['pixel_auroc']:.1f}, Stains {el['Stains']['pixel_auroc']:.1f}). A Missing mask outlines where "
+              "the absent piece would have been, so when the piece sticks out from the body the mask lies on empty white "
+              f"background. Across toys, the median share of a Missing mask on background is {100 * bg['Missing']:.0f}% "
+              f"(Burrs {100 * bg['Burrs']:.0f}%, Stains {100 * bg['Stains']:.0f}%); Elephant's is "
+              f"{100 * el['Missing']['mask_share_on_background_median']:.0f}%, and toys with more background in their Missing "
+              f"masks localise Missing parts worse (Spearman {q['missing_spearman_background_share_vs_pixel_auroc']:.2f}, "
+              f"p = {q['spearman_p']:.3f}; [figure]({FIG}/elephant_missing.png)). Plain background looks normal to "
+              "PatchCore, so it cannot point at empty space where a part should be. For Missing parts, pixel metrics "
+              "therefore measure something only a method that knows the matching view (such as C3) can do; Phase 4 "
+              "reports them per defect type. Script: `scripts/posthoc_phase3.py`."]
     L += ["", "## Cost", "",
           f"{b['cpu_seconds_total'] / 60:.0f} CPU minutes for all 20 toys on 1 thread (features, coreset and scoring for B1, "
           f"plus B0). B1 scores a test image in {b['b1_scoring_seconds_per_image_median']:.2f} seconds (median over toys), "

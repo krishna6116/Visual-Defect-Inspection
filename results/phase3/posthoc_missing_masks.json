@@ -1,0 +1,292 @@
+{
+  "note": "Phase 3 post hoc note (2026-12-04, after the results; not pre-registered): why Elephant's pixel AUROC is low.",
+  "per_toy": {
+    "01Gorilla": {
+      "Burrs": {
+        "pixel_auroc": 98.76610373057582,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 95.39361823661089,
+        "mask_share_on_background_median": 0.5517683772538141
+      },
+      "Stains": {
+        "pixel_auroc": 99.67712253333508,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "02Unicorn": {
+      "Burrs": {
+        "pixel_auroc": 97.25898150255163,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 90.35541059685967,
+        "mask_share_on_background_median": 0.6867317893647302
+      },
+      "Stains": {
+        "pixel_auroc": 99.89530813845637,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "03Mallard": {
+      "Burrs": {
+        "pixel_auroc": 98.85232619219822,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 86.10032153810643,
+        "mask_share_on_background_median": 0.7559006211180124
+      },
+      "Stains": {
+        "pixel_auroc": 99.57301310122612,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "04Turtle": {
+      "Burrs": {
+        "pixel_auroc": 97.96343116262923,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 93.82160882688329,
+        "mask_share_on_background_median": 0.40816326530612246
+      },
+      "Stains": {
+        "pixel_auroc": 99.8489863551399,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "05Whale": {
+      "Burrs": {
+        "pixel_auroc": 98.64364921083512,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 92.35768582495409,
+        "mask_share_on_background_median": 0.2888061745300635
+      },
+      "Stains": {
+        "pixel_auroc": 99.91953910558613,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "06Bird": {
+      "Burrs": {
+        "pixel_auroc": 98.44720965280555,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 89.97948618857764,
+        "mask_share_on_background_median": 0.7406126057246619
+      },
+      "Stains": {
+        "pixel_auroc": 99.62634327181036,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "07Owl": {
+      "Burrs": {
+        "pixel_auroc": 97.09850263329669,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 95.06578113115447,
+        "mask_share_on_background_median": 0.3220058897904963
+      },
+      "Stains": {
+        "pixel_auroc": 99.8678639543421,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "08Sabertooth": {
+      "Burrs": {
+        "pixel_auroc": 94.14251269323948,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 96.33919785834203,
+        "mask_share_on_background_median": 0.59375
+      },
+      "Stains": {
+        "pixel_auroc": 99.87351083352543,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "09Swan": {
+      "Burrs": {
+        "pixel_auroc": 97.8639877683544,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 96.01380460669118,
+        "mask_share_on_background_median": 0.6223709369024857
+      },
+      "Stains": {
+        "pixel_auroc": 96.73176390937506,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "10Sheep": {
+      "Burrs": {
+        "pixel_auroc": 99.14103433902064,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 95.6988182227691,
+        "mask_share_on_background_median": 0.5664355172963494
+      },
+      "Stains": {
+        "pixel_auroc": 99.63977144559964,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "11Pig": {
+      "Burrs": {
+        "pixel_auroc": 99.41933698454804,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 97.83354552963371,
+        "mask_share_on_background_median": 0.31176470588235294
+      },
+      "Stains": {
+        "pixel_auroc": 99.17807121094138,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "12Zalika": {
+      "Burrs": {
+        "pixel_auroc": 97.3523402008649,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 92.21991799439387,
+        "mask_share_on_background_median": 0.5515873015873016
+      },
+      "Stains": {
+        "pixel_auroc": 98.71644411238428,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "13Pheonix": {
+      "Burrs": {
+        "pixel_auroc": 95.84679463188806,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 85.38498605499805,
+        "mask_share_on_background_median": 0.5671902268760908
+      },
+      "Stains": {
+        "pixel_auroc": 97.15987454597752,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "14Elephant": {
+      "Burrs": {
+        "pixel_auroc": 98.78630029491453,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 65.48660205679046,
+        "mask_share_on_background_median": 0.8451178451178452
+      },
+      "Stains": {
+        "pixel_auroc": 99.79548847022906,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "15Parrot": {
+      "Burrs": {
+        "pixel_auroc": 97.7474693960983,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 89.39037309523098,
+        "mask_share_on_background_median": 0.6014851485148515
+      },
+      "Stains": {
+        "pixel_auroc": 99.42259548561128,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "16Cat": {
+      "Burrs": {
+        "pixel_auroc": 98.44405953530224,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 94.73214060030763,
+        "mask_share_on_background_median": 0.7777777777777778
+      },
+      "Stains": {
+        "pixel_auroc": 99.19948353596078,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "17Scorpion": {
+      "Burrs": {
+        "pixel_auroc": 97.37831971584956,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 96.29007636738132,
+        "mask_share_on_background_median": 0.0
+      },
+      "Stains": {
+        "pixel_auroc": 99.91004358644868,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "18Obesobeso": {
+      "Burrs": {
+        "pixel_auroc": 98.99956966179072,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 96.44370175634677,
+        "mask_share_on_background_median": 0.5654596100278552
+      },
+      "Stains": {
+        "pixel_auroc": 99.78845976950443,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "19Bear": {
+      "Burrs": {
+        "pixel_auroc": 98.75402625967924,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 93.89226985128212,
+        "mask_share_on_background_median": 0.3199765167712313
+      },
+      "Stains": {
+        "pixel_auroc": 99.85273732353942,
+        "mask_share_on_background_median": 0.0
+      }
+    },
+    "20Puppy": {
+      "Burrs": {
+        "pixel_auroc": 96.63121064270001,
+        "mask_share_on_background_median": 0.0
+      },
+      "Missing": {
+        "pixel_auroc": 91.15634296992474,
+        "mask_share_on_background_median": 0.4171700258247765
+      },
+      "Stains": {
+        "pixel_auroc": 99.92120126158353,
+        "mask_share_on_background_median": 0.0
+      }
+    }
+  },
+  "missing_spearman_background_share_vs_pixel_auroc": -0.4661654135338345,
+  "spearman_p": 0.03829049887630505,
+  "median_background_share_by_type": {
+    "Burrs": 0.0,
+    "Missing": 0.5659475636621023,
+    "Stains": 0.0
+  }
+}

@@ -64,6 +64,10 @@ So the link is weak or absent: on this evidence, false alarms are not mainly exp
 | 19Bear | 47.4 | 79.8 | 84.2 | 94.8 | 87.9 |
 | 20Puppy | 43.9 | 69.4 | 65.6 | 91.9 | 82.2 |
 
+## Post hoc: why Elephant's pixel AUROC is low (added after the results; not pre-registered)
+
+Elephant's B1 pixel AUROC is low only for Missing parts (65.5; Burrs 98.8, Stains 99.8). A Missing mask outlines where the absent piece would have been, so when the piece sticks out from the body the mask lies on empty white background. Across toys, the median share of a Missing mask on background is 57% (Burrs 0%, Stains 0%); Elephant's is 85%, and toys with more background in their Missing masks localise Missing parts worse (Spearman -0.47, p = 0.038; [figure](figures/phase3/elephant_missing.png)). Plain background looks normal to PatchCore, so it cannot point at empty space where a part should be. For Missing parts, pixel metrics therefore measure something only a method that knows the matching view (such as C3) can do; Phase 4 reports them per defect type. Script: `scripts/posthoc_phase3.py`.
+
 ## Cost
 
 80 CPU minutes for all 20 toys on 1 thread (features, coreset and scoring for B1, plus B0). B1 scores a test image in 0.39 seconds (median over toys), well inside Phase 4's 2-second practicality limit.

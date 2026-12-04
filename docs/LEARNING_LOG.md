@@ -114,3 +114,10 @@ What we did and why:
 | Per defect type | Means hide hard cases | Burrs and Missing are hard | Report candidates per type |
 | False alarms vs the camera gap | Test the Phase 1 idea | No link; whole outlines glow | Fixes must act on patches (C1-C3) |
 | `verify_phase3.py` | Second route | It caught my float16 shortcut; fixed by saving float32 and tightening the check | Save evaluation arrays at full precision |
+
+## 2026-12-04 - Getting ready for Phase 4
+
+- **Closed a loose end (post hoc).** Elephant's low pixel AUROC comes only from Missing parts. A Missing mask outlines where the absent piece would have been; for parts that stick out, that is empty white background, which looks normal to PatchCore. Across toys, Missing masks lie a median 57% on background (Elephant 85%), and more background means worse localisation (Spearman -0.47). Labelled post hoc in docs/BASELINES.md: it explains a result, it does not change any rule.
+- **DINOv2 weights** (85 MB) downloaded with the user's OK and timed on training views only: 0.15 s per image at 224 px, 0.73 s at 448 px, on one thread.
+- **Phase 4 addendum** (`prereg/phase4_addendum.json`), committed before any candidate is scored: exact implementation of C1-C4, how the 2-second rule is measured (a separate timing pass in CPU time), and a compute plan. The estimate is 10-12 CPU hours, mostly C2 (eight rotated copies of every training view); C2's enlarged memory bank is streamed through a temporary file because only about 2 GB of RAM is free.
+- **Why an addendum and not a change.** The criteria say later phases may add detail before the data they govern is used. Grids, comparison and decision rule stay exactly as committed in Phase 3.
