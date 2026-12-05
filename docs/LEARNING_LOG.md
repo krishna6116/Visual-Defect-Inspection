@@ -128,3 +128,11 @@ What we did and why:
 - **Lesson: memory, not CPU, set the pace.** C2 scans a 1.3-million-row table 16,464 times; with about 2 GB of RAM free and the laptop on battery, a toy used 17 CPU minutes but took over an hour. Long runs need the charger and closed apps.
 - **A Windows bug, fixed:** a memory-mapped temporary file cannot be deleted while any view of it is open; the cleanup now closes every view first.
 - Paused at the user's request. Finished toys are saved; the exact resume commands are in CLAUDE.md. No rule changes: every candidate will still be fully scored before the pre-registered comparison.
+
+## 2026-12-05 - Phase 4 continued, paused again
+
+- **C1 (DINOv2) at 448 px is a specialist:** overall 76.3 (PatchCore 77.5), but **87.5 on Burrs against 71.4**, the defect type PatchCore found hardest. It is weaker on Missing parts and Stains. The finer 32 x 32 grid fixed most of the 224-px version's problem with tiny stains (63 -> 78).
+- **C3 is best on Missing parts and C1-448 on Burrs**, so the pre-registered combination C4 may get the best of both; it is defined only after C2 finishes.
+- **C2 (rotations) is worse than PatchCore on every toy so far.** The renders always stand upright, so rotated copies add poses that never occur.
+- **Free repeatability check:** after the first pause, Unicorn's C2 result was recomputed from scratch and came out identical (78.28).
+- Paused while the laptop charges; resume commands updated in CLAUDE.md.
