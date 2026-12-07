@@ -15,8 +15,9 @@ DOC = Path("docs/MODEL_SELECTION.md")
 FIG = "figures/phase4"
 NAMES = {"C1": "C1 DINOv2 features", "C2": "C2 rotation augmentation", "C3": "C3 angle-matched memory",
          "C4": "C4 combination"}
-LABEL = {"c1_224": "input 224", "c1_448": "input 448", "c2_rot4": "4 rotations", "c2_rot8": "4 rotations + mirror (8)",
-         "c3_k5": "k = 5", "c3_k10": "k = 10", "c3_k20": "k = 20", "c4": "C4"}
+LABEL = {"c1_224": "C1, input 224", "c1_448": "C1, input 448", "c2_rot4": "C2, 4 rotations",
+         "c2_rot8": "C2, 4 rotations + mirror (8)", "c3_k5": "C3, k = 5", "c3_k10": "C3, k = 10", "c3_k20": "C3, k = 20",
+         "c4": "C4 (C1 + C3)"}
 
 
 def render() -> str:

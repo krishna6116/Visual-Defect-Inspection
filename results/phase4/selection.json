@@ -1,0 +1,294 @@
+{
+  "b1": {
+    "image_auroc": 77.47874125843883,
+    "pixel_auroc": 92.26741351683354,
+    "pro": 82.92545696444215,
+    "image_auroc_Burrs": 71.44226650247515,
+    "image_auroc_Missing": 75.80505805476866,
+    "image_auroc_Stains": 90.44471864421556
+  },
+  "tuning": {
+    "C1": {
+      "grid_primary": {
+        "c1_224": 69.02443097045614,
+        "c1_448": 76.33685507757649
+      },
+      "chosen": "c1_448"
+    },
+    "C2": {
+      "grid_primary": {
+        "c2_rot4": 72.96587445573805,
+        "c2_rot8": 71.45618422453616
+      },
+      "chosen": "c2_rot4"
+    },
+    "C3": {
+      "grid_primary": {
+        "c3_k5": 77.5719458840711,
+        "c3_k10": 78.42553627861045,
+        "c3_k20": 78.85290512477529
+      },
+      "chosen": "c3_k20"
+    }
+  },
+  "c4_config": {
+    "c1_size": 448,
+    "partner": "C3",
+    "c2_setting": "rot4",
+    "c3_k": 20,
+    "tuning": {
+      "C1": {
+        "grid_primary": {
+          "c1_224": 69.02443097045614,
+          "c1_448": 76.33685507757649
+        },
+        "chosen": "c1_448"
+      },
+      "C2": {
+        "grid_primary": {
+          "c2_rot4": 72.96587445573805,
+          "c2_rot8": 71.45618422453616
+        },
+        "chosen": "c2_rot4"
+      },
+      "C3": {
+        "grid_primary": {
+          "c3_k5": 77.5719458840711,
+          "c3_k10": 78.42553627861045,
+          "c3_k20": 78.85290512477529
+        },
+        "chosen": "c3_k20"
+      }
+    }
+  },
+  "chosen_settings": {
+    "C1": "c1_448",
+    "C2": "c2_rot4",
+    "C3": "c3_k20",
+    "C4": "c4"
+  },
+  "summary": {
+    "C1": {
+      "image_auroc": 76.33685507757649,
+      "pixel_auroc": 91.56434804185298,
+      "pro": 73.20859234183015,
+      "image_auroc_Burrs": 87.5447764007505,
+      "image_auroc_Missing": 71.26772368813873,
+      "image_auroc_Stains": 78.44350367125135
+    },
+    "C2": {
+      "image_auroc": 72.96587445573805,
+      "pixel_auroc": 90.05060015587047,
+      "pro": 79.42251718365625,
+      "image_auroc_Burrs": 67.38571806692383,
+      "image_auroc_Missing": 69.62974236717054,
+      "image_auroc_Stains": 90.56886984847513
+    },
+    "C3": {
+      "image_auroc": 78.85290512477529,
+      "pixel_auroc": 92.6037159847223,
+      "pro": 81.66558916023787,
+      "image_auroc_Burrs": 70.67723261679053,
+      "image_auroc_Missing": 78.89765405431254,
+      "image_auroc_Stains": 88.11529345410923
+    },
+    "C4": {
+      "image_auroc": 77.5425515376606,
+      "pixel_auroc": 92.35528348719284,
+      "pro": 74.81521622328592,
+      "image_auroc_Burrs": 87.63040755595996,
+      "image_auroc_Missing": 73.0725416489055,
+      "image_auroc_Stains": 79.06670747266723
+    }
+  },
+  "all_settings": {
+    "c1_224": {
+      "image_auroc": 69.02443097045614,
+      "pixel_auroc": 87.5079583220077,
+      "pro": 57.6829680402902,
+      "image_auroc_Burrs": 72.24804638171227,
+      "image_auroc_Missing": 69.83032540536026,
+      "image_auroc_Stains": 63.15757995730907
+    },
+    "c1_448": {
+      "image_auroc": 76.33685507757649,
+      "pixel_auroc": 91.56434804185298,
+      "pro": 73.20859234183015,
+      "image_auroc_Burrs": 87.5447764007505,
+      "image_auroc_Missing": 71.26772368813873,
+      "image_auroc_Stains": 78.44350367125135
+    },
+    "c2_rot4": {
+      "image_auroc": 72.96587445573805,
+      "pixel_auroc": 90.05060015587047,
+      "pro": 79.42251718365625,
+      "image_auroc_Burrs": 67.38571806692383,
+      "image_auroc_Missing": 69.62974236717054,
+      "image_auroc_Stains": 90.56886984847513
+    },
+    "c2_rot8": {
+      "image_auroc": 71.45618422453616,
+      "pixel_auroc": 89.88074989129365,
+      "pro": 79.05517038282451,
+      "image_auroc_Burrs": 64.88868604424394,
+      "image_auroc_Missing": 68.48499836313944,
+      "image_auroc_Stains": 89.16252003500456
+    },
+    "c3_k5": {
+      "image_auroc": 77.5719458840711,
+      "pixel_auroc": 92.38267340168156,
+      "pro": 80.01109411637289,
+      "image_auroc_Burrs": 68.98942371167928,
+      "image_auroc_Missing": 78.14744517660117,
+      "image_auroc_Stains": 84.99048092430444
+    },
+    "c3_k10": {
+      "image_auroc": 78.42553627861045,
+      "pixel_auroc": 92.4962996896748,
+      "pro": 80.9006994995236,
+      "image_auroc_Burrs": 69.4739586365656,
+      "image_auroc_Missing": 78.82211243621728,
+      "image_auroc_Stains": 86.87833163568459
+    },
+    "c3_k20": {
+      "image_auroc": 78.85290512477529,
+      "pixel_auroc": 92.6037159847223,
+      "pro": 81.66558916023787,
+      "image_auroc_Burrs": 70.67723261679053,
+      "image_auroc_Missing": 78.89765405431254,
+      "image_auroc_Stains": 88.11529345410923
+    },
+    "c4": {
+      "image_auroc": 77.5425515376606,
+      "pixel_auroc": 92.35528348719284,
+      "pro": 74.81521622328592,
+      "image_auroc_Burrs": 87.63040755595996,
+      "image_auroc_Missing": 73.0725416489055,
+      "image_auroc_Stains": 79.06670747266723
+    }
+  },
+  "bootstrap_vs_b1": {
+    "C1": {
+      "a": 0.7747874125843884,
+      "b": 0.7633685507757649,
+      "diff": -0.011418861808623504,
+      "a_ci95": [
+        0.7420885494070568,
+        0.8061687903955033
+      ],
+      "b_ci95": [
+        0.7337007298026047,
+        0.7915270950051895
+      ],
+      "diff_ci95": [
+        -0.042500750628536546,
+        0.020361582741892217
+      ],
+      "p_one_sided_b_not_better": 0.7572,
+      "n_boot": 5000,
+      "seed": 0
+    },
+    "C2": {
+      "a": 0.7747874125843884,
+      "b": 0.7296587445573804,
+      "diff": -0.04512866802700799,
+      "a_ci95": [
+        0.7420885494070568,
+        0.8061687903955033
+      ],
+      "b_ci95": [
+        0.6955161659243251,
+        0.7619839186937962
+      ],
+      "diff_ci95": [
+        -0.06509760859126207,
+        -0.025073178476809812
+      ],
+      "p_one_sided_b_not_better": 1.0,
+      "n_boot": 5000,
+      "seed": 0
+    },
+    "C3": {
+      "a": 0.7747874125843884,
+      "b": 0.788529051247753,
+      "diff": 0.01374163866336453,
+      "a_ci95": [
+        0.7420885494070568,
+        0.8061687903955033
+      ],
+      "b_ci95": [
+        0.7581088714085179,
+        0.8180864720735883
+      ],
+      "diff_ci95": [
+        -0.005998547189205397,
+        0.033442013035151805
+      ],
+      "p_one_sided_b_not_better": 0.0814,
+      "n_boot": 5000,
+      "seed": 0
+    },
+    "C4": {
+      "a": 0.7747874125843884,
+      "b": 0.7754255153766059,
+      "diff": 0.000638102792217432,
+      "a_ci95": [
+        0.7420885494070568,
+        0.8061687903955033
+      ],
+      "b_ci95": [
+        0.746524679699501,
+        0.8038825338690416
+      ],
+      "diff_ci95": [
+        -0.03187474986125133,
+        0.03358525989588608
+      ],
+      "p_one_sided_b_not_better": 0.4886,
+      "n_boot": 5000,
+      "seed": 0
+    }
+  },
+  "holm": {
+    "C3": {
+      "p": 0.0814,
+      "p_holm": 0.3256,
+      "reject": false
+    },
+    "C4": {
+      "p": 0.4886,
+      "p_holm": 1.0,
+      "reject": false
+    },
+    "C1": {
+      "p": 0.7572,
+      "p_holm": 1.0,
+      "reject": false
+    },
+    "C2": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "reject": false
+    }
+  },
+  "timing_median_seconds_per_image": {
+    "B1": 0.609375,
+    "c1_224": 0.140625,
+    "c1_448": 0.96875,
+    "c2_rot4": 0.703125,
+    "c2_rot8": 0.765625,
+    "c3_k5": 0.421875,
+    "c3_k10": 0.484375,
+    "c3_k20": 0.625,
+    "c4": 0.921875
+  },
+  "eligible": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+  },
+  "winner": "B1",
+  "winner_setting": "B1",
+  "rule": "Among candidates with Holm-adjusted p < 0.05 and median scoring time at most 2.0 seconds per image (1 thread, this laptop), the one with the largest point estimate wins. If none qualifies, PatchCore (B1) is kept, and that is the finding."
+}

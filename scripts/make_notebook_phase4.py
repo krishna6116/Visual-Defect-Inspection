@@ -25,7 +25,7 @@ def why_table() -> str:
 | C2, rotated and mirrored training views | Parts turned in the image plane | {a['c2_rot4']['image_auroc']:.1f} / {a['c2_rot8']['image_auroc']:.1f} vs {b1['image_auroc']:.1f}: renders are upright, rotations add poses that never occur | Augment only with variation the camera can produce |
 | C3, compare with the most similar views only | Missing parts look normal when every angle is in the bank | Missing {a[ch['C3']]['image_auroc_Missing']:.1f} vs {b1['image_auroc_Missing']:.1f}; overall {a[ch['C3']]['image_auroc']:.1f} | Pose-aware matching is the idea that targets the right failure |
 | C4, combine C1 with the better of C2 and C3 | Do the gains add up? | {a['c4']['image_auroc']:.1f} | — |
-| Paired bootstrap + Holm, 2-second limit | Four comparisons on the same images: control false wins; keep it deployable | {verdict} | Phase 5 calibrates the frozen model; Phase 5's test split confirms or refutes this choice |
+| Paired bootstrap + Holm, 2-second limit | Four comparisons on the same images: control false wins; keep it deployable | {verdict} | Phase 5 calibrates the frozen model with checksums; any test-split look at a rejected candidate would be post hoc |
 | Timing pass and freeze with checksums | A model that cannot run on a CPU or cannot be pinned down is not deployable | See the timing table | Phases 5-7 must match the frozen checksums |
 | Memory-bound runs, pauses and resumes | C2 scans a 1.3-million-row table 16,464 times | Runs paused and resumed three times; recomputed toys matched exactly | Plan long runs on mains power with free memory |
 """

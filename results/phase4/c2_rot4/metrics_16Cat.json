@@ -1,0 +1,16 @@
+{
+  "image_auroc": 77.62237762237763,
+  "pixel_auroc": 92.92552259214206,
+  "pro": 86.34282535547177,
+  "image_auroc_Burrs": 70.21943573667711,
+  "image_auroc_Missing": 80.0,
+  "image_auroc_Stains": 83.9572192513369,
+  "bank_vectors": 16464,
+  "bank_candidates": 658560,
+  "share_of_bank_from_rotated_or_mirrored": 0.749514091350826,
+  "cpu_seconds": {
+    "features_all_variants": 511.0625,
+    "coreset": 274.0,
+    "scoring": 32.625
+  }
+}

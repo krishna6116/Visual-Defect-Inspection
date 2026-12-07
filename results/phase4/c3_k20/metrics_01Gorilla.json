@@ -1,0 +1,12 @@
+{
+  "image_auroc": 57.74647887323944,
+  "pixel_auroc": 95.90735185225336,
+  "pro": 86.37481989301429,
+  "image_auroc_Burrs": 72.5,
+  "image_auroc_Missing": 45.9349593495935,
+  "image_auroc_Stains": 76.66666666666666,
+  "k": 20,
+  "cpu_seconds": {
+    "scoring": 25.671875
+  }
+}

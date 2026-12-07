@@ -2,7 +2,7 @@
 
 An inspector that learns from photos of good parts only, flags defects even when parts arrive at any angle, and decides accept / reject / send to a human with a guaranteed maximum miss rate, running in the browser at $0 serving cost.
 
-**Status: Phase 3 done.** Our own PatchCore reproduces the published MVTec AD score ([docs/REPRODUCTION.md](docs/REPRODUCTION.md)); on toy assemblies seen from many angles it drops to 77.5% image AUROC ([docs/BASELINES.md](docs/BASELINES.md)), the gap Phase 4 tries to close. Work in progress; results appear here as each phase is verified.
+**Status: Phase 4 done.** Our own PatchCore reproduces the published MVTec AD score ([docs/REPRODUCTION.md](docs/REPRODUCTION.md)); on toy assemblies seen from many angles it drops to 77.5% image AUROC ([docs/BASELINES.md](docs/BASELINES.md)). Four pre-registered ideas for angle robustness were tested; none beat PatchCore after correction for multiple comparisons, so PatchCore is kept ([docs/MODEL_SELECTION.md](docs/MODEL_SELECTION.md)). Work in progress; results appear here as each phase is verified.
 
 ## Data
 

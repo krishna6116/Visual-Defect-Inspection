@@ -136,3 +136,30 @@ What we did and why:
 - **C2 (rotations) is worse than PatchCore on every toy so far.** The renders always stand upright, so rotated copies add poses that never occur.
 - **Free repeatability check:** after the first pause, Unicorn's C2 result was recomputed from scratch and came out identical (78.28).
 - Paused while the laptop charges; resume commands updated in CLAUDE.md.
+
+## 2026-12-07 - Phase 4 finished: PatchCore is kept
+
+**Concept: why angles break PatchCore.** The memory bank mixes patches from every viewing angle, so a good patch at a new angle can look unusual (false alarm), and a missing part can still look normal patch by patch (miss).
+
+What happened:
+
+- **All four pre-registered ideas were scored on the selection split** (about 16 CPU hours across four days, with three pauses; toys recomputed after a pause came out identical every time).
+- **C1 DINOv2 at 448 px:** 76.3 overall, but **87.5 on Burrs** against PatchCore's 71.4. A different backbone sees different things.
+- **C2 rotations:** 73.0, significantly worse. The renders always stand upright; rotated copies add poses that never happen and give defects close matches.
+- **C3 angle-matched memory:** 78.9, the best point estimate (+1.4), and better on Missing parts as designed, but the 95% interval includes zero and the Holm-adjusted p is 0.33.
+- **C4 (C1 + C3):** 77.5. The gains did not add up: it kept DINOv2's Burrs strength but lost C3's Missing gain.
+- **Decision by the rule committed in Phase 3: no candidate qualifies, PatchCore stays.** This is a real result, not a failure: "a method wins only if its lower 95% bound beats PatchCore after Holm" is exactly what stops a lucky +1.4 from being called an improvement.
+- **Lesson about compute:** memory, sleep and battery set the pace, not the CPU. Plan long runs plugged in with free memory; measure speed in CPU time.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Addendum with implementation details and the timing rule, before any score | The criteria fixed the ideas; details could still bend | Nothing had to be adjusted after seeing results | Phase 5 gets its own addendum before calibration opens |
+| C1 DINOv2 (224, 448) | Viewpoint-stable features | Burrs 87.5 vs 71.4; weaker on Stains; 224 px too coarse | Resolution matters as much as the backbone |
+| C2 rotation augmentation | Parts turned in the image plane | Significantly worse: augment only with variation the camera can produce | Do not augment beyond real-world variation |
+| C3 angle-matched memory | Missing parts hidden by other angles | Best estimate (+1.4), Missing improved, not significant | The idea is promising but unproven on 1,676 images |
+| C4 combination | Do gains add up? | No | — |
+| Paired bootstrap + Holm + 2 s limit | Four comparisons: control lucky wins; stay deployable | PatchCore kept | Phase 5 calibrates the frozen PatchCore; its test-split comparison (a) has nothing to compare, and any test-split look at C3 would be labelled post hoc |
+| Timing pass and freeze | Must run on a CPU and be pinned down | All under 1 s/image; PatchCore 0.61 s | Phases 5-7 must match the frozen checksums |
+| `verify_phase4.py` | A second route | 10/10; same winner by independent code | Phase 5 verifier redoes thresholds by a sort-based route |

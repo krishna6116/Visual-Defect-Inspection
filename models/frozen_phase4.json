@@ -1,0 +1,94 @@
+{
+  "frozen": "2026-12 (Phase 4, before Phase 5 opens the calibration split)",
+  "winner": "B1",
+  "setting": "B1",
+  "c4_config": null,
+  "rule": "Among candidates with Holm-adjusted p < 0.05 and median scoring time at most 2.0 seconds per image (1 thread, this laptop), the one with the largest point estimate wins. If none qualifies, PatchCore (B1) is kept, and that is the finding.",
+  "selection_split_primary": 77.47874125843883,
+  "code_commit": "56f2c5b4dc3a80629b00fe31685dd35fc90d71cd",
+  "seed": 0,
+  "threads": 1,
+  "backbone": "WideResNet-50 (torchvision IMAGENET1K_V1)",
+  "bank_file_sha256": {
+    "01Gorilla": {
+      "train.npy": "adc7af7d4d582de7e8d2df875a4e3fbc593c9b80ddf780bec2a21e91db94ed63",
+      "b1_coreset_index.npy": "c64318598f1be5de14fb4efa14fc3faed52be95967cc3b163d00b2035d719736"
+    },
+    "02Unicorn": {
+      "train.npy": "0070e20bd4c02cfa2e90657687358548c70dbae7ac5df5170eda422c2ca783de",
+      "b1_coreset_index.npy": "472dbeeec4d49125f2ef3c27b3bd3c9b0ec01b71e9dae228a2e2fcee57220060"
+    },
+    "03Mallard": {
+      "train.npy": "ff5762a08564417ac3143a609dd87fbb5df494f48b5f479f50e1eefc4b97d166",
+      "b1_coreset_index.npy": "549e7f4c9c74e60c4654e681c485e9cebda9abbfd1ce2c98d9678fd19584de68"
+    },
+    "04Turtle": {
+      "train.npy": "39927e38296623a55c72660b8caf7506b693121f66f3c614034afe7618d70649",
+      "b1_coreset_index.npy": "e0a0f891f76f53c9445c9de6acf6a82a62307bb97fc47b1ba62a6a2a3317a675"
+    },
+    "05Whale": {
+      "train.npy": "91eaa399ba3dc267b341186f44484227d1f948a2f1ff7dc9245dba7077c66c24",
+      "b1_coreset_index.npy": "cf48da160a92d13646a2753f08c1196e32a9e5c0c78335ae08edbae3f44daf51"
+    },
+    "06Bird": {
+      "train.npy": "05e3621a0f4b8066046638552a2fc5da6090597e8253902ee23fff6b70b82f24",
+      "b1_coreset_index.npy": "d7f4fa5acab4436e4ccde6a4044ac6eeb176424fe1ae0830d497e0bf615359ac"
+    },
+    "07Owl": {
+      "train.npy": "671649b71c766dc5369700641252ba360b4ed8219a171865f5afda113b2b787e",
+      "b1_coreset_index.npy": "a3369379df7717a67ee3c7bf194e1b399327462bdaed6b9b9fed4b3d89d81e20"
+    },
+    "08Sabertooth": {
+      "train.npy": "3012d43d494d466df5404427c250763051c4f254db7f42ae903d0c4c480ce7e1",
+      "b1_coreset_index.npy": "7759e64e71a7794bb63d9e0f8414173f9fc9466ede96b7856b00cb30e94f7fce"
+    },
+    "09Swan": {
+      "train.npy": "5c820bbc7921caabca9299ebb6aa90e31aa8236d6141a3ca9e9241c7750293e5",
+      "b1_coreset_index.npy": "d32253334e4e330b42b28f0b6ccdcbda89744d77e7f8c10bf495f3bb96a1fe2e"
+    },
+    "10Sheep": {
+      "train.npy": "8506ef58beff8c1308d4f42116445606d0b14d806a39f8a56b0b3a6bd8e699a7",
+      "b1_coreset_index.npy": "581f8b45ca25f63040d6663bd86d704532c2a3143b87c3860d3f76122808f76a"
+    },
+    "11Pig": {
+      "train.npy": "258244f997ca1dc71b2ee7fc03102114378a3961e73ba63d557e3d3cc007daf6",
+      "b1_coreset_index.npy": "9e298e2dfb51ca0a097b9d5c50230acb5ce2f6685d65c5df41354f2fac446f38"
+    },
+    "12Zalika": {
+      "train.npy": "a81ba17a9a9b70ff297829e718b5d28b3bab7063ae5c78248e1b6739777a155c",
+      "b1_coreset_index.npy": "0c42bb4695462bbe7f22f8289ead3e48308e03aecba733e740df26da21ef402b"
+    },
+    "13Pheonix": {
+      "train.npy": "7e8cce048a0507390e98ef1d28ba19d101cf68418764215d3d6365158873e837",
+      "b1_coreset_index.npy": "00d174a0d1ba1f49ef8a57b25f21c4448e3488a1ba259b65aee9e22217b7a05f"
+    },
+    "14Elephant": {
+      "train.npy": "0e3ddf216a58091e67b5508d3ae9ba610debb9b9c7e9d1a066cc765dc922d060",
+      "b1_coreset_index.npy": "dc7318f810d1405d5ae7a920ed2b375f4c084b041b31b26b15907630d22297a2"
+    },
+    "15Parrot": {
+      "train.npy": "a22df2f6dad542f98ecffd2d5dd0d0f2bec46bf61db93291b7b88cd27d202029",
+      "b1_coreset_index.npy": "a377a653fc0c2cf85ed38eb889f4d051250d83f2b61efea3f54c6e3b3b84dda4"
+    },
+    "16Cat": {
+      "train.npy": "c0082fc05a40146dc042c02371581e09b47d166ab47eb20c6d2579136d4aa3ed",
+      "b1_coreset_index.npy": "b2f5b6749c31adcf7b31f89b0d0ca6faaca31f400b2940f94dead920e2177f21"
+    },
+    "17Scorpion": {
+      "train.npy": "876bc2cab2894958d9571df18b1080f7efd1fbc9fb8713649d76a9bb3959f708",
+      "b1_coreset_index.npy": "fb72ec142a0708c52e8aec32c03378545570764da8b485065b156a7a03f34330"
+    },
+    "18Obesobeso": {
+      "train.npy": "9078aa68c71197be75df40f0a4e31c6f442ba99bba78bbfdabb022bcec249972",
+      "b1_coreset_index.npy": "50f80b3f2064fb862da2652d1a31d742f06cfb5844a669b24ac3f9ecd3ad3003"
+    },
+    "19Bear": {
+      "train.npy": "7307c48484a0b55ef345505a799ee0e727fa00cb8b4a6ccc1e22b2d9d791e97a",
+      "b1_coreset_index.npy": "59568bb4ccd38b1aa63698bc50f78ecc394fc49d159a9093d10d88cb2bd261b0"
+    },
+    "20Puppy": {
+      "train.npy": "d33109d1029c383c692914d901d625ac9be7e3b816dda14dc36ac7e69c61260e",
+      "b1_coreset_index.npy": "738d968fb840d1698d05f60583d6cab0fdee84c4f689073ece18660f8355c55a"
+    }
+  }
+}
