@@ -1,0 +1,43 @@
+{
+  "purpose": "Phase 5 addendum to prereg/phase3_criteria.json (phase5): exact procedures, committed before any calibration image is read. Adds detail only; alpha, capacity, mix assumption and the test-split report are unchanged.",
+  "written": "2026-12-08",
+
+  "model": "The frozen Phase 4 model: PatchCore B1 (models/frozen_phase4.json). Its memory bank files must match the frozen SHA-256 before any calibration or test image is scored.",
+
+  "normalisation": {
+    "held_out_scores": "For each toy, training views are numbered in natural order (0.png, 1.png, ...); fold f = views whose position in that order has remainder f when divided by 5 (f = 0..4, 42 views each). For each fold, a PatchCore-10% bank (B1 settings, seed 0) is built from the other four folds' cached B1 training features, and the fold's 42 views are scored against it. This gives 210 held-out good scores per toy.",
+    "standardise": "z = (s - mean) / sd, with the mean and the standard deviation (ddof = 1) of the toy's 210 held-out scores; s is the image score from the full frozen bank. Held-out scores come from banks of 4/5 the size, so they run slightly high; this is accepted and reported, not corrected.",
+    "applies_to": "Selection, calibration and test scores alike, toy by toy."
+  },
+
+  "data_access": "Calibration images are read through GuardedReader('phase5', {'selection', 'calibration'}) and logged. The test split is read only by scripts/open_test_phase5.py, after results/phase5/thresholds.json is committed; that script refuses to run if the thresholds file is uncommitted or if test results already exist.",
+
+  "thresholds": {
+    "alpha": 0.01,
+    "low": "Conformal risk control on the pooled standardised scores of all defective calibration images (n of them): the largest t among the candidate values {each defective calibration score} with (n * FNR_hat(t) + 1) / (n + 1) <= alpha, where FNR_hat(t) = share of defective calibration scores strictly below t. Parts with z < t are accepted. If no candidate qualifies, t = the smallest defective calibration score (accept nothing that scores at or above it).",
+    "high": "Candidates: t_low and every calibration score (good or defective) above t_low. The high threshold is the smallest candidate h >= t_low with 0.95 * P(t_low <= z < h | good) + 0.05 * P(t_low <= z < h | defective) <= 0.10, both shares estimated on the calibration split. Parts with z >= h are rejected; t_low <= z < h go to a human.",
+    "ties": "Comparisons as stated: accept z < t_low; review t_low <= z < h; reject z >= h."
+  },
+
+  "cost_model": {
+    "units": "Relative cost units per part (ASSUMPTIONS, not data): missed defect (defective part accepted) 100; good part scrapped (good part rejected) 10; one human review 1. A human reviewer is assumed to decide every reviewed part correctly (ASSUMPTION).",
+    "sensitivity": "Missed-defect cost 20, 100 and 500 (others fixed).",
+    "policies": {
+      "three_way": "accept / review / reject with t_low and h",
+      "single_threshold": "no human: accept z < t_low, reject the rest (same miss guarantee)",
+      "human_all": "every part reviewed by a human"
+    },
+    "per_1000_parts": "Expected cost per 1,000 parts at the assumed 5% defect mix: 950 x (good-part cost) + 50 x (defective-part cost), with shares estimated on the split being reported."
+  },
+
+  "coverage_simulation": "1,000 random re-splits (seed 0) of the pooled selection + calibration defective images into a calibration part of the calibration split's size and an evaluation part (the rest); the low threshold is set on the first and the miss rate measured on the second. Report the mean miss rate (the guarantee is on the expected miss rate: it should be at most alpha) and the share of runs with miss rate at most alpha.",
+
+  "test_split_report": {
+    "a": "The frozen model is B1, so the Phase 4 comparison (frozen model vs B1) is not applicable; B1's mean per-toy image AUROC on the test split is reported with a 95% bootstrap interval (descriptive confirmation of the Phase 3 level).",
+    "b": "Achieved miss rate on all defective test images, with a Clopper-Pearson 95% interval; also per defect type and per toy (descriptive).",
+    "c": "Review share and scrap share at the 5% mix.",
+    "d": "Cost per 1,000 parts for the three policies at the three missed-defect costs, with 95% bootstrap intervals (2,000 resamples, good and defective images resampled separately, seed 0)."
+  },
+
+  "verification_plan": "scripts/verify_phase5.py: recompute both thresholds with a sort-based implementation (no quantile helper), rerun the coverage simulation with a different seed, recompute the cost table by hand-written arithmetic, recompute z-scores from the stored raw scores and fold statistics, check the frozen checksums, the read logs (no test image before the thresholds commit) and the commit order (criteria, addendum, thresholds, test results)."
+}
