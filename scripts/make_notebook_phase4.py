@@ -50,8 +50,7 @@ def main() -> None:
         "display(Markdown(doc.split('## Decision')[1].split('## Every grid setting')[0]))"))
     c.append(nbf.v4.new_code_cell(
         "display(Image('docs/figures/phase4/candidates.png'))\ndisplay(Image('docs/figures/phase4/by_type.png'))\n"
-        "display(Image('docs/figures/phase4/per_toy.png'))
-display(Image('docs/figures/phase4/angle_coverage.png'))"))
+        "display(Image('docs/figures/phase4/per_toy.png'))\ndisplay(Image('docs/figures/phase4/angle_coverage.png'))"))
     c.append(nbf.v4.new_markdown_cell("## Every setting tried, and what each idea did"))
     c.append(nbf.v4.new_code_cell("display(Markdown(doc.split('## Every grid setting')[1].split('## Figures')[0]))"))
     c.append(nbf.v4.new_markdown_cell("## Frozen model"))
