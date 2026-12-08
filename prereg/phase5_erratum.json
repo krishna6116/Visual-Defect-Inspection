@@ -1,0 +1,6 @@
+{
+  "purpose": "Erratum to the high-threshold rule in prereg/phase3_criteria.json (phase5.high_threshold) and prereg/phase5_addendum.json (thresholds.high). Written and committed 2026-12-08 before any calibration image was read; found by a unit test, not by looking at data.",
+  "problem": "Both texts say the high threshold is the SMALLEST value at or above the low threshold whose expected review share is at most the capacity. Taken literally this is always the low threshold itself: a review band of zero width has a review share of 0, so no part would ever go to a human and the three-way rule would collapse into the single-threshold policy. That contradicts the purpose stated in the same criteria (use the reviewer capacity of 10%).",
+  "corrected_rule": "The high threshold is the LARGEST candidate h >= t_low with 0.95 * P(t_low <= z < h | good) + 0.05 * P(t_low <= z < h | defective) <= 0.10 (shares on the calibration split). Candidates: t_low, every calibration score above t_low, and +infinity (review everything not accepted, if capacity allows). The review share grows with h, so this uses as much of the capacity as possible and scraps as few good parts as possible.",
+  "unchanged": "alpha, the low threshold, the capacity, the 5% mix assumption, the cost model and the test-split report."
+}
