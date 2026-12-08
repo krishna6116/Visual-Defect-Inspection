@@ -70,7 +70,8 @@ def split_rows(folder, ns):
             for r in csv.DictReader(f):
                 r["toy"] = t
                 rows.append(r)
-    worst = max(abs((float(r["score"]) - ns[r["toy"]][0]) / ns[r["toy"]][1] - float(r["z"])) for r in rows)
+    # scores are float32; NumPy 2 keeps float32 when a Python float is subtracted, so z is computed the same way here
+    worst = max(abs(float((np.float32(r["score"]) - ns[r["toy"]][0]) / ns[r["toy"]][1]) - float(r["z"])) for r in rows)
     return rows, worst
 
 
