@@ -50,10 +50,13 @@ def main():
         ax.hist(z[lab], bins=bins, density=True, histtype="step", linewidth=2, color=COLOR["Missing"], label=f"defective ({lab.sum()})")
         ax.axvspan(lo, th["t_low"], color=COLOR["Stains"], alpha=0.08, linewidth=0)
         ax.axvspan(th["t_low"], min(th["t_high"], hi), color="#eda100", alpha=0.10, linewidth=0)
-        for v, name in ((th["t_low"], "accept | human"), (th["t_high"], "human | reject")):
+        for v in (th["t_low"], th["t_high"]):
             if lo <= v <= hi:
                 ax.axvline(v, color=INK2, linewidth=1, linestyle="--")
-                ax.text(v, ax.get_ylim()[1] * 0.97, f" {name}", fontsize=8.5, color=INK2, va="top")
+        top = ax.get_ylim()[1]
+        ax.text(th["t_low"], top * 0.97, "accept ← ", fontsize=8.5, color=INK2, va="top", ha="right")
+        ax.text((th["t_low"] + th["t_high"]) / 2, top * 0.86, "human", fontsize=8.5, color=INK2, va="top", ha="center")
+        ax.text(th["t_high"], top * 0.97, " → reject", fontsize=8.5, color=INK2, va="top", ha="left")
         ax.set_xlabel("standardised PatchCore score z (per toy)")
         ax.set_title(title, loc="left")
         ax.legend(loc="center right")

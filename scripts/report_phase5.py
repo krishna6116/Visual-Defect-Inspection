@@ -70,10 +70,15 @@ def render() -> str:
           + ("The result is consistent with the guarantee (the binomial test does not reject 'at most "
              f"{pc(a, 0)}')." if holds else "The guarantee is NOT met on the test split (the binomial test rejects it).")
           + f" By defect type: Burrs {pc(b['by_type']['Burrs'], 2)}, Missing {pc(b['by_type']['Missing'], 2)}, "
-          f"Stains {pc(b['by_type']['Stains'], 2)}; the guarantee is pooled, not per type or per toy (worst toy "
-          f"{pc(max(b['by_toy'].values()), 1)}).", "",
+          f"Stains {pc(b['by_type']['Stains'], 2)}. **The guarantee is pooled, not per type or per toy:** the worst toy, "
+          f"{max(b['by_toy'], key=b['by_toy'].get)[2:]}, had {pc(max(b['by_toy'].values()), 1)} of its defects accepted, and "
+          f"{sum(v > a for v in b['by_toy'].values())} of {len(b['by_toy'])} toys are above {pc(a, 0)}.", "",
           f"**(c) Workload.** At a {pc(th['defect_mix_assumption'], 0)} defect rate, {pc(c['review_share'])} of parts go to a "
-          f"human (capacity {pc(th['capacity'], 0)}) and {pc(c['scrap_share'])} of all parts are good parts scrapped.", "",
+          f"human (capacity {pc(th['capacity'], 0)}) and {pc(c['scrap_share'])} of all parts are good parts scrapped. "
+          + (f"**The review share exceeds the capacity on the test split.** Unlike the miss rate, the capacity has no "
+             f"statistical guarantee: it was estimated on only {th['n_calibration_good']} good calibration images, and a "
+             "deployment would need a buffer or a re-check of the band." if c["review_share"] > th["capacity"] else
+             "The review share stays within the capacity."), "",
           "**(d) Cost per 1,000 parts** (relative units; ASSUMPTIONS: missed defect cost as shown, scrapped good part 10, "
           "one review 1, reviewers always right; 95% bootstrap intervals):", "",
           "| Missed-defect cost | " + " | ".join(POL[p] for p in POL) + " |", "|---|" + "---:|" * len(POL)]

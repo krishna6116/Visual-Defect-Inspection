@@ -27,3 +27,5 @@ jobs:
         run: python -m scripts.verify_phase3 --no-data
       - name: Phase 4 verification (tuning, Holm decision redone, timing, read logs, criteria before results, doc; no data)
         run: python -m scripts.verify_phase4 --no-data
+      - name: Phase 5 verification (thresholds by sorting, costs by hand, coverage rerun, test results, commit order, doc; no data)
+        run: python -m scripts.verify_phase5 --no-data

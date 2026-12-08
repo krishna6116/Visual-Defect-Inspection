@@ -171,3 +171,28 @@ What happened:
 - **False alarms are where angle matters:** DINOv2 (C1, and C4 which contains it) has fewer false alarms than PatchCore on good parts seen from far-off angles (+7.0, interval +2.2 to +12.1) but more on near views (-6.2); angle-matched memory (C3) is the reverse (+3.6 on middle views, -4.7 on far views). Each idea's gain in one angle range is cancelled by a loss in another, which is why none wins overall.
 - **Read with care:** 24 comparisons, no correction, and different toys in each cell (only toys with images of that kind). It is descriptive and was added after the decision, so it cannot change it; it is a lead for future work (for example, choosing the method by how far a view is from the training views), not a finding.
 - A new verifier check (V11) recomputes the cut points and all 30 cell values by a second route.
+
+## 2026-12-08 - Phase 5: trust layer
+
+**Concept: two thresholds and a guarantee.** Below the low threshold a part is accepted, above the high threshold rejected, in between a person decides. Conformal risk control sets the low threshold from the calibration split so that, on average, at most 1% of defective parts are accepted, provided new parts resemble the calibration parts.
+
+What we did and why:
+
+- **Rules first, and a correction made in the open.** An addendum fixed every procedure before any calibration image was read. A unit test then showed the pre-registered high-threshold wording ("the smallest value within capacity") always equals the low threshold, so no part would ever reach a human. It was corrected in a separate, dated erratum before any data was read, so the change is visible rather than hidden.
+- **One scale for all toys.** Each toy's scores were standardised with held-out good training views (5 folds).
+- **Thresholds frozen in a commit before the test split was opened** (low z -5.47, high z -4.00). The coverage simulation gave a mean miss rate of 0.92%, as promised (the guarantee is on the average: 61% of single runs were at or below 1%).
+- **The test split, opened once:** 26 of 2,481 defects accepted = 1.05% (exact interval 0.69 to 1.53%): consistent with the 1% guarantee. But it is pooled: one toy (Pheonix) lost 14.5% of its defects, and Stains 2.4%.
+- **The price:** to keep misses at 1%, only about 6% of good parts are accepted; 77% of all parts are good parts scrapped, and the review share (12.7%) exceeded the 10% capacity, which has no guarantee. Under the assumed costs, checking every part by hand (1,000 per 1,000 parts) is about 8 times cheaper than the three-way rule (7,892).
+- **Lesson:** a statistical guarantee is only as useful as the detector behind it. With about 79% AUROC, the honest recommendation is human inspection; better detection, not cleverer thresholds, is what would make automation pay.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Addendum and erratum before reading calibration images | Exact rules before any score | A unit test caught a rule that could never send a part to a human | Test every rule on toy cases before using it |
+| Per-toy normalisation | One pair of thresholds for all toys | Works; held-out banks make good parts' z negative, harmless | Phase 6 uses the same scale on real photos |
+| Conformal low threshold | A miss rate a manager can sign off | Mean miss 0.92% in simulation, 1.05% on test | The guarantee is on the average, pooled over toys |
+| High threshold within capacity | People are the scarce resource | Capacity exceeded on test (12.7%): no guarantee there | Add a buffer or re-check the band in deployment |
+| Test split opened once | The honest check | Guarantee held; worst toy 14.5% | Phase 6 asks whether it survives real photos |
+| Cost model, three policies | Turn rates into a decision | All-by-hand is cheapest at this detector quality | Better detection is the lever |
+| `verify_phase5.py` | A second route | 10/10 | Phase 6's verifier reuses these routes |
