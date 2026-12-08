@@ -29,3 +29,4 @@ results/phase2/_verify.log
 results/phase3/_run.log
 results/phase3/_verify.log
 results/phase4/_*.log
+results/phase5/_*
