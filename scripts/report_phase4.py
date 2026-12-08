@@ -88,6 +88,38 @@ def render() -> str:
            f"(PatchCore {b1['image_auroc_Missing']:.1f}): it did not fix the miss it was designed for."),
           f"- **C4:** C1 at {cfg['c1_size']} pixels combined with {partner}: "
           f"{s['all_settings']['c4']['image_auroc']:.1f}.", "",
+          ]
+    ac_path = RES / "angle_coverage.json"
+    if ac_path.exists():
+        ac = json.loads(ac_path.read_text())
+        cands = [c for c in ac["methods"] if c != "B1"]
+        cut = ac["cut_points_distance"]
+        L += ["## By angle coverage (added 2026-12-08, after the decision; descriptive)", "",
+              f"Each selection image's angle coverage is its Phase 1 distance to the nearest training view; the images are split "
+              f"into thirds at {cut[0]:.2f} and {cut[1]:.2f} (near / middle / far: "
+              f"{', '.join(str(ac['images_per_group'][g]) for g in ('near', 'middle', 'far'))} images; "
+              f"{', '.join(str(ac['good_per_group'][g]) for g in ('near', 'middle', 'far'))} of them good). "
+              "*Detection* compares a third's defective images with all good images of the toy; *false alarms* compares all "
+              "defective images with a third's good images (lower = more false alarms). Cells use only toys that have the needed "
+              "images, so PatchCore's level is not comparable across thirds; each candidate's difference from PatchCore within a "
+              "cell is paired. Intervals: paired bootstrap, 2,000 resamples; no multiple-comparison correction, so a single "
+              "interval excluding zero is a hint, not a finding.", "",
+              "| Measure | Third | Toys | PatchCore | " + " | ".join(f"{c} ({ac['methods'][c]})" for c in cands) + " |",
+              "|---|---|---:|---:|" + "---|" * len(cands)]
+        for kind, name in (("detection", "Detection"), ("false_alarms", "False alarms")):
+            for g in ("near", "middle", "far"):
+                c = ac[kind][g]
+                L.append(f"| {name} | {g} | {c['toys']} | {100 * c['B1']:.1f} | " + " | ".join(
+                    f"{100 * c[m]['diff']:+.1f} ({100 * c[m]['diff_ci95'][0]:+.1f} to {100 * c[m]['diff_ci95'][1]:+.1f})"
+                    for m in cands) + " |")
+        fa = ac["false_alarms"]
+        clear = [(m, g) for m in cands for g in ("near", "middle", "far")
+                 if fa[g][m]["diff_ci95"][0] > 0 or fa[g][m]["diff_ci95"][1] < 0]
+        L += ["", "Reading: on false alarms, intervals that exclude zero are "
+              + ("; ".join(f"{m} {g} ({100 * fa[g][m]['diff']:+.1f})" for m, g in clear) if clear else "none")
+              + ". Gains in one angle range that are cancelled by losses in another explain why no candidate wins overall. "
+              f"Script: `scripts/angle_coverage_phase4.py`; [figure]({FIG}/angle_coverage.png).", ""]
+    L += [
           "## Figures", "",
           f"- [Candidates against PatchCore, with intervals]({FIG}/candidates.png)",
           f"- [Per defect type]({FIG}/by_type.png)",

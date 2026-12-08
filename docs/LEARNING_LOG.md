@@ -163,3 +163,11 @@ What happened:
 | Paired bootstrap + Holm + 2 s limit | Four comparisons: control lucky wins; stay deployable | PatchCore kept | Phase 5 calibrates the frozen PatchCore; its test-split comparison (a) has nothing to compare, and any test-split look at C3 would be labelled post hoc |
 | Timing pass and freeze | Must run on a CPU and be pinned down | All under 1 s/image; PatchCore 0.61 s | Phases 5-7 must match the frozen checksums |
 | `verify_phase4.py` | A second route | 10/10; same winner by independent code | Phase 5 verifier redoes thresholds by a sort-based route |
+
+## 2026-12-08 - Phase 4 completed: breakdown by angle coverage
+
+- The guide asks to break results down by toy, defect type **and angle coverage**; the last one had been deferred. Each selection image's angle coverage is its Phase 1 distance to the nearest training view; images were split into near / middle / far thirds.
+- **Detection** of defective images shows no clear dependence on angle for any idea (C2 is worse everywhere).
+- **False alarms are where angle matters:** DINOv2 (C1, and C4 which contains it) has fewer false alarms than PatchCore on good parts seen from far-off angles (+7.0, interval +2.2 to +12.1) but more on near views (-6.2); angle-matched memory (C3) is the reverse (+3.6 on middle views, -4.7 on far views). Each idea's gain in one angle range is cancelled by a loss in another, which is why none wins overall.
+- **Read with care:** 24 comparisons, no correction, and different toys in each cell (only toys with images of that kind). It is descriptive and was added after the decision, so it cannot change it; it is a lead for future work (for example, choosing the method by how far a view is from the training views), not a finding.
+- A new verifier check (V11) recomputes the cut points and all 30 cell values by a second route.

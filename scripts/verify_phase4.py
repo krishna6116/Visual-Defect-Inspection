@@ -174,6 +174,51 @@ def check_decision(sel, chosen):
           f"max {max(timing['max_abs_score_difference'].values()):.1e}")
 
 
+def check_angle_coverage():
+    """Recompute the angle-coverage cut points (sorted-list quantile) and every cell's mean AUROC (rank formula)."""
+    path = os.path.join(RES, "angle_coverage.json")
+    if not os.path.exists(path):
+        return
+    ac = json.load(open(path, encoding="utf-8"))
+    with open(os.path.join(ROOT, "results", "phase1", "test_nearest_train.csv"), encoding="utf-8") as f:
+        dist = {(r["toy"], r["folder"], int(r["number"])): float(r["distance"]) for r in csv.DictReader(f)}
+    v = sorted(dist.values())
+
+    def q(p):  # linear interpolation, as numpy's default
+        pos = (len(v) - 1) * p
+        lo = int(pos)
+        return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (pos - lo)
+
+    cuts = [q(1 / 3), q(2 / 3)]
+    ok = all(abs(a - b) < 1e-12 for a, b in zip(cuts, ac["cut_points_distance"]))
+    names = ("near", "middle", "far")
+    worst, n = 0.0, 0
+    for kind in ("detection", "false_alarms"):
+        for g in names:
+            vals = {m: [] for m in ac["methods"]}
+            for t in toys():
+                rb = rows("B1", t)
+                grp = [names[(dist[(t, r["folder"], int(r["number"]))] > cuts[0]) + (dist[(t, r["folder"], int(r["number"]))] > cuts[1])]
+                       for r in rb]
+                lab = [int(r["label"]) for r in rb]
+                keep = [(l == 0 or gg == g) if kind == "detection" else (l == 1 or gg == g) for l, gg in zip(lab, grp)]
+                kl = [l for l, k in zip(lab, keep) if k]
+                if not (0 < sum(kl) < len(kl)):
+                    continue
+                for m, s in ac["methods"].items():
+                    sc = [float(r[col(s)]) for r in rows(s, t)]
+                    vals[m].append(V2.rank_auroc(kl, [x for x, k in zip(sc, keep) if k]))
+            cell = ac[kind][g]
+            ok &= cell["toys"] == len(vals["B1"])
+            for m in ac["methods"]:
+                mine = float(np.mean(vals[m]))
+                stored = cell["B1"] if m == "B1" else cell[m]["auroc"]
+                worst = max(worst, abs(mine - stored))
+                n += 1
+    check("V11 angle-coverage breakdown: cut points and every cell's AUROC recomputed (sorted quantile, rank formula)",
+          ok and worst < 1e-12, f"{n} cell values, worst diff {worst:.1e}")
+
+
 def check_doc():
     r = subprocess.run([sys.executable, "-m", "scripts.report_phase4", "--check"], cwd=ROOT, capture_output=True, text=True)
     out = (r.stdout + r.stderr).strip().splitlines()
@@ -269,6 +314,7 @@ def main(argv=None) -> int:
     check_logs(split)
     chosen, _ = check_aurocs_and_tuning(sel, cfg)
     check_decision(sel, chosen)
+    check_angle_coverage()
     check_doc()
     if not args.no_data:
         check_features(split)

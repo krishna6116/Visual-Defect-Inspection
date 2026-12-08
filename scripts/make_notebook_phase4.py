@@ -26,6 +26,7 @@ def why_table() -> str:
 | C3, compare with the most similar views only | Missing parts look normal when every angle is in the bank | Missing {a[ch['C3']]['image_auroc_Missing']:.1f} vs {b1['image_auroc_Missing']:.1f}; overall {a[ch['C3']]['image_auroc']:.1f} | Pose-aware matching is the idea that targets the right failure |
 | C4, combine C1 with the better of C2 and C3 | Do the gains add up? | {a['c4']['image_auroc']:.1f} | — |
 | Paired bootstrap + Holm, 2-second limit | Four comparisons on the same images: control false wins; keep it deployable | {verdict} | Phase 5 calibrates the frozen model with checksums; any test-split look at a rejected candidate would be post hoc |
+| Breakdown by angle coverage (descriptive, added after the decision) | Does an idea help where training views are far away? | False alarms: DINOv2 better on far views (+7) but worse on near ones; C3 the reverse | Gains in one angle range cancel losses in another; a hint for future work, not a result |
 | Timing pass and freeze with checksums | A model that cannot run on a CPU or cannot be pinned down is not deployable | See the timing table | Phases 5-7 must match the frozen checksums |
 | Memory-bound runs, pauses and resumes | C2 scans a 1.3-million-row table 16,464 times | Runs paused and resumed three times; recomputed toys matched exactly | Plan long runs on mains power with free memory |
 """
@@ -49,7 +50,8 @@ def main() -> None:
         "display(Markdown(doc.split('## Decision')[1].split('## Every grid setting')[0]))"))
     c.append(nbf.v4.new_code_cell(
         "display(Image('docs/figures/phase4/candidates.png'))\ndisplay(Image('docs/figures/phase4/by_type.png'))\n"
-        "display(Image('docs/figures/phase4/per_toy.png'))"))
+        "display(Image('docs/figures/phase4/per_toy.png'))
+display(Image('docs/figures/phase4/angle_coverage.png'))"))
     c.append(nbf.v4.new_markdown_cell("## Every setting tried, and what each idea did"))
     c.append(nbf.v4.new_code_cell("display(Markdown(doc.split('## Every grid setting')[1].split('## Figures')[0]))"))
     c.append(nbf.v4.new_markdown_cell("## Frozen model"))

@@ -42,6 +42,21 @@ p = one-sided paired bootstrap (5,000 resamples within toys); Holm over the four
 - **C3 (angle-matched memory):** comparing only with the most similar training views raises Missing parts to 78.9 (PatchCore 75.8), the miss it was designed for; Stains move to 88.1.
 - **C4:** C1 at 448 pixels combined with C3 (k = 20): 77.5.
 
+## By angle coverage (added 2026-12-08, after the decision; descriptive)
+
+Each selection image's angle coverage is its Phase 1 distance to the nearest training view; the images are split into thirds at 5.86 and 7.68 (near / middle / far: 559, 558, 559 images; 80, 53, 61 of them good). *Detection* compares a third's defective images with all good images of the toy; *false alarms* compares all defective images with a third's good images (lower = more false alarms). Cells use only toys that have the needed images, so PatchCore's level is not comparable across thirds; each candidate's difference from PatchCore within a cell is paired. Intervals: paired bootstrap, 2,000 resamples; no multiple-comparison correction, so a single interval excluding zero is a hint, not a finding.
+
+| Measure | Third | Toys | PatchCore | C1 (c1_448) | C2 (c2_rot4) | C3 (c3_k20) | C4 (c4) |
+|---|---|---:|---:|---|---|---|---|
+| Detection | near | 16 | 75.9 | +1.0 (-5.1 to +6.9) | -4.8 (-8.3 to -1.3) | -0.1 (-2.7 to +2.5) | +2.2 (-3.6 to +8.2) |
+| Detection | middle | 18 | 75.3 | -2.2 (-7.5 to +3.0) | -4.0 (-7.3 to -0.9) | -0.2 (-3.4 to +2.6) | -0.5 (-5.3 to +4.5) |
+| Detection | far | 15 | 80.9 | -0.6 (-5.6 to +4.4) | -4.7 (-7.7 to -1.8) | +1.5 (-1.2 to +4.4) | +0.7 (-3.9 to +5.5) |
+| False alarms | near | 14 | 81.0 | -6.2 (-9.5 to -2.7) | -4.8 (-7.2 to -2.4) | +1.5 (-0.4 to +3.5) | -2.7 (-6.0 to +1.0) |
+| False alarms | middle | 14 | 78.7 | -1.6 (-5.8 to +2.5) | -4.8 (-8.5 to -1.4) | +3.6 (+0.9 to +6.2) | -0.6 (-4.4 to +3.3) |
+| False alarms | far | 11 | 72.3 | +7.0 (+2.2 to +12.1) | -3.3 (-6.3 to -0.5) | -4.7 (-8.0 to -1.5) | +7.0 (+1.8 to +12.4) |
+
+Reading: on false alarms, intervals that exclude zero are C1 near (-6.2); C1 far (+7.0); C2 near (-4.8); C2 middle (-4.8); C2 far (-3.3); C3 middle (+3.6); C3 far (-4.7); C4 far (+7.0). Gains in one angle range that are cancelled by losses in another explain why no candidate wins overall. Script: `scripts/angle_coverage_phase4.py`; [figure](figures/phase4/angle_coverage.png).
+
 ## Figures
 
 - [Candidates against PatchCore, with intervals](figures/phase4/candidates.png)
