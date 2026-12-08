@@ -1,0 +1,56 @@
+{
+  "alpha": 0.01,
+  "capacity": 0.1,
+  "defect_mix_assumption": 0.05,
+  "costs_assumption": {
+    "miss": 100.0,
+    "scrap_good": 10.0,
+    "review": 1.0
+  },
+  "n_calibration_good": 125,
+  "n_calibration_defective": 988,
+  "t_low": -5.470164775848389,
+  "t_high": -4.002243518829346,
+  "calibration_shares": {
+    "good_accept": 0.072,
+    "good_review": 0.096,
+    "good_reject": 0.832,
+    "defect_accept": 0.008097165991902834,
+    "defect_review": 0.0354251012145749,
+    "defect_reject": 0.9564777327935222
+  },
+  "calibration_review_share_at_mix": 0.09297125506072874,
+  "calibration_scrap_share_at_mix": 0.7903999999999999,
+  "calibration_miss_rate": 0.008097165991902834,
+  "calibration_miss_rate_by_type": {
+    "Burrs": 0.02032520325203252,
+    "Missing": 0.005535055350553505,
+    "Stains": 0.0
+  },
+  "calibration_cost_per_1000": {
+    "miss_cost_20": {
+      "three_way": 8005.068421052631,
+      "single_threshold": 8824.097165991901,
+      "human_all": 1000.0
+    },
+    "miss_cost_100": {
+      "three_way": 8037.4570850202435,
+      "single_threshold": 8856.485829959514,
+      "human_all": 1000.0
+    },
+    "miss_cost_500": {
+      "three_way": 8199.4004048583,
+      "single_threshold": 9018.42914979757,
+      "human_all": 1000.0
+    }
+  },
+  "coverage_simulation": {
+    "runs": 1000,
+    "n_cal": 988,
+    "n_eval": 1482,
+    "mean_miss_rate": 0.009152496626180836,
+    "share_runs_at_or_below_alpha": 0.611,
+    "miss_rate_p95": 0.016194331983805668
+  },
+  "held_out_note": "held-out training scores come from banks of 4/5 the size, so z of good parts is slightly negative"
+}
