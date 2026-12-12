@@ -196,3 +196,28 @@ What we did and why:
 | Test split opened once | The honest check | Guarantee held; worst toy 14.5% | Phase 6 asks whether it survives real photos |
 | Cost model, three policies | Turn rates into a decision | All-by-hand is cheapest at this detector quality | Better detection is the lever |
 | `verify_phase5.py` | A second route | 10/10 | Phase 6's verifier reuses these routes |
+
+## 2026-12-12 - Phase 6: from renders to real photos
+
+**Concept: sim-to-real transfer.** Renders have perfect lighting and clean backgrounds; real photos have glare, shadows and clutter. A model that has only seen renders may treat those differences as defects. The final test runs the frozen model and the Phase 5 thresholds once, unchanged, on real photos of the 10 toys that have them.
+
+What we did and why:
+
+- **Rules, then the unpack, then the scores, in that order on the record.** An addendum fixed how photos and masks are prepared, which scale and thresholds apply and every metric, before MAD-Real existed on disk. The unpack script refused to run unless the model was frozen, the thresholds unchanged and the archive matched its checksum; it wrote a log that was committed before any photo was scored. The verifier checks this order with git.
+- **Primary run (bank from renders):** pooled image AUROC 59.5 (50.5 to 67.8), against 83.8 on renders of the same toys. Every real photo, good or defective, scored above the reject threshold (good photos' median z 5.6, against -2.9 for good renders).
+- **The guarantee "held" in a useless way:** 0 of 221 defects were accepted, because nothing was accepted. A line would scrap every part.
+- **Reference run (bank from 490 real good photos):** pooled AUROC 62.7. Real training photos do not fix the ranking, so the gap in ranking is mostly that MAD-Real is hard for PatchCore; the gap in thresholds is the render-to-photo shift.
+- **Drift check:** a two-sample KS test of good photos against good renders gives D = 1.00 (no overlap at all), p 1e-44. A simple monitor would have warned before the first part was scrapped.
+- **Odd case, noted not tested:** Parrot's reference AUROC is 4.3: its 5 good test photos look less like the training photos than the defective ones do, which suggests they were taken differently.
+- **Lesson:** a guarantee is a promise about parts that resemble the calibration parts. Change the camera and the promise is void; recalibrate on the real camera and keep a drift monitor running.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Addendum and unpack script before unpacking | The final test only counts if nothing was tuned on it | git log proves the order | Every real-photo claim rests on it |
+| Unpack once, logged | One look, on the record | Counts match Phase 0 | MAD-Real is spent as a test set |
+| Primary run | Measures what survives a real camera | AUROC 59.5; all photos rejected; scrap 95% | Render thresholds cannot be used on photos |
+| Reference run | Separates the camera shift from how hard the photos are | AUROC 62.7: real photos alone do not fix it | Better features or more real data are needed |
+| Drift check | Would a monitor have warned? | Yes, at once (D = 1.00) | A score monitor belongs in any deployment |
+| `verify_phase6.py` | A second route | 11/11 | Phase 7 (ONNX INT8) is checked against these scores |

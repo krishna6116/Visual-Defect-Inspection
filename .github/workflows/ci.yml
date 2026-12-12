@@ -29,3 +29,7 @@ jobs:
         run: python -m scripts.verify_phase4 --no-data
       - name: Phase 5 verification (thresholds by sorting, costs by hand, coverage rerun, test results, commit order, doc; no data)
         run: python -m scripts.verify_phase5 --no-data
+      - name: Phase 6 verification (MAD-Real metrics by a second route, commit order around the unpack, doc; no data)
+        run: python -m scripts.verify_phase6 --no-data
+      - name: Phase 6 report is up to date
+        run: python -m scripts.report_phase6 --check
