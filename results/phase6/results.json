@@ -1,0 +1,234 @@
+{
+  "opened": "2026-12-12T14:40:52",
+  "t_low": -5.470164775848389,
+  "t_high": -4.002243518829346,
+  "alpha": 0.01,
+  "n_good": 50,
+  "n_defective": 221,
+  "per_toy": {
+    "Bear": {
+      "sim_toy": "19Bear",
+      "n_good": 5,
+      "n_defective": 24,
+      "defect_types": [
+        "Stains"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.6083333333333334,
+      "primary_pixel_auroc": 0.7668919907955147,
+      "primary_pro": 0.42177277640788047,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.85,
+      "reference_held_out_mean": 1.9385902007420859,
+      "reference_held_out_sd": 0.10804983676726812
+    },
+    "Bird": {
+      "sim_toy": "06Bird",
+      "n_good": 5,
+      "n_defective": 22,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.4545454545454546,
+      "primary_pixel_auroc": 0.31293148122736597,
+      "primary_pro": 0.03350631083920527,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.7090909090909091,
+      "reference_held_out_mean": 2.070682468322607,
+      "reference_held_out_sd": 0.1901637417338865
+    },
+    "Elephant": {
+      "sim_toy": "14Elephant",
+      "n_good": 5,
+      "n_defective": 18,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.7888888888888889,
+      "primary_pixel_auroc": 0.7913693103059047,
+      "primary_pro": 0.40657570117933445,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.43333333333333324,
+      "reference_held_out_mean": 2.0237835521499314,
+      "reference_held_out_sd": 0.13356162177746145
+    },
+    "Parrot": {
+      "sim_toy": "15Parrot",
+      "n_good": 5,
+      "n_defective": 23,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.4869565217391304,
+      "primary_pixel_auroc": 0.5486581666765729,
+      "primary_pro": 0.0539391615064418,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.043478260869565216,
+      "reference_held_out_mean": 1.935184284132354,
+      "reference_held_out_sd": 0.1862665956297415
+    },
+    "Pig": {
+      "sim_toy": "11Pig",
+      "n_good": 5,
+      "n_defective": 17,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.9058823529411765,
+      "primary_pixel_auroc": 0.2993745012398613,
+      "primary_pro": 0.00011697357577407435,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.45882352941176463,
+      "reference_held_out_mean": 1.943314200845258,
+      "reference_held_out_sd": 0.20409587449863456
+    },
+    "Puppy": {
+      "sim_toy": "20Puppy",
+      "n_good": 5,
+      "n_defective": 20,
+      "defect_types": [
+        "Stains"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.9,
+      "primary_pixel_auroc": 0.9610344997449223,
+      "primary_pro": 0.7768170445660426,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.98,
+      "reference_held_out_mean": 1.8761323042537854,
+      "reference_held_out_sd": 0.12251023224413823
+    },
+    "Scorpion": {
+      "sim_toy": "17Scorpion",
+      "n_good": 5,
+      "n_defective": 23,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.5565217391304348,
+      "primary_pixel_auroc": 0.5887152268264024,
+      "primary_pro": 0.18274688516331036,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.34782608695652173,
+      "reference_held_out_mean": 1.9748819341846542,
+      "reference_held_out_sd": 0.13213631822219607
+    },
+    "Turtle": {
+      "sim_toy": "04Turtle",
+      "n_good": 5,
+      "n_defective": 21,
+      "defect_types": [
+        "Stains"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.780952380952381,
+      "primary_pixel_auroc": 0.9415409990196357,
+      "primary_pro": 0.780294842274796,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 1.0,
+      "reference_held_out_mean": 1.9346204068925645,
+      "reference_held_out_sd": 0.12767435401436586
+    },
+    "Unicorn": {
+      "sim_toy": "02Unicorn",
+      "n_good": 5,
+      "n_defective": 21,
+      "defect_types": [
+        "Missing"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.8857142857142857,
+      "primary_pixel_auroc": 0.49712284023918374,
+      "primary_pro": 0.06396622399999455,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.5238095238095237,
+      "reference_held_out_mean": 1.8541335389018059,
+      "reference_held_out_sd": 0.10636201377368348
+    },
+    "Whale": {
+      "sim_toy": "05Whale",
+      "n_good": 5,
+      "n_defective": 32,
+      "defect_types": [
+        "Stains"
+      ],
+      "n_defective_without_pixels": 0,
+      "primary_image_auroc": 0.9437500000000001,
+      "primary_pixel_auroc": 0.8665604740027282,
+      "primary_pro": 0.6063568243638264,
+      "primary_miss_rate": 0.0,
+      "reference_image_auroc": 0.89375,
+      "reference_held_out_mean": 1.8542381996909778,
+      "reference_held_out_sd": 0.14729751653118672
+    }
+  },
+  "primary": {
+    "pooled_image_auroc": 0.5952941176470589,
+    "pooled_image_auroc_ci95": [
+      0.504524886877828,
+      0.6782828054298643
+    ],
+    "mean_per_toy_image_auroc": 0.7311544957245084,
+    "mean_per_toy_pixel_auroc": 0.6574199490078092,
+    "mean_per_toy_pro": 0.33260927438766064,
+    "miss_rate": {
+      "misses": 0,
+      "n": 221,
+      "rate": 0.0,
+      "clopper_pearson_95": [
+        0.0,
+        0.016553226644565586
+      ],
+      "one_sided_binomial_p_rate_gt_alpha": 1.0,
+      "guarantee_holds": true,
+      "by_type": {
+        "Missing": 0.0,
+        "Stains": 0.0
+      }
+    },
+    "shares": {
+      "good_accept": 0.0,
+      "good_review": 0.0,
+      "good_reject": 1.0,
+      "defect_accept": 0.0,
+      "defect_review": 0.0,
+      "defect_reject": 1.0
+    },
+    "review_share_at_mix": 0.0,
+    "scrap_share_at_mix": 0.95,
+    "median_good_z": 5.642374038696289,
+    "median_defective_z": 6.372350215911865
+  },
+  "reference": {
+    "pooled_image_auroc": 0.6271493212669683,
+    "pooled_image_auroc_ci95": [
+      0.5524886877828055,
+      0.692579185520362
+    ],
+    "mean_per_toy_image_auroc": 0.6240111643471618
+  },
+  "madsim_same_toys": {
+    "pooled_image_auroc": 0.8376944738749791,
+    "pooled_image_auroc_ci95": [
+      0.8078796771315452,
+      0.8672501463781854
+    ],
+    "miss_rate": 0.0022026431718061676,
+    "review_share_at_mix": 0.17590893882785924,
+    "scrap_share_at_mix": 0.715506329113924,
+    "median_good_z": -2.9401744604110718
+  },
+  "drift_ks": {
+    "statistic": 1.0,
+    "p": 1.0184524886280112e-44,
+    "alpha": 0.01,
+    "drift_detected": true,
+    "n_real_good": 50,
+    "n_sim_calibration_good": 125
+  }
+}
