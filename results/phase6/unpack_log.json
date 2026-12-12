@@ -1,0 +1,130 @@
+{
+  "unpacked_at": "2026-12-12T14:40:52",
+  "archive": "MAD-Real.zip",
+  "archive_sha256": "42b86ac871a212a2d6a76f8393de9cd1ad0f1cdaff931990525f56eea61d7124",
+  "target": "data/raw/mad_real",
+  "files": 982,
+  "counts_match_phase0_listing": true,
+  "classes": {
+    "Bear": {
+      "ground_truth": {
+        "Stains": 24
+      },
+      "test": {
+        "Stains": 24,
+        "good": 5
+      },
+      "train": {
+        "good": 45
+      }
+    },
+    "Bird": {
+      "ground_truth": {
+        "Missing": 22
+      },
+      "test": {
+        "Missing": 22,
+        "good": 5
+      },
+      "train": {
+        "good": 52
+      }
+    },
+    "Elephant": {
+      "ground_truth": {
+        "Missing": 18
+      },
+      "test": {
+        "Missing": 18,
+        "good": 5
+      },
+      "train": {
+        "good": 48
+      }
+    },
+    "Parrot": {
+      "ground_truth": {
+        "Missing": 23
+      },
+      "test": {
+        "Missing": 23,
+        "good": 5
+      },
+      "train": {
+        "good": 49
+      }
+    },
+    "Pig": {
+      "ground_truth": {
+        "Missing": 17
+      },
+      "test": {
+        "Missing": 17,
+        "good": 5
+      },
+      "train": {
+        "good": 58
+      }
+    },
+    "Puppy": {
+      "ground_truth": {
+        "Stains": 20
+      },
+      "test": {
+        "Stains": 20,
+        "good": 5
+      },
+      "train": {
+        "good": 46
+      }
+    },
+    "Scorpion": {
+      "ground_truth": {
+        "Missing": 23
+      },
+      "test": {
+        "Missing": 23,
+        "good": 5
+      },
+      "train": {
+        "good": 51
+      }
+    },
+    "Turtle": {
+      "ground_truth": {
+        "Stains": 21
+      },
+      "test": {
+        "Stains": 21,
+        "good": 5
+      },
+      "train": {
+        "good": 45
+      }
+    },
+    "Unicorn": {
+      "ground_truth": {
+        "Missing": 21
+      },
+      "test": {
+        "Missing": 21,
+        "good": 5
+      },
+      "train": {
+        "good": 48
+      }
+    },
+    "Whale": {
+      "ground_truth": {
+        "Stains": 32
+      },
+      "test": {
+        "Stains": 32,
+        "good": 5
+      },
+      "train": {
+        "good": 48
+      }
+    }
+  }
+}
