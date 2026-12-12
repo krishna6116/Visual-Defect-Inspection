@@ -12,7 +12,7 @@ OUT = Path("notebooks/06_sim_to_real.ipynb")
 
 
 def why_table() -> str:
-    r = json.loads(Path("results/phase6/results.json").read_text())
+    r = json.loads(Path("results/phase6_madreal.json").read_text())
     p, ref, sim, ks = r["primary"], r["reference"], r["madsim_same_toys"], r["drift_ks"]
     mr = p["miss_rate"]
     return f"""## Why we did these tasks
@@ -23,8 +23,9 @@ def why_table() -> str:
 | Unpack MAD-Real once, log it | One look at the final test, on the record | {r['n_good']} good and {r['n_defective']} defective test photos, counts match Phase 0 | MAD-Real is now spent as a test set |
 | Primary run: frozen render model, Phase 5 thresholds | Measures what survives the move to a real camera | Pooled AUROC {100 * p['pooled_image_auroc']:.1f} vs {100 * sim['pooled_image_auroc']:.1f} on renders; every photo rejected, so 0/{mr['n']} misses but {100 * p['scrap_share_at_mix']:.0f}% of parts scrapped | Thresholds from renders cannot be used on photos |
 | Reference run: bank from real good photos | Separates the render-to-photo gap from how hard the photos are | Pooled AUROC {100 * ref['pooled_image_auroc']:.1f}: real training photos do not fix the ranking | Better features or more real data are needed, not just recalibration |
+| Per-defect-type table (from saved scores, no photo re-read) | The rules promised results per toy and per defect type | With real-photo banks stains are found ({100 * r['by_type']['Stains']['reference_pooled_image_auroc_vs_all_good']:.1f}) but missing parts are not ({100 * r['by_type']['Missing']['reference_pooled_image_auroc_vs_all_good']:.1f}) | Missing parts need a method that knows what should be there |
 | Drift check (KS) | Would a monitor have warned? | D = {ks['statistic']:.2f}, p = {ks['p']:.0e}: good photos and good renders do not overlap | A score-distribution monitor belongs in any deployment |
-| `verify_phase6.py` | A second route for every number | Rank-formula AUROC, beta-quantile interval, hand-written KS and Pillow masks all agree | Phase 7 (ONNX INT8) is checked against these same scores |
+| `verify_phase6.py` | A second route for every number | Rank-formula AUROC, redrawn bootstrap, beta-quantile interval, hand-written KS, Pillow masks and refitted reference scaling all agree | Phase 7 (ONNX INT8) is checked against these same scores |
 """
 
 

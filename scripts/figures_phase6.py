@@ -44,7 +44,7 @@ def z_real(kind, toys):
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     style()
-    res = json.loads((RES / "results.json").read_text())
+    res = json.loads(Path("results/phase6_madreal.json").read_text())
     real = sorted(res["per_toy"])
     sim = [res["per_toy"][t]["sim_toy"] for t in real]
     th = json.loads(Path("results/phase5/thresholds.json").read_text())

@@ -1,9 +1,10 @@
 """Phase 6: the one-time final test on real photos (prereg/phase3_criteria.json phase6 + prereg/phase6_addendum.json).
 
-Run:  python -m scripts.run_phase6
+Run:  python -m scripts.run_phase6                 (the one-time run; refuses nothing by itself, the unpack script guards MAD-Real)
+      python -m scripts.run_phase6 --summary-only  (rebuild pooled results from saved scores; no image read)
 Primary run: frozen PatchCore banks from MAD-Sim renders, Phase 5 per-toy scale and thresholds, unchanged.
 Reference run: banks from MAD-Real's own good training photos (AUROC only).
-Outputs: results/phase6/primary/scores_<toy>.csv, results/phase6/reference/scores_<toy>.csv, results/phase6/results.json,
+Outputs: results/phase6/primary/scores_<toy>.csv, results/phase6/reference/scores_<toy>.csv, results/phase6_madreal.json,
 maps in data/features/madreal/ (git-ignored), read log results/phase6/logs/access_phase6.csv.gz.
 """
 from __future__ import annotations
@@ -31,6 +32,7 @@ OUT = Path("results/phase6")
 CACHE = Path("data/features/madreal")
 FOLDERS = ("Missing", "Stains", "good")
 BATCH = 8
+RESULTS = Path("results/phase6_madreal.json")  # the guide's file name
 
 
 def sim_name(real: str, sim_toys) -> str:
@@ -71,7 +73,99 @@ def pooled_auroc_ci(labels, z, seed=0, n=2000):
     return S.auroc(labels, z), np.percentile(draws, [2.5, 97.5]).tolist()
 
 
-def main() -> int:
+def saved(kind: str, real_toys):
+    """Labels, z (float32, as computed in the run) and defect folder from the saved per-image scores."""
+    lab, z, fold = [], [], []
+    for real in real_toys:
+        with open(OUT / kind / f"scores_{real}.csv", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                lab.append(r["label"] == "1")
+                z.append(float(r["z"]))
+                fold.append(r["folder"])
+    return np.array(lab), np.array(z, dtype=np.float32), np.array(fold)
+
+
+def summarise(per_toy: dict, th: dict, real_toys, sim_toys) -> dict:
+    """Pooled results from the saved per-image scores (no image is read)."""
+    t_low, t_high = th["t_low"], th["t_high"]
+    lab, z, fold = saved("primary", real_toys)
+    lab_r, z_r, _ = saved("reference", real_toys)
+    pooled, ci = pooled_auroc_ci(lab, z)
+    pooled_r, ci_r = pooled_auroc_ci(lab_r, z_r)
+    good, defect = z[~lab], z[lab]
+    k, n = int((defect < t_low).sum()), int(len(defect))
+    cp = sps.binomtest(k, n).proportion_ci(confidence_level=0.95, method="exact")
+    p_bin = float(sps.binomtest(k, n, p=th["alpha"], alternative="greater").pvalue)
+    sh = D.band_shares(good, defect, t_low, t_high)
+    by_type = {}
+    for d in sorted(set(fold[lab])):
+        sel = fold == d
+        toys = sorted(t for t, v in per_toy.items() if d in v["defect_types"])
+        dsh = D.band_shares(good, z[sel], t_low, t_high)
+        by_type[d] = {"n_defective": int(sel.sum()), "toys": toys,
+                      "primary_pooled_image_auroc_vs_all_good": S.auroc(np.r_[np.zeros(len(good)), np.ones(sel.sum())], np.r_[good, z[sel]]),
+                      "reference_pooled_image_auroc_vs_all_good": S.auroc(np.r_[np.zeros((~lab_r).sum()), np.ones(sel.sum())], np.r_[z_r[~lab_r], z_r[sel]]),
+                      "mean_per_toy_image_auroc": float(np.mean([per_toy[t]["primary_image_auroc"] for t in toys])),
+                      "mean_per_toy_pixel_auroc": float(np.mean([per_toy[t]["primary_pixel_auroc"] for t in toys])),
+                      "mean_per_toy_pro": float(np.mean([per_toy[t]["primary_pro"] for t in toys])),
+                      "miss_rate": dsh["defect_accept"], "review_share_of_defects": dsh["defect_review"],
+                      "reject_share_of_defects": dsh["defect_reject"]}
+    # same 10 toys on the MAD-Sim test split (Phase 5 scores), for comparison
+    sim_lab, sim_z = [], []
+    for real in real_toys:
+        with open(f"results/phase5/test/scores_{sim_name(real, sim_toys)}.csv", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["folder"] in ("good", "Missing", "Stains"):
+                    sim_lab.append(r["label"] == "1")
+                    sim_z.append(float(r["z"]))
+    sim_lab, sim_z = np.array(sim_lab), np.array(sim_z)
+    sim_pooled, sim_ci = pooled_auroc_ci(sim_lab, sim_z)
+    sim_sh = D.band_shares(sim_z[~sim_lab], sim_z[sim_lab], t_low, t_high)
+    cal_good = []
+    for t in sim_toys:
+        with open(f"results/phase5/calibration/scores_{t}.csv", encoding="utf-8") as fh:
+            cal_good += [float(r["z"]) for r in csv.DictReader(fh) if r["label"] == "0"]
+    ks = sps.ks_2samp(good, cal_good)
+    return {"opened": json.loads((OUT / "unpack_log.json").read_text())["unpacked_at"],
+            "t_low": t_low, "t_high": t_high, "alpha": th["alpha"],
+            "n_good": int((~lab).sum()), "n_defective": n, "per_toy": per_toy,
+            "primary": {"pooled_image_auroc": pooled, "pooled_image_auroc_ci95": ci,
+                        "mean_per_toy_image_auroc": float(np.mean([v["primary_image_auroc"] for v in per_toy.values()])),
+                        "mean_per_toy_pixel_auroc": float(np.mean([v["primary_pixel_auroc"] for v in per_toy.values()])),
+                        "mean_per_toy_pro": float(np.mean([v["primary_pro"] for v in per_toy.values()])),
+                        "miss_rate": {"misses": k, "n": n, "rate": k / n, "clopper_pearson_95": [cp.low, cp.high],
+                                      "one_sided_binomial_p_rate_gt_alpha": p_bin, "guarantee_holds": p_bin >= 0.05,
+                                      "by_type": {d: v["miss_rate"] for d, v in by_type.items()}},
+                        "shares": sh, "review_share_at_mix": D.review_share(sh),
+                        "scrap_share_at_mix": (1 - D.DEFECT_MIX) * sh["good_reject"],
+                        "median_good_z": float(np.median(good)), "median_defective_z": float(np.median(defect))},
+            "reference": {"pooled_image_auroc": pooled_r, "pooled_image_auroc_ci95": ci_r,
+                          "mean_per_toy_image_auroc": float(np.mean([v["reference_image_auroc"] for v in per_toy.values()]))},
+            "madsim_same_toys": {"pooled_image_auroc": sim_pooled, "pooled_image_auroc_ci95": sim_ci,
+                                 "miss_rate": sim_sh["defect_accept"], "review_share_at_mix": D.review_share(sim_sh),
+                                 "scrap_share_at_mix": (1 - D.DEFECT_MIX) * sim_sh["good_reject"],
+                                 "median_good_z": float(np.median(sim_z[~sim_lab]))},
+            "drift_ks": {"statistic": float(ks.statistic), "p": float(ks.pvalue), "alpha": 0.01, "drift_detected": bool(ks.pvalue < 0.01),
+                         "n_real_good": int(len(good)), "n_sim_calibration_good": len(cal_good)},
+            "by_type": by_type}
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summary-only", action="store_true",
+                    help="rebuild the pooled results from the saved per-image scores and per-toy metrics; reads no image")
+    if ap.parse_args(argv).summary_only:
+        old = json.loads(RESULTS.read_text())
+        th = json.loads(Path("results/phase5/thresholds.json").read_text())
+        res = summarise(old["per_toy"], th, sorted(old["per_toy"]), sorted(load_split()))
+        RESULTS.write_text(json.dumps(res, indent=2) + "\n", newline="\n")
+        print(f"Rewrote {RESULTS} from saved scores")
+        return 0
+    return run()
+
+
+def run() -> int:
     for path in ("results/phase6/unpack_log.json", "results/phase5/thresholds.json"):
         if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", path]).returncode or \
            subprocess.run(["git", "ls-files", "--error-unmatch", path], capture_output=True).returncode:
@@ -136,57 +230,9 @@ def main() -> int:
     (OUT / "logs").mkdir(exist_ok=True)
     reader.save_log(OUT / "logs" / "access_phase6.csv.gz")
 
-    lab = np.concatenate([v[0] for v in prim.values()])
-    z = np.concatenate([v[1] for v in prim.values()])
-    fold = np.concatenate([v[2] for v in prim.values()])
-    pooled, ci = pooled_auroc_ci(lab, z)
-    lab_r = np.concatenate([v[0] for v in ref.values()])
-    z_r = np.concatenate([v[1] for v in ref.values()])
-    pooled_r, ci_r = pooled_auroc_ci(lab_r, z_r)
-    good, defect = z[~lab], z[lab]
-    k, n = int((defect < t_low).sum()), int(len(defect))
-    cp = sps.binomtest(k, n).proportion_ci(confidence_level=0.95, method="exact")
-    p_bin = float(sps.binomtest(k, n, p=th["alpha"], alternative="greater").pvalue)
-    sh = D.band_shares(good, defect, t_low, t_high)
-    # same 10 toys on the MAD-Sim test split (Phase 5 scores), for comparison
-    sim_lab, sim_z = [], []
-    for real in real_toys:
-        with open(f"results/phase5/test/scores_{sim_name(real, sim_toys)}.csv", encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                if r["folder"] in ("good", "Missing", "Stains"):
-                    sim_lab.append(r["label"] == "1")
-                    sim_z.append(float(r["z"]))
-    sim_lab, sim_z = np.array(sim_lab), np.array(sim_z)
-    sim_pooled, sim_ci = pooled_auroc_ci(sim_lab, sim_z)
-    sim_sh = D.band_shares(sim_z[~sim_lab], sim_z[sim_lab], t_low, t_high)
-    cal_good = []
-    for t in sim_toys:
-        with open(f"results/phase5/calibration/scores_{t}.csv", encoding="utf-8") as fh:
-            cal_good += [float(r["z"]) for r in csv.DictReader(fh) if r["label"] == "0"]
-    ks = sps.ks_2samp(good, cal_good)
-    res = {"opened": json.loads((OUT / "unpack_log.json").read_text())["unpacked_at"],
-           "t_low": t_low, "t_high": t_high, "alpha": th["alpha"],
-           "n_good": int((~lab).sum()), "n_defective": n, "per_toy": per_toy,
-           "primary": {"pooled_image_auroc": pooled, "pooled_image_auroc_ci95": ci,
-                       "mean_per_toy_image_auroc": float(np.mean([v["primary_image_auroc"] for v in per_toy.values()])),
-                       "mean_per_toy_pixel_auroc": float(np.mean([v["primary_pixel_auroc"] for v in per_toy.values()])),
-                       "mean_per_toy_pro": float(np.mean([v["primary_pro"] for v in per_toy.values()])),
-                       "miss_rate": {"misses": k, "n": n, "rate": k / n, "clopper_pearson_95": [cp.low, cp.high],
-                                     "one_sided_binomial_p_rate_gt_alpha": p_bin, "guarantee_holds": p_bin >= 0.05,
-                                     "by_type": {d: float((defect[fold[lab] == d] < t_low).mean()) for d in ("Missing", "Stains")}},
-                       "shares": sh, "review_share_at_mix": D.review_share(sh),
-                       "scrap_share_at_mix": (1 - D.DEFECT_MIX) * sh["good_reject"],
-                       "median_good_z": float(np.median(good)), "median_defective_z": float(np.median(defect))},
-           "reference": {"pooled_image_auroc": pooled_r, "pooled_image_auroc_ci95": ci_r,
-                         "mean_per_toy_image_auroc": float(np.mean([v["reference_image_auroc"] for v in per_toy.values()]))},
-           "madsim_same_toys": {"pooled_image_auroc": sim_pooled, "pooled_image_auroc_ci95": sim_ci,
-                                "miss_rate": sim_sh["defect_accept"], "review_share_at_mix": D.review_share(sim_sh),
-                                "scrap_share_at_mix": (1 - D.DEFECT_MIX) * sim_sh["good_reject"],
-                                "median_good_z": float(np.median(sim_z[~sim_lab]))},
-           "drift_ks": {"statistic": float(ks.statistic), "p": float(ks.pvalue), "alpha": 0.01, "drift_detected": bool(ks.pvalue < 0.01),
-                        "n_real_good": int(len(good)), "n_sim_calibration_good": len(cal_good)}}
-    (OUT / "results.json").write_text(json.dumps(res, indent=2) + "\n", newline="\n")
-    print(json.dumps({k2: res[k2] for k2 in ("primary", "reference", "madsim_same_toys", "drift_ks")}, indent=1))
+    res = summarise(per_toy, th, real_toys, sim_toys)
+    RESULTS.write_text(json.dumps(res, indent=2) + "\n", newline="\n")
+    print(json.dumps({k2: res[k2] for k2 in ("primary", "reference", "madsim_same_toys", "drift_ks", "by_type")}, indent=1))
     return 0
 
 

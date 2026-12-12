@@ -230,5 +230,43 @@
     "drift_detected": true,
     "n_real_good": 50,
     "n_sim_calibration_good": 125
+  },
+  "by_type": {
+    "Missing": {
+      "n_defective": 124,
+      "toys": [
+        "Bird",
+        "Elephant",
+        "Parrot",
+        "Pig",
+        "Scorpion",
+        "Unicorn"
+      ],
+      "primary_pooled_image_auroc_vs_all_good": 0.5835483870967741,
+      "reference_pooled_image_auroc_vs_all_good": 0.39419354838709675,
+      "mean_per_toy_image_auroc": 0.6797515404932284,
+      "mean_per_toy_pixel_auroc": 0.5063619210858817,
+      "mean_per_toy_pro": 0.12347520937734341,
+      "miss_rate": 0.0,
+      "review_share_of_defects": 0.0,
+      "reject_share_of_defects": 1.0
+    },
+    "Stains": {
+      "n_defective": 97,
+      "toys": [
+        "Bear",
+        "Puppy",
+        "Turtle",
+        "Whale"
+      ],
+      "primary_pooled_image_auroc_vs_all_good": 0.6103092783505155,
+      "reference_pooled_image_auroc_vs_all_good": 0.9249484536082474,
+      "mean_per_toy_image_auroc": 0.8082589285714286,
+      "mean_per_toy_pixel_auroc": 0.8840069908907002,
+      "mean_per_toy_pro": 0.6463103719031364,
+      "miss_rate": 0.0,
+      "review_share_of_defects": 0.0,
+      "reject_share_of_defects": 1.0
+    }
   }
 }

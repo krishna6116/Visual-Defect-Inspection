@@ -221,3 +221,11 @@ What we did and why:
 | Reference run | Separates the camera shift from how hard the photos are | AUROC 62.7: real photos alone do not fix it | Better features or more real data are needed |
 | Drift check | Would a monitor have warned? | Yes, at once (D = 1.00) | A score monitor belongs in any deployment |
 | `verify_phase6.py` | A second route | 11/11 | Phase 7 (ONNX INT8) is checked against these scores |
+
+### Completing Phase 6 (same day)
+
+A check against the guide and our own rules found three bookkeeping gaps, closed without re-reading any photo:
+
+- **Per defect type**, as the rules promised: from the saved scores. With a bank of real photos, stains are found well (AUROC 92.5) but missing parts score below chance (39.4); with the render bank both are near 60. Each type is a different set of toys, so this is descriptive.
+- **The results file** now has the guide's name, `results/phase6_madreal.json`. It was rebuilt from the saved per-image scores and matches the original value for value.
+- **The verifier** now also redraws the bootstrap intervals, recomputes the reference-run scaling (and with `--full` refits it), the MAD-Sim comparison column and the per-type table: 15/15.
