@@ -71,3 +71,16 @@ def test_nearest_excludes_self():
     x = np.array([[0.0, 0.0], [1.0, 0.0], [5.0, 0.0]], np.float32)
     d, i = E.nearest(x, x, exclude_self=True)
     assert list(i) == [1, 0, 1] and np.allclose(d, [1, 1, 4])
+
+
+def test_mad_real_needs_explicit_permission(tmp_path, monkeypatch):
+    root = tmp_path / "mad_real" / "MAD-Real"
+    (root / "Bear" / "test" / "good").mkdir(parents=True)
+    Image.new("RGB", (4, 4)).save(root / "Bear" / "test" / "good" / "0.jpg")
+    monkeypatch.setattr(Dd, "MAD_REAL", root)
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(PermissionError):
+        Dd.GuardedReader("phase5", {"selection"}, SPLIT).image(root / "Bear" / "test" / "good" / "0.jpg")
+    r = Dd.GuardedReader("phase6", {"mad_real"}, SPLIT)
+    r.image(root / "Bear" / "test" / "good" / "0.jpg")
+    assert r.log == [("mad_real", "Bear/test/good/0.jpg")]

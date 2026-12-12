@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image
 
 MAD_SIM = Path("data/raw/mad_sim/MAD-Sim")
+MAD_REAL = Path("data/raw/mad_real/MAD-Real")  # unpacked once, in Phase 6
 MVTEC = Path("data/raw/mvtec_ad")
 SPLIT_FILE = Path("prereg/split_madsim.json")
 
@@ -52,7 +53,10 @@ class GuardedReader:
     def _check(self, path: Path) -> None:
         p = Path(path).resolve()
         if "mad_real" in p.as_posix().lower() or "mad-real" in p.as_posix().lower():
-            raise PermissionError("MAD-Real is closed until Phase 6")
+            if "mad_real" not in self.allowed:  # only Phase 6 passes 'mad_real' explicitly
+                raise PermissionError("MAD-Real is closed until Phase 6")
+            self.log.append(("mad_real", p.relative_to(MAD_REAL.resolve()).as_posix()))
+            return
         root = MAD_SIM.resolve()
         if p.is_relative_to(root):
             rel = p.relative_to(root).as_posix()

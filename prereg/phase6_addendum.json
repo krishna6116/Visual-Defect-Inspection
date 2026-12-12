@@ -1,0 +1,35 @@
+{
+  "purpose": "Phase 6 addendum to prereg/phase3_criteria.json (phase6): exact procedure for the one-time final test on MAD-Real. Committed before the MAD-Real archive is unpacked; only its file listing (names) has been read so far. Adds detail only.",
+  "written": "2026-12-12",
+
+  "before_unpack": [
+    "Frozen PatchCore bank files match models/frozen_phase4.json; results/phase5/thresholds.json is unchanged since its commit.",
+    "The archive data/raw/archives/MAD-Real.zip matches its pinned SHA-256 in data/checksums.sha256.",
+    "MAD-Real has not been unpacked before (no data/raw/mad_real)."
+  ],
+  "unpack": "scripts/unpack_phase6.py unpacks the archive once (safe extraction) into data/raw/mad_real/, recounts files per toy / split / defect type from disk against results/phase0/counts.json, and writes results/phase6/unpack_log.json (time, archive SHA-256, counts). That log is committed before any MAD-Real image is scored.",
+
+  "toys": "Each MAD-Real toy (Bear, Bird, Elephant, Parrot, Pig, Puppy, Scorpion, Turtle, Unicorn, Whale) maps to the MAD-Sim toy with the same name after its number (19Bear, 06Bird, ...).",
+  "images": "Exactly the frozen model's preprocessing: PIL RGB, Resize(256) on the shorter side, CenterCrop(224), ImageNet normalisation. Real photos are not cropped, rescaled or cleaned in any other way. Masks: ground_truth/<type>/<n>.png, resized with nearest neighbour, centre-cropped to 224, defect = value > 0; the Phase 3 empty-mask rule applies (no defect pixel in the 224 frame: counts in image metrics, left out of pixel metrics).",
+  "reading": "Every MAD-Real read goes through vdi.data.GuardedReader with MAD-Real explicitly allowed and is logged to results/phase6/logs/.",
+
+  "primary_run": {
+    "bank": "The frozen PatchCore bank of the matching MAD-Sim toy (built from renders).",
+    "scale": "z = (s - mean) / sd with the matching MAD-Sim toy's Phase 5 held-out statistics (results/phase5/norm/<toy>.json), unchanged.",
+    "decisions": "Phase 5 thresholds unchanged: accept z < t_low, review t_low <= z < t_high, reject z >= t_high.",
+    "metrics": {
+      "primary": "Pooled image AUROC over all 271 MAD-Real test images (z scale), with a 95% bootstrap interval (2,000 resamples, good and defective resampled separately, seed 0).",
+      "secondary": ["Mean per-toy image AUROC (5 good images per toy: descriptive)", "Mean per-toy pixel AUROC and PRO (FPR limit 0.3)",
+                    "Miss rate on the 221 defective images with a Clopper-Pearson 95% interval and the one-sided exact binomial test of 'miss rate <= 1%' at 0.05",
+                    "Review share and scrap share at the assumed 5% defect mix", "Per toy and per defect type"],
+      "comparison_to_madsim": "The same metrics on the MAD-Sim test split of the same 10 toys (Phase 5 scores, already committed) are shown side by side; descriptive."
+    }
+  },
+  "reference_run": {
+    "bank": "Per toy, a PatchCore-10% bank (B1 settings, seed 0) built from MAD-Real's own good training photos (train/good).",
+    "metrics": "Pooled image AUROC (raw scores within each toy are not comparable across toys, so pooled AUROC uses per-toy z from the 5-fold held-out scheme of Phase 5 applied to the real training photos) and mean per-toy image AUROC. No thresholds, no decisions (pre-registered: AUROC only)."
+  },
+  "drift_check": "Two-sample Kolmogorov-Smirnov test of MAD-Real good test z-scores (primary run) against MAD-Sim calibration good z-scores (Phase 5), alpha 0.01.",
+  "after": "Anything tried after these results is labelled post hoc.",
+  "verification_plan": "scripts/verify_phase6.py: recompute every MAD-Real metric from the saved per-image scores with Phase 2's independent code (rank-formula AUROC, threshold-grid PRO, beta-quantile interval), confirm the frozen checksums and unchanged thresholds, recount the unpacked files, and use git log to confirm the criteria, the frozen model, this addendum and the thresholds all predate the unpack log, which predates the results."
+}

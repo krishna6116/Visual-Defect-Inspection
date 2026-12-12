@@ -209,8 +209,10 @@ def checks_with_data(pinned: dict, counts: dict, expected: dict) -> None:
     check("V11 MAD-Real: recount from the zip central directory equals counts.json",
           tally(names) == counts["mad_real"]["classes"] and len(names) == counts["mad_real"]["archive_files"],
           f"{len(names)} files")
-    check("V12 MAD-Real is still packed (no unpacked folder in data/raw)",
-          not any(os.path.isdir(os.path.join(RAW, d)) and "real" in d.lower() for d in os.listdir(RAW)))
+    unpacked = any(os.path.isdir(os.path.join(RAW, d)) and "real" in d.lower() for d in os.listdir(RAW))
+    logged = os.path.exists(os.path.join(ROOT, "results", "phase6", "unpack_log.json"))
+    check("V12 MAD-Real is still packed, or was unpacked once in Phase 6 with an unpack log",
+          not unpacked or logged, "unpacked in Phase 6" if unpacked else "packed")
 
     bad = []
     top = os.path.join(RAW, "mvtec_ad")
