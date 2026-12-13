@@ -87,7 +87,15 @@ def render() -> str:
           "where z falls between the decision bands, the sample's true label next to the verdict, a 'How it works' strip, results "
           "as cards, calmer wording of the limits, and an example image (`web/hero.png`, one sample scored offline by the same "
           "ONNX file and coloured as the page does). Clicking a sample now loads the model if needed. No number, model or "
-          "threshold changed; every check above was re-run on the redesigned live page.", ""]
+          "threshold changed; every check above was re-run on the redesigned live page.",
+          "* A second presentation pass added a dark header with the example's score (computed by the same ONNX file), "
+          "heatmap controls (on/off, opacity, a ring on the most unusual spot), plain explanations of the defect types and of "
+          "the score, and two sections generated from the results files: 'About the data' (dataset counts) and 'How it was "
+          "built' (one line per phase). The checker was extended to these numbers. Again no number, model or threshold changed, "
+          "and the checks above come from the live page after this pass.",
+          "* One GitHub Pages deployment (2026-12-13) served `app.js`, `style.css` and `results.json` as empty files although the "
+          "commit was complete; the checker caught it. The deployment was re-run, and the Pages workflow now downloads the key "
+          "files after every deployment and fails if any is empty or `results.json` does not parse.", ""]
     return "\n".join(L)
 
 

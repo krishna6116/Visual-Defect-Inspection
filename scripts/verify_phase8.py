@@ -282,7 +282,7 @@ def main(argv=None) -> int:
             code, h = head(base + f)
             rows.append(h.get("x-linked-etag", "").strip('"') == sha and "access-control-allow-origin" in h and code in (200, 302))
         check("Q6 Hugging Face copies: SHA-256 headers match, cross-site downloads allowed", all(rows), f"{sum(rows)}/4 files")
-        live = urllib.request.urlopen(urllib.request.Request(url + "results.json", headers={"User-Agent": "vdi-verify", "Cache-Control": "no-cache"}), timeout=60).read()
+        live = urllib.request.urlopen(urllib.request.Request(url + "results.json?v=" + str(int(time.time())), headers={"User-Agent": "vdi-verify", "Cache-Control": "no-cache"}), timeout=60).read()
         check("Q7 the live page serves the committed web/results.json", json.loads(live) == cfg, url)
 
         if not args.no_browser:

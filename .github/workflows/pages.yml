@@ -26,3 +26,13 @@ jobs:
           path: web
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Smoke check of the deployed files (none empty, results.json parses)
+        run: |
+          sleep 20
+          base="${{ steps.deployment.outputs.page_url }}"
+          for f in index.html app.js style.css results.json hero.png; do
+            n=$(curl -sL "${base}${f}?v=${GITHUB_SHA}" | wc -c)
+            echo "$f $n bytes"
+            [ "$n" -gt 0 ] || { echo "::error::$f is empty on the live site"; exit 1; }
+          done
+          curl -sL "${base}results.json?v=${GITHUB_SHA}" | python3 -c "import json,sys; json.load(sys.stdin); print('results.json parses')"

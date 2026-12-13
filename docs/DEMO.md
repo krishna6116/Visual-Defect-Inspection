@@ -21,15 +21,15 @@ The page shows the image with a heatmap, the image score, z on the Phase 5 scale
 
 ## Page vs Python (five fixed images)
 
-Browser: Chromium 160.0.8195.19 (Playwright, headless); run 2026-12-13 16:49:56 on https://krishna6116.github.io/Visual-Defect-Inspection/. Tolerance fixed in advance: 0.001.
+Browser: Chromium 160.0.8195.19 (Playwright, headless); run 2026-12-13 17:28:46 on https://krishna6116.github.io/Visual-Defect-Inspection/. Tolerance fixed in advance: 0.001.
 
 | Image | Page score | Python score | Difference | Heatmap max difference | Decision (page / Python) | Page time |
 |---|---|---|---|---|---|---|
-| 08Sabertooth/Missing_92.png | 1.730159 | 1.730161 | 1.5e-06 | 2.0e-05 | reject / reject | 1325 ms |
-| 08Sabertooth/good_8.png | 1.520490 | 1.520489 | 1.2e-06 | 2.5e-05 | reject / reject | 1223 ms |
-| 06Bird/good_8.png | 1.979871 | 1.979869 | 1.9e-06 | 1.0e-05 | reject / reject | 1185 ms |
-| 06Bird/Stains_28.png | 1.897184 | 1.897182 | 2.0e-06 | 9.1e-06 | reject / reject | 1158 ms |
-| 03Mallard/Burrs_22.png | 2.158646 | 2.158648 | 2.6e-06 | 1.7e-05 | reject / reject | 1168 ms |
+| 08Sabertooth/Missing_92.png | 1.730159 | 1.730161 | 1.5e-06 | 2.0e-05 | reject / reject | 1264 ms |
+| 08Sabertooth/good_8.png | 1.520490 | 1.520489 | 1.2e-06 | 2.5e-05 | reject / reject | 1121 ms |
+| 06Bird/good_8.png | 1.979871 | 1.979869 | 1.9e-06 | 1.0e-05 | reject / reject | 1074 ms |
+| 06Bird/Stains_28.png | 1.897184 | 1.897182 | 2.0e-06 | 9.1e-06 | reject / reject | 1093 ms |
+| 03Mallard/Burrs_22.png | 2.158646 | 2.158648 | 2.6e-06 | 1.7e-05 | reject / reject | 1070 ms |
 
 All five within tolerance with the same decision: **yes**. The heatmap (bilinear 28 to 224, Gaussian sigma 4 with mirrored edges) is computed in JavaScript and matches `vdi.patchcore.heatmap`.
 
@@ -39,9 +39,9 @@ Each of the 15 sample images was also uploaded at full size, so the page resized
 
 ## Phone and slow network
 
-* Desktop (1280 x 900, fresh profile, live page): page ready in 0.5 s; first model load Sabertooth 9 s, Bird 2 s, Mallard 3 s (later toys reuse the network). Console errors: 0.
-* Phone-sized viewport (390 x 844, scale 2, touch): first model load 9 s, one image 1429 ms, no sideways scrolling: yes. Screenshots: `docs/figures/phase8/mobile_top.png`, `mobile_result.png`.
-* Throttled network (20 Mbit/s down, 5 Mbit/s up, 40 ms latency): page ready in 0.4 s; first model load 71 s.
+* Desktop (1280 x 900, fresh profile, live page): page ready in 0.4 s; first model load Sabertooth 8 s, Bird 2 s, Mallard 4 s (later toys reuse the network). Console errors: 0.
+* Phone-sized viewport (390 x 844, scale 2, touch): first model load 7 s, one image 1160 ms, no sideways scrolling: yes. Screenshots: `docs/figures/phase8/mobile_top.png`, `mobile_result.png`.
+* Throttled network (20 Mbit/s down, 5 Mbit/s up, 40 ms latency): page ready in 0.6 s; first model load 71 s.
 * These are headless Chromium runs on the author's laptop and Wi-Fi; real phones will be slower. The author's own phone check is in `docs/PHASE8_CHECKLIST.md`.
 
 ## Honest limits
@@ -56,3 +56,5 @@ Each of the 15 sample images was also uploaded at full size, so the page resized
 * The first full check showed all five fixed images rejected, including both good ones. The page was right (Phase 5 saved the same decisions): to keep missed defects near 1%, the Phase 5 thresholds accept only 5.6% of good parts and reject 81.2%. The page did not say so, so a headline row and the first line of the note were added. No model, threshold or score changed.
 * The verifier's throttled run retries once if the download breaks off and records every attempt (one run before this change ended with a network error under throttling).
 * The page was redesigned for presentation after the live checks: toy cards instead of a dropdown, a gauge showing where z falls between the decision bands, the sample's true label next to the verdict, a 'How it works' strip, results as cards, calmer wording of the limits, and an example image (`web/hero.png`, one sample scored offline by the same ONNX file and coloured as the page does). Clicking a sample now loads the model if needed. No number, model or threshold changed; every check above was re-run on the redesigned live page.
+* A second presentation pass added a dark header with the example's score (computed by the same ONNX file), heatmap controls (on/off, opacity, a ring on the most unusual spot), plain explanations of the defect types and of the score, and two sections generated from the results files: 'About the data' (dataset counts) and 'How it was built' (one line per phase). The checker was extended to these numbers. Again no number, model or threshold changed, and the checks above come from the live page after this pass.
+* One GitHub Pages deployment (2026-12-13) served `app.js`, `style.css` and `results.json` as empty files although the commit was complete; the checker caught it. The deployment was re-run, and the Pages workflow now downloads the key files after every deployment and fails if any is empty or `results.json` does not parse.

@@ -21,7 +21,11 @@ THROTTLE = {"label": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency", "down_bps": 2
 
 
 def wait_ready(page, value):
-    page.wait_for_function(f"document.body.dataset.ready === '{value}'", timeout=LOAD_TIMEOUT)
+    page.wait_for_function(f"document.body.dataset.ready === '{value}' || /^Error/.test(document.getElementById('status').textContent)",
+                           timeout=LOAD_TIMEOUT)
+    status = page.text_content("#status")
+    if status.startswith("Error"):
+        raise RuntimeError(f"page reported: {status}")
 
 
 def load_toy(page, toy) -> float:

@@ -1,8 +1,8 @@
 {
  "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
  "browser": "Chromium 160.0.8195.19 (Playwright, headless)",
- "run_started": "2026-12-13 16:49:56",
- "run_finished": "2026-12-13 16:52:03",
+ "run_started": "2026-12-13 17:28:46",
+ "run_finished": "2026-12-13 17:30:50",
  "tolerance": 0.001,
  "fixed": [
   {
@@ -14,7 +14,7 @@
    "python_decision": "reject",
    "patch_max_diff": 4.887580871582031e-05,
    "heatmap_max_diff": 2.0094990052066386e-05,
-   "page_ms": 1325.2000000029802
+   "page_ms": 1264
   },
   {
    "file": "samples/08Sabertooth/good_8.png",
@@ -25,7 +25,7 @@
    "python_decision": "reject",
    "patch_max_diff": 2.9824674129486084e-05,
    "heatmap_max_diff": 2.5072118659069664e-05,
-   "page_ms": 1222.5999999940395
+   "page_ms": 1120.8999999910593
   },
   {
    "file": "samples/06Bird/good_8.png",
@@ -36,7 +36,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.3560056686401367e-05,
    "heatmap_max_diff": 1.0395529675688575e-05,
-   "page_ms": 1184.7000000029802
+   "page_ms": 1073.5
   },
   {
    "file": "samples/06Bird/Stains_28.png",
@@ -47,7 +47,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.7762184143066406e-05,
    "heatmap_max_diff": 9.078028343711964e-06,
-   "page_ms": 1158.3999999985099
+   "page_ms": 1092.7000000029802
   },
   {
    "file": "samples/03Mallard/Burrs_22.png",
@@ -58,7 +58,7 @@
    "python_decision": "reject",
    "patch_max_diff": 3.793835639953613e-05,
    "heatmap_max_diff": 1.6851585173505157e-05,
-   "page_ms": 1167.6000000014901
+   "page_ms": 1069.7000000029802
   }
  ],
  "uploads": [
@@ -188,30 +188,33 @@
   "note_has_numbers": true,
   "rule_has_thresholds": true,
   "download_note_has_sizes": true,
-  "toys_listed": true
+  "toys_listed": true,
+  "timeline_equal": true,
+  "dataset_facts": true,
+  "hero_chip_z": true
  },
  "desktop": {
-  "page_ready_s": 0.4947695000009844,
+  "page_ready_s": 0.36397729998861905,
   "load_s": {
-   "08Sabertooth": 8.785123900001054,
-   "06Bird": 2.1902416000084486,
-   "03Mallard": 3.188363199995365
+   "08Sabertooth": 7.710565300003509,
+   "06Bird": 2.3475080999924103,
+   "03Mallard": 4.013202000001911
   },
   "console_errors": []
  },
  "mobile": {
   "viewport": "390 x 844, scale 2, touch",
-  "load_s": 9.248140600000625,
+  "load_s": 6.853784200007794,
   "file": "samples/08Sabertooth/Missing_92.png",
   "score": 1.730159044265747,
   "decision": "reject",
-  "ms": 1429.1999999955297,
+  "ms": 1160.2999999970198,
   "horizontal_scroll": false
  },
  "throttled": {
   "network": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency",
-  "page_ready_s": 0.3867922999925213,
-  "first_model_load_s": 70.92414540000027,
+  "page_ready_s": 0.5912144000030821,
+  "first_model_load_s": 71.21807969998918,
   "score": 1.730159044265747,
   "decision": "reject",
   "attempts": [
