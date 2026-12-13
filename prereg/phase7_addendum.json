@@ -1,0 +1,36 @@
+{
+  "purpose": "Phase 7 addendum to prereg/phase3_criteria.json (phase7): exact export, quantisation, evaluation and timing procedure. Committed before any ONNX file is made or any INT8 score is seen. Adds detail only; the INT8 rule and float tolerance are unchanged.",
+  "written": "2026-12-13",
+
+  "model": "The frozen Phase 4 model (B1 PatchCore-10%, models/frozen_phase4.json), Phase 5 per-toy normalisation and thresholds, unchanged.",
+  "network_graph": {
+    "input": "image: float32 (1, 3, 224, 224), RGB in [0, 1] after Resize(256) + CenterCrop(224) (ImageNet normalisation is the first operation inside the graph)",
+    "features": "WideResNet-50 to layer3, then the PatchCore embedding written in an export-friendly but mathematically identical form: channel j < 512 = 0.9 * avgpool3x3(layer2)_j + 0.1 * layer2_j (this is what adaptive pooling 4608 -> 1024 followed by pair-averaging gives); channel 512 + j = mean of channels 2j and 2j+1 of bilinear-resize(avgpool3x3(layer3), 28 x 28). avgpool3x3: stride 1, zero padding 1, divide by 9 (count_include_pad), as the unfold in vdi/features.py.",
+    "scoring": "inside the same graph: bank input (M, 1024); squared distance |q|^2 + |b|^2 - 2 q b^T by one matrix multiply; minimum over the bank; clamp at 0; square root. Outputs: patch_scores (784) and image_score (max). One shared network file plus one bank file per toy.",
+    "opset": 17,
+    "heatmap": "Bilinear upsampling and Gaussian smoothing of the 28 x 28 patch scores stay outside the graph (display only; no metric here uses them)."
+  },
+  "float_check": "ONNX float vs PyTorch (vdi.features.embed + vdi.patchcore nearest distance with the frozen bank) on 50 fixed calibration images: largest absolute difference in patch scores at most 1e-3 (pre-registered tolerance). The 50 images: rng = numpy default_rng(50), choice without replacement from the pooled calibration items sorted by (toy, folder, number).",
+  "deployed": {
+    "network": "INT8 static quantisation with onnxruntime.quantization.quantize_static: QDQ format, Conv nodes only (op_types_to_quantize ['Conv']), per-channel signed INT8 weights, unsigned INT8 activations, MinMax calibration, after onnxruntime's quant_pre_process. Scoring stays float32.",
+    "quantiser_calibration_images": "100 good TRAINING images: 5 per MAD-Sim toy, rng = numpy default_rng(7) per toy, choice without replacement from the sorted train/good file names.",
+    "bank": "Each toy's frozen coreset stored as float16 (67 MB in float32 is too large for a web page) and cast to float32 inside the graph."
+  },
+  "evaluation": {
+    "data": "The Phase 5 calibration split (1,113 images, 20 toys), read through GuardedReader with calibration allowed. The selection and test splits are not used.",
+    "compare": "Deployed (INT8 network + float16 bank) against ONNX float (float32 network + float32 bank). Also reported, for attribution: INT8 network + float32 bank.",
+    "primary_metric": "Mean over the 20 toys of per-toy image AUROC (Phase 3 primary), on raw image scores.",
+    "decisions": "z = (score - mean) / sd with results/phase5/norm/<toy>.json; accept z < t_low, review t_low <= z < t_high, reject z >= t_high (results/phase5/thresholds.json).",
+    "rule": "As fixed in Phase 3: if the deployed model changes more than 1% of the 1,113 decisions compared with ONNX float, or lowers the primary metric by more than 0.5 points, the demo ships the float model (float32 network + float16 bank is NOT a fallback: the float model means float32 throughout) and the write-up says why."
+  },
+  "timing": {
+    "what": "End-to-end graph (image tensor in, patch and image scores out) for PyTorch, ONNX float and the deployed model; also the network alone.",
+    "how": "One fixed image (the first of the 50), 5 warm-up runs, then 100 timed runs; onnxruntime intra_op_num_threads 1, inter_op 1, graph optimisation ORT_ENABLE_ALL; torch.set_num_threads(1). Wall-clock (perf_counter) median and 95th percentile per image, plus process_time median. Laptop plugged in.",
+    "sizes": "File sizes in MB (10^6 bytes) of every exported file.",
+    "retime_check": "The verifier's separate timing script repeats the measurement; each re-timed median must be within a factor of 2 of the recorded one (timings vary between runs; the factor only catches a wrong measurement)."
+  },
+  "demo_toys": "Three toys chosen by the Phase 3 selection-split B1 image AUROC (results/phase3/per_toy.json): the best, the 10th of 20 (median) and the worst, so the demo shows the model at its best, typical and worst. Their total download size (network + 3 banks) is recorded.",
+  "outputs": "vdi/export.py; ONNX and bank files in data/export/ (git-ignored, published later as a release asset); results/phase7_speed.json (sizes, timings, float check, rule outcome); per-image scores results/phase7/scores_<variant>.csv; docs/DEPLOYMENT.md (generated).",
+  "after": "Anything tried after these results is labelled post hoc.",
+  "verification_plan": "scripts/verify_phase7.py: reruns PyTorch, ONNX float and the deployed model on the 50 fixed images and checks the float tolerance and decision agreement; recomputes AUROC, decision changes and the rule outcome from the saved per-image scores with Phase 2's rank formula; re-times with a separate script (scripts/time_phase7.py); re-hashes the exported files against results/phase7_speed.json; checks via git log that this addendum predates the results."
+}
