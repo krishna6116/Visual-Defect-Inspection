@@ -199,6 +199,49 @@
    "source": "results/phase7_speed.json: timing.float.median_ms"
   }
  ],
+ "dataset": {
+  "toys": 20,
+  "train_views": 210,
+  "test_good": 319,
+  "test_defective": 2481
+ },
+ "timeline": [
+  {
+   "title": "Reproduce a benchmark",
+   "text": "Re-implemented PatchCore and matched the published MVTec AD result (99.02 vs 99.0 image AUROC)."
+  },
+  {
+   "title": "Rules before results",
+   "text": "Metrics, comparisons and decision rules were committed to git before the data they apply to was opened."
+  },
+  {
+   "title": "Robustness to viewing angle",
+   "text": "Tested 4 ideas for parts seen from new angles; none beat the baseline after Holm correction, so the baseline was kept."
+  },
+  {
+   "title": "Trust layer",
+   "text": "Conformal thresholds held missed defects at 1.05% on the untouched test split, at the cost of rejecting most good parts."
+  },
+  {
+   "title": "Real photos",
+   "text": "One pre-registered test on real photos: AUROC fell to 59.5. The gap is reported, not tuned away."
+  },
+  {
+   "title": "Deployment",
+   "text": "Exported to one ONNX graph. A 4 times smaller INT8 version was rejected by a pre-set rule (1.53% of decisions changed)."
+  },
+  {
+   "title": "This page",
+   "text": "The full-precision model runs in your browser; an automated Playwright check compares it with Python on fixed images."
+  }
+ ],
+ "hero": {
+  "toy": "08Sabertooth",
+  "file": "samples/08Sabertooth/Missing_92.png",
+  "score": 1.7301605939865112,
+  "z": -1.1275457258787478,
+  "decision": "reject"
+ },
  "note": {
   "real_auroc": "59.5",
   "render_auroc": "83.8",

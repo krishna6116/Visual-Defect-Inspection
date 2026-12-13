@@ -73,7 +73,13 @@ def expected_display() -> dict:
         "%.0f ms" % p7["timing"]["float"]["median_ms"],
     ]
     th = j("results", "phase5", "thresholds.json")
-    return {"values": values, "real": "%.1f" % (100 * p6["primary"]["pooled_image_auroc"]),
+    sim = j("results", "phase0", "counts.json")["mad_sim"]["classes"]
+    holm = j("results", "phase4", "selection.json")["holm"]
+    return {"values": values, "dataset": {"toys": len(sim), "train_views": min(v["train"]["good"] for v in sim.values()),
+                                          "test_good": t5["n_test_good"], "test_defective": t5["n_test_defective"]},
+            "timeline_must_contain": [values[0], "%.2f%%" % (100 * m["rate"]), "%.1f" % (100 * p6["primary"]["pooled_image_auroc"]),
+                                      "%.2f%%" % (100 * d7["share_changed"]), "Tested %d ideas" % len(holm),
+                                      "none beat" if not any(x["reject"] for x in holm.values()) else "beat the baseline"], "real": "%.1f" % (100 * p6["primary"]["pooled_image_auroc"]),
             "render": "%.1f" % (100 * p6["madsim_same_toys"]["pooled_image_auroc"]),
             "int8": "%.2f%%" % (100 * d7["share_changed"]),
             "good_accept": "%.1f%%" % (100 * c["test_shares"]["good_accept"]), "good_reject": "%.1f%%" % (100 * c["test_shares"]["good_reject"]), "t_low": th["t_low"], "t_high": th["t_high"],
@@ -167,7 +173,11 @@ def compare(run, py, cfg, exp) -> dict:
              "note_has_numbers": all(any(s in n for n in d["note"]) for s in (exp["real"], exp["render"], exp["int8"], exp["good_accept"], exp["good_reject"])),
              "rule_has_thresholds": f"{exp['t_low']:.3f}" in d["rule"] and f"{exp['t_high']:.3f}" in d["rule"],
              "download_note_has_sizes": all(s in d["download_note"] for s in (f"{cfg['network']['mb']} MB", f"{cfg['toys'][0]['bank_mb']} MB", f"{exp['total_mb']} MB")),
-             "toys_listed": [v for v, _ in d["toys"]] == exp["demo"]}
+             "toys_listed": [v for v, _ in d["toys"]] == exp["demo"],
+             "timeline_equal": d["timeline"] == [[t["title"], t["text"]] for t in cfg["timeline"]],
+             "dataset_facts": d["dataset"][:2] == [str(exp["dataset"]["toys"]), str(exp["dataset"]["train_views"])]
+                              and format(exp["dataset"]["test_good"], ",") in d["dataset"][2] and format(exp["dataset"]["test_defective"], ",") in d["dataset"][2],
+             "hero_chip_z": f"{cfg['hero']['z']:.2f}" in d["hero_chip"] and abs(cfg["hero"]["score"] - py[cfg["hero"]["file"]]["score"]) < 1e-9}
     return {"url": run["url"], "browser": run["browser"], "run_started": run["started"], "run_finished": run["finished"],
             "tolerance": TOL, "fixed": fixed, "uploads": ups, "displayed": shown,
             "desktop": run["desktop"], "mobile": run["mobile"], "throttled": run["throttled"]}
@@ -226,7 +236,9 @@ def main(argv=None) -> int:
     # Q2 displayed numbers in results.json, formatted again here
     ok = [h["value"] for h in cfg["headline"]] == exp["values"] and cfg["note"] == {"real_auroc": exp["real"], "render_auroc": exp["render"], "int8_changed": exp["int8"],
                                                                       "good_accept": exp["good_accept"], "good_reject": exp["good_reject"]}
-    check("Q2 web/results.json numbers equal the results files (formatted again here)", ok, " | ".join(exp["values"]))
+    tl = " ".join(t["text"] for t in cfg["timeline"])
+    ok = ok and cfg["dataset"] == exp["dataset"] and all(x in tl for x in exp["timeline_must_contain"])
+    check("Q2 web/results.json numbers equal the results files (formatted again here; incl. dataset facts and timeline)", ok, " | ".join(exp["values"]))
 
     # Q3 model description: hashes, sizes, scale, thresholds, runtime pin
     man = exp["files"]

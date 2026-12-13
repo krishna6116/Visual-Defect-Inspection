@@ -63,6 +63,9 @@ def displayed(page) -> dict:
       download_note: document.getElementById('download-note').textContent,
       toys: [...document.querySelectorAll('#toys button')].map(b => [b.dataset.toy, b.textContent]),
       samples: [...document.querySelectorAll('#samples button')].map(b => b.dataset.file),
+      timeline: [...document.querySelectorAll('#timeline li')].map(li => [li.querySelector('strong').textContent, li.textContent.slice(li.querySelector('strong').textContent.length)]),
+      dataset: [document.getElementById('d-toys').textContent, document.getElementById('d-views').textContent, document.getElementById('d-test').textContent],
+      hero_chip: document.getElementById('hero-chip').textContent,
     })""")
 
 

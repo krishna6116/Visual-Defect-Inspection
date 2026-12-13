@@ -71,6 +71,32 @@ def headline() -> list[dict]:
     ]
 
 
+def details(head: list[dict]) -> dict:
+    """Dataset facts and the build timeline; every number is read from a results file."""
+    sim = j("results/phase0/counts.json")["mad_sim"]["classes"]
+    t5 = j("results/phase5/test_results.json")
+    holm = j("results/phase4/selection.json")["holm"]
+    views = sorted({v["train"]["good"] for v in sim.values()})
+    v = {h["label"]: h["value"] for h in head}
+    mv = v["Image AUROC on MVTec AD (our PatchCore; the paper reports 99.0)"]
+    miss = v["Defective parts accepted on the test split (target: at most 1%)"]
+    real = v["Image AUROC on real photos (MAD-Real, opened once)"]
+    int8 = v["Decisions changed by the INT8 model (limit 1%)"].split(" ")[0]
+    n_ideas, n_win = len(holm), sum(x["reject"] for x in holm.values())
+    return {
+        "dataset": {"toys": len(sim), "train_views": views[0] if len(views) == 1 else f"{views[0]}-{views[-1]}",
+                    "test_good": t5["n_test_good"], "test_defective": t5["n_test_defective"]},
+        "timeline": [
+            {"title": "Reproduce a benchmark", "text": f"Re-implemented PatchCore and matched the published MVTec AD result ({mv} vs 99.0 image AUROC)."},
+            {"title": "Rules before results", "text": "Metrics, comparisons and decision rules were committed to git before the data they apply to was opened."},
+            {"title": "Robustness to viewing angle", "text": f"Tested {n_ideas} ideas for parts seen from new angles; " + (f"{n_win} beat the baseline after Holm correction." if n_win else "none beat the baseline after Holm correction, so the baseline was kept.")},
+            {"title": "Trust layer", "text": f"Conformal thresholds held missed defects at {miss.split(' ')[0]} on the untouched test split, at the cost of rejecting most good parts."},
+            {"title": "Real photos", "text": f"One pre-registered test on real photos: AUROC fell to {real}. The gap is reported, not tuned away."},
+            {"title": "Deployment", "text": f"Exported to one ONNX graph. A 4 times smaller INT8 version was rejected by a pre-set rule ({int8} of decisions changed)."},
+            {"title": "This page", "text": "The full-precision model runs in your browser; an automated Playwright check compares it with Python on fixed images."},
+        ]}
+
+
 def build(model_base: str) -> dict:
     p7 = j("results/phase7_speed.json")
     if p7["ships"] != "float":
@@ -91,7 +117,8 @@ def build(model_base: str) -> dict:
                         "mb": round(man["inspector_fp32.onnx"]["mb"], 1)},
             "t_low": th["t_low"], "t_high": th["t_high"], "toys": toys, "samples": samples(demo),
             "demo_total_mb": round(p7["demo"]["total_mb"], 1),
-            "headline": headline(),
+            "headline": (head := headline()), **details(head),
+            "hero": j("results/phase8/hero.json") if Path("results/phase8/hero.json").exists() else None,
             "note": {"real_auroc": f"{100 * p6['primary']['pooled_image_auroc']:.1f}",
                      "render_auroc": f"{100 * p6['madsim_same_toys']['pooled_image_auroc']:.1f}",
                      "int8_changed": f"{100 * p7['comparison_vs_float']['deployed']['share_changed']:.2f}%",
@@ -133,7 +160,10 @@ def write_hero(spec: dict) -> None:
     toy = next(t for t in spec["toys"] if t["id"] == HERO["toy"])
     im = np.asarray(Image.open(WEB / HERO["file"]).convert("RGB"), dtype=np.float32) / 255
     bank = np.fromfile(X.EXPORT / toy["bank"], dtype="<f4").reshape(-1, 1024)
-    patch, _ = X.run(X.session(X.EXPORT / spec["network"]["file"]), torch.from_numpy(im.transpose(2, 0, 1).copy()), bank)
+    patch, score = X.run(X.session(X.EXPORT / spec["network"]["file"]), torch.from_numpy(im.transpose(2, 0, 1).copy()), bank)
+    z = (score - toy["mean"]) / toy["sd"]
+    dec = "accept" if z < spec["t_low"] else "review" if z < spec["t_high"] else "reject"
+    Path("results/phase8/hero.json").write_text(json.dumps({**HERO, "score": score, "z": z, "decision": dec}, indent=1) + "\n")
     heat = P.heatmap(torch.from_numpy(patch.reshape(1, -1)))[0]
     h = spec["heatmap"]
     lo, hi = toy["mean"] + h["display_low_z"] * toy["sd"], toy["mean"] + h["display_high_z"] * toy["sd"]

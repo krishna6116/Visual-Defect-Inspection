@@ -3,7 +3,8 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const state = { cfg: null, session: null, toy: null, bank: null, busy: false, selected: null, ready: false };
+const state = { cfg: null, session: null, toy: null, bank: null, busy: false, selected: null, ready: false, view: null };
+const DEFECT = { Missing: "A piece of the assembly is absent.", Burrs: "Small extra bumps of material.", Stains: "Discoloured patches on the surface." };
 
 function setStatus(text) { $("status").textContent = text; }
 
@@ -168,6 +169,8 @@ function gaussian(img, size, sigma, truncate) {
 
 async function infer(ctx, base, truth) {
   const cfg = state.cfg, toy = state.toy;
+  $("spinner").hidden = false;
+  await new Promise((r) => setTimeout(r, 30));  // let the spinner paint before the single-threaded run
   const x = new ort.Tensor("float32", imageToTensor(ctx), [1, 3, 224, 224]);
   const t0 = performance.now();
   const out = await state.session.run({ image: x, bank: state.bank });
@@ -177,25 +180,41 @@ async function infer(ctx, base, truth) {
   const heat = gaussian(bilinear(patch, h.grid, h.size), h.size, h.sigma, h.truncate);
   const z = (score - toy.mean) / toy.sd;
   const decision = z < cfg.t_low ? "accept" : z < cfg.t_high ? "review" : "reject";
-  draw(base, heat, toy);
+  $("spinner").hidden = true; $("placeholder").hidden = true;
+  state.view = { base, heat, toy };
+  draw();
   show(score, z, decision, ms, truth);
   window.__lastResult = { toy: toy.id, score, z, decision, ms, patch: Array.from(patch), heatmap: Array.from(heat) };
   document.body.dataset.ready = "result";
 }
 
-function draw(base, heat, toy) {
+function draw() {
+  if (!state.view) return;
+  const { base, heat, toy } = state.view;
   const h = state.cfg.heatmap;
   const view = $("view"), vctx = view.getContext("2d");
   vctx.putImageData(base, 0, 0);
-  const lo = toy.mean + h.display_low_z * toy.sd, hi = toy.mean + h.display_high_z * toy.sd;
-  const over = vctx.createImageData(224, 224);
-  for (let i = 0; i < heat.length; i++) {
-    const t = Math.max(0, Math.min(1, (heat[i] - lo) / (hi - lo)));
-    over.data[4 * i] = 230; over.data[4 * i + 1] = 30; over.data[4 * i + 2] = 30; over.data[4 * i + 3] = Math.round(170 * t);
+  if ($("show-heat").checked) {
+    const k = Number($("opacity").value) / 100;
+    const lo = toy.mean + h.display_low_z * toy.sd, hi = toy.mean + h.display_high_z * toy.sd;
+    const over = vctx.createImageData(224, 224);
+    for (let i = 0; i < heat.length; i++) {
+      const t = Math.max(0, Math.min(1, (heat[i] - lo) / (hi - lo)));
+      over.data[4 * i] = 230; over.data[4 * i + 1] = 30; over.data[4 * i + 2] = 30; over.data[4 * i + 3] = Math.round(170 * t * k);
+    }
+    const tmp = document.createElement("canvas"); tmp.width = 224; tmp.height = 224;
+    tmp.getContext("2d").putImageData(over, 0, 0);
+    vctx.drawImage(tmp, 0, 0);
   }
-  const tmp = document.createElement("canvas"); tmp.width = 224; tmp.height = 224;
-  tmp.getContext("2d").putImageData(over, 0, 0);
-  vctx.drawImage(tmp, 0, 0);
+  if ($("show-ring").checked) {
+    let m = 0;
+    for (let i = 1; i < heat.length; i++) if (heat[i] > heat[m]) m = i;
+    const cx = m % 224, cy = Math.floor(m / 224);
+    vctx.lineWidth = 3; vctx.strokeStyle = "rgba(255,255,255,0.95)";
+    vctx.beginPath(); vctx.arc(cx, cy, 18, 0, 2 * Math.PI); vctx.stroke();
+    vctx.lineWidth = 1.5; vctx.strokeStyle = "rgba(15,23,42,0.9)";
+    vctx.beginPath(); vctx.arc(cx, cy, 18, 0, 2 * Math.PI); vctx.stroke();
+  }
 }
 
 function show(score, z, decision, ms, truth) {
@@ -220,7 +239,8 @@ async function runSample(s, btn) {
     const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
     setStatus(`Running on ${s.label} sample…`);
     const isGood = s.folder === "good";
-    const truth = `This sample is ${isGood ? "<strong>a good part</strong>" : `<strong>defective</strong> (${s.folder.toLowerCase()})`}.`;
+    const truth = `This sample is ${isGood ? "<strong>a good part</strong>" : `<strong>defective</strong> (${s.folder.toLowerCase()})`}.`
+      + (isGood ? "" : `<span class="desc">${DEFECT[s.folder] || ""} The ring marks the spot the model found most unusual.</span>`);
     await infer(ctx, ctx.getImageData(0, 0, 224, 224), truth);
     if (isGood && window.__lastResult.decision !== "accept")
       $("truth").innerHTML += ` <span class="muted">The thresholds trade many false rejects for few missed defects; see <a href="#limits">Limits</a>.</span>`;
@@ -253,7 +273,8 @@ function renderStatic() {
   cfg.toys.forEach((t, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.toy = t.id; b.setAttribute("role", "radio"); b.disabled = true;
-    b.innerHTML = `<span class="t-name">${t.name}</span><span class="t-meta">AUROC ${t.selection_auroc} · ${role[i] || ""}</span>`;
+    b.innerHTML = `<span class="t-name">${t.name}</span><span class="t-meta">AUROC ${t.selection_auroc} · ${role[i] || ""}</span>`
+      + `<span class="t-bar"><i style="width:${Math.max(0, Math.min(100, 2 * (t.selection_auroc - 50)))}%"></i></span>`;
     b.addEventListener("click", () => selectToy(t.id));
     $("toys").appendChild(b);
   });
@@ -264,6 +285,18 @@ function renderStatic() {
   for (const b of $("toys").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.toy === state.selected));
   $("download-note").textContent = `First load: network ${cfg.network.mb} MB + memory bank ${cfg.toys[0].bank_mb} MB per toy (about ${cfg.demo_total_mb} MB for all three), cached for your next visit.`;
   $("rule").textContent = `Decision rule (fixed in Phase 5): accept if z < ${cfg.t_low.toFixed(3)}, reject if z ≥ ${cfg.t_high.toFixed(3)}, otherwise send to a person.`;
+  const d = cfg.dataset;
+  $("n-toys").textContent = d.toys; $("d-toys").textContent = d.toys; $("d-views").textContent = d.train_views;
+  $("d-test").textContent = `${d.test_good.toLocaleString("en")} good and ${d.test_defective.toLocaleString("en")} defective images`;
+  for (const t of cfg.timeline) {
+    const li = document.createElement("li");
+    li.innerHTML = `<strong>${t.title}</strong>${t.text}`;
+    $("timeline").appendChild(li);
+  }
+  if (cfg.hero) {
+    const word = { accept: "Accept", review: "Send to a person", reject: "Reject" }[cfg.hero.decision];
+    $("hero-chip").textContent = `${word} · z ${cfg.hero.z.toFixed(2)}`;
+  }
   for (const h of cfg.headline) {
     const d = document.createElement("div"); d.className = "metric"; d.title = h.source;
     d.innerHTML = `<span class="m-value">${h.value}</span><span class="m-label">${h.label}</span>`;
@@ -295,6 +328,7 @@ async function main() {
     state.ready = true;
     setToysDisabled(false); $("load").disabled = false; renderSamples();
     $("load").addEventListener("click", loadModel);
+    for (const id of ["show-heat", "opacity", "show-ring"]) $(id).addEventListener("input", draw);
     $("upload").addEventListener("change", (e) => runUpload(e.target.files[0]));
     setStatus("Press Load model, or just click a sample image.");
     document.body.dataset.ready = "page";

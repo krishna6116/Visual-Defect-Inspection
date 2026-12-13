@@ -5,33 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Defect Inspection: in-browser demo</title>
 <meta name="description" content="An anomaly detector trained only on good parts, running in your browser. Images never leave your device.">
+<meta name="theme-color" content="#0b1f2a">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hero">
   <div class="wrap hero-grid">
-  <div>
-    <p class="eyebrow">Portfolio project · computer vision</p>
-    <h1>Visual defect inspection, running in your browser</h1>
-    <p class="lede">An anomaly detector trained only on images of good parts. Pick a toy assembly and a sample image: the model marks what looks unusual and suggests <strong>accept</strong>, <strong>send to a person</strong> or <strong>reject</strong>.</p>
-    <ul class="facts">
-      <li><span class="dot"></span>Runs on your device; nothing is uploaded</li>
-      <li><span class="dot"></span>Model files checked by SHA-256 before use</li>
-      <li><span class="dot"></span>Every number below comes from the project's results files</li>
-    </ul>
-    <p class="links"><a class="btn primary" href="#step1">Try it</a> <a class="btn ghost" href="https://github.com/krishna6116/Visual-Defect-Inspection">Source code and write-up</a> <a class="btn ghost" href="#limits">Limits</a></p>
-  </div>
-  <figure class="hero-fig">
-    <img src="hero.png" alt="A toy assembly with a missing piece; the model highlights the spot in red" width="448" height="448">
-    <figcaption class="muted small">Example: a missing piece, highlighted by this model.</figcaption>
-  </figure>
+    <div>
+      <p class="eyebrow">Portfolio project · computer vision · MLOps</p>
+      <h1>Visual defect inspection, running in your browser</h1>
+      <p class="lede">An anomaly detector trained only on images of good parts. Pick a toy assembly and a sample image: the model marks what looks unusual and suggests <strong>accept</strong>, <strong>send to a person</strong> or <strong>reject</strong>.</p>
+      <ul class="facts">
+        <li><span class="dot"></span>Runs on your device; nothing is uploaded</li>
+        <li><span class="dot"></span>Model files checked by SHA-256 before use</li>
+        <li><span class="dot"></span>Every number comes from the project's results files</li>
+      </ul>
+      <p class="links"><a class="btn light" href="#step1">Try the demo</a> <a class="btn outline" href="https://github.com/krishna6116/Visual-Defect-Inspection">Source code and write-up</a></p>
+      <ul class="stack" aria-label="Technology">
+        <li>PyTorch</li><li>PatchCore</li><li>WideResNet-50</li><li>ONNX</li><li>onnxruntime-web</li><li>WebAssembly</li><li>Conformal calibration</li><li>Playwright</li><li>GitHub Actions</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <div class="hero-img">
+        <img src="hero.png" alt="A toy assembly with a missing piece; the model highlights the spot in red" width="448" height="448">
+        <span id="hero-chip" class="chip"></span>
+      </div>
+      <figcaption>Example: a missing piece, highlighted by this model.</figcaption>
+    </figure>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="demo-head">
+    <h2 class="section-title">Try it</h2>
+    <p class="muted">Three steps; the first load downloads the model once.</p>
+  </div>
+
   <section class="card" aria-labelledby="step1">
     <div class="step-head"><span class="num">1</span><h2 id="step1">Choose a toy</h2></div>
-    <p class="muted small">Three of the 20 toys: the one the model handles best, a typical one and the weakest (AUROC on held-out views, higher is better).</p>
+    <p class="muted small">Three of the <span id="n-toys">20</span> toys: the one the model handles best, a typical one and the weakest (AUROC on held-out views; 100 is perfect, 50 is chance).</p>
     <div id="toys" class="toys" role="radiogroup" aria-label="Toy"></div>
     <div class="row">
       <button id="load" class="btn primary" disabled>Load model</button>
@@ -43,6 +55,7 @@
 
   <section class="card" aria-labelledby="step2">
     <div class="step-head"><span class="num">2</span><h2 id="step2">Choose an image</h2></div>
+    <p class="muted small">Renders from the held-out test split: two good parts and one of each defect type.</p>
     <div id="samples" class="samples" aria-label="Sample images"></div>
     <div class="row upload-row">
       <label class="btn ghost upload">Upload your own photo<input type="file" id="upload" accept="image/*" disabled></label>
@@ -54,39 +67,69 @@
     <div class="step-head"><span class="num">3</span><h2 id="step3">Result</h2></div>
     <div class="result">
       <figure class="viewer">
-        <canvas id="view" width="224" height="224" aria-label="Image with heatmap overlay"></canvas>
-        <figcaption class="muted small">Red marks patches that look unlike the good training views of this toy.</figcaption>
+        <div class="canvas-wrap">
+          <canvas id="view" width="224" height="224" aria-label="Image with heatmap overlay"></canvas>
+          <div id="placeholder" class="placeholder">Choose an image to see the heatmap</div>
+          <div id="spinner" class="spinner" hidden></div>
+        </div>
+        <div class="viewer-tools">
+          <label class="switch"><input type="checkbox" id="show-heat" checked> Heatmap</label>
+          <label class="slider">Opacity <input type="range" id="opacity" min="0" max="100" value="100"></label>
+          <label class="switch"><input type="checkbox" id="show-ring" checked> Most unusual spot</label>
+        </div>
+        <div class="scale"><span>looks normal</span><div class="scale-bar"></div><span>very unusual</span></div>
       </figure>
       <div id="verdict">
         <div id="badge" class="badge none">No image yet</div>
         <p id="truth" class="truth"></p>
         <div class="gauge" aria-hidden="true">
           <div class="track"><div id="marker" class="marker" hidden></div></div>
-          <div class="legend"><span><i class="k-accept"></i>accept</span><span><i class="k-review"></i>send to a person</span><span><i class="k-reject"></i>reject</span><span class="muted">← lower z · higher z →</span></div>
+          <div class="legend"><span><i class="k-accept"></i>accept</span><span><i class="k-review"></i>send to a person</span><span><i class="k-reject"></i>reject</span></div>
         </div>
         <dl class="stats">
           <div><dt>Image score</dt><dd id="score">-</dd></div>
-          <div><dt>Standardised score z</dt><dd id="z">-</dd></div>
+          <div><dt title="How far the score is from typical good views of this toy, in standard deviations">Standardised z</dt><dd id="z">-</dd></div>
           <div><dt>Time on this device</dt><dd id="ms">-</dd></div>
         </dl>
         <p class="muted small" id="rule"></p>
+        <details class="explain">
+          <summary>How to read this</summary>
+          <p>The <strong>image score</strong> is the distance from the most unusual patch to its nearest match in the memory of good views. <strong>z</strong> puts that on a common scale for all toys. The two thresholds were calibrated on held-out data so that about 1% of defective parts would be accepted; everything between them goes to a person.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="how" aria-labelledby="howh">
-    <h2 id="howh">How it works</h2>
+  <section class="band" aria-labelledby="howh">
+    <h2 id="howh" class="section-title">How it works</h2>
     <ol class="steps">
-      <li><strong>Features.</strong> A WideResNet-50 pretrained on ImageNet turns the image into a 28 × 28 grid of patch descriptors.</li>
-      <li><strong>Memory of good parts.</strong> PatchCore keeps a compact memory of patches from good training views of the toy.</li>
-      <li><strong>Distance.</strong> Each patch is scored by its distance to the nearest remembered patch; the largest is the image score.</li>
-      <li><strong>Decision.</strong> Two thresholds, calibrated in advance to keep missed defects near 1%, give accept, send to a person, or reject.</li>
+      <li><span class="s-icon">◧</span><strong>Features</strong>A WideResNet-50 pretrained on ImageNet turns the image into a 28 × 28 grid of patch descriptors.</li>
+      <li><span class="s-icon">▦</span><strong>Memory of good parts</strong>PatchCore keeps a compact memory of patches from good training views of the toy.</li>
+      <li><span class="s-icon">⟷</span><strong>Distance</strong>Each patch is scored by its distance to the nearest remembered patch; the largest is the image score.</li>
+      <li><span class="s-icon">✓</span><strong>Decision</strong>Two thresholds, calibrated in advance to keep missed defects near 1%, give accept, send to a person, or reject.</li>
     </ol>
   </section>
 
+  <section class="band two" aria-labelledby="datah">
+    <div>
+      <h2 id="datah" class="section-title">About the data</h2>
+      <p>MAD-Sim: computer renders of <strong id="d-toys"></strong> toy assemblies, each rendered from <strong id="d-views"></strong> camera angles for training (good parts only). Defects come in three kinds:</p>
+      <ul class="defects">
+        <li><span class="tag bad">Missing</span> a piece of the assembly is absent</li>
+        <li><span class="tag bad">Burrs</span> small extra bumps of material</li>
+        <li><span class="tag bad">Stains</span> discoloured patches on the surface</li>
+      </ul>
+      <p class="muted small">The held-out test split has <span id="d-test"></span>. Each toy has its own memory of good patches.</p>
+    </div>
+    <div>
+      <h2 class="section-title">How it was built</h2>
+      <ol id="timeline" class="timeline"></ol>
+    </div>
+  </section>
+
   <section aria-labelledby="numbers">
-    <h2 id="numbers">Measured results</h2>
-    <p class="muted small">From the project's test runs, generated when this page was built. Hover a value to see its source file.</p>
+    <h2 id="numbers" class="section-title">Measured results</h2>
+    <p class="muted small">From the project's test runs, generated when this page was built. Hover a card to see its source file.</p>
     <div id="headline" class="metrics"></div>
   </section>
 
@@ -96,9 +139,14 @@
   </section>
 </main>
 
-<footer class="wrap small muted">
-  <p>Images: MAD-Sim (Zhou et al., <em>PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection</em>, NeurIPS 2023), CC BY-NC-SA 4.0. Method: PatchCore (Roth et al., CVPR 2022). Runtime: onnxruntime-web.</p>
-  <p>Built by Krishnakumar Balasundaram · <a href="https://github.com/krishna6116/Visual-Defect-Inspection">github.com/krishna6116/Visual-Defect-Inspection</a></p>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong>Visual Defect Inspection</strong>
+      <p class="small">Built by Krishnakumar Balasundaram · <a href="https://github.com/krishna6116/Visual-Defect-Inspection">github.com/krishna6116/Visual-Defect-Inspection</a></p>
+    </div>
+    <p class="small">Images: MAD-Sim (Zhou et al., <em>PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection</em>, NeurIPS 2023), CC BY-NC-SA 4.0. Method: PatchCore (Roth et al., CVPR 2022). Runtime: onnxruntime-web.</p>
+  </div>
 </footer>
 <script src="app.js"></script>
 </body>
