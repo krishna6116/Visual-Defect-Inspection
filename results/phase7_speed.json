@@ -1,0 +1,334 @@
+{
+  "addendum": "prereg/phase7_addendum.json",
+  "n_calibration_images": 1113,
+  "float_check": {
+    "n_images": 50,
+    "tolerance": 0.001,
+    "worst_float_patch_diff": 0.00015387125313282013,
+    "passes": true
+  },
+  "metrics": {
+    "float": {
+      "primary_mean_per_toy_auroc": 76.12065796459613,
+      "pooled_z_auroc": 74.76113360323887,
+      "shares": {
+        "good_accept": 0.072,
+        "good_review": 0.096,
+        "good_reject": 0.832,
+        "defect_accept": 0.008097165991902834,
+        "defect_review": 0.0354251012145749,
+        "defect_reject": 0.9564777327935222
+      },
+      "decision_counts": {
+        "accept": 17,
+        "review": 47,
+        "reject": 1049
+      }
+    },
+    "int8_bank32": {
+      "primary_mean_per_toy_auroc": 76.337790457994,
+      "pooled_z_auroc": 74.94817813765182,
+      "shares": {
+        "good_accept": 0.056,
+        "good_review": 0.104,
+        "good_reject": 0.84,
+        "defect_accept": 0.00708502024291498,
+        "defect_review": 0.03137651821862348,
+        "defect_reject": 0.9615384615384616
+      },
+      "decision_counts": {
+        "accept": 14,
+        "review": 44,
+        "reject": 1055
+      }
+    },
+    "deployed": {
+      "primary_mean_per_toy_auroc": 76.337790457994,
+      "pooled_z_auroc": 74.94898785425102,
+      "shares": {
+        "good_accept": 0.056,
+        "good_review": 0.104,
+        "good_reject": 0.84,
+        "defect_accept": 0.00708502024291498,
+        "defect_review": 0.03137651821862348,
+        "defect_reject": 0.9615384615384616
+      },
+      "decision_counts": {
+        "accept": 14,
+        "review": 44,
+        "reject": 1055
+      }
+    }
+  },
+  "comparison_vs_float": {
+    "int8_bank32": {
+      "decisions_changed": 17,
+      "n": 1113,
+      "share_changed": 0.015274034141958671,
+      "primary_drop_points": -0.21713249339786955,
+      "max_abs_score_diff": 0.18238604068756104,
+      "passes_rule": false
+    },
+    "deployed": {
+      "decisions_changed": 17,
+      "n": 1113,
+      "share_changed": 0.015274034141958671,
+      "primary_drop_points": -0.21713249339786955,
+      "max_abs_score_diff": 0.18241798877716064,
+      "passes_rule": false
+    }
+  },
+  "ships": "float",
+  "decisions_changed_by_float16_bank_alone": 0,
+  "files": {
+    "bank_01Gorilla.f16": {
+      "sha256": "53a1e2a603744bfd1521f048d5607d4d39b1d41f8cf7c35d8686ab3e0664aa50",
+      "mb": 33.718272
+    },
+    "bank_01Gorilla.f32": {
+      "sha256": "4eb14d09626916817dd09ee33b262e28f2d14f63e40f0309a90b7105258458eb",
+      "mb": 67.436544
+    },
+    "bank_02Unicorn.f16": {
+      "sha256": "7a1231df33f7113134f599111315a21a69180eaffe79a7a00d56b7c2670aca4f",
+      "mb": 33.718272
+    },
+    "bank_02Unicorn.f32": {
+      "sha256": "5c43d0560e30d0609cee9760945d55078577685f50a6d8c052826bb7ad14eb99",
+      "mb": 67.436544
+    },
+    "bank_03Mallard.f16": {
+      "sha256": "86be4004260202065119914c566b80d75d3135fe99810f4dfe10302e7bded672",
+      "mb": 33.718272
+    },
+    "bank_03Mallard.f32": {
+      "sha256": "5e2e5911ed8e433f719664cbb0a0f69475121267ec428e446345aeced9afd956",
+      "mb": 67.436544
+    },
+    "bank_04Turtle.f16": {
+      "sha256": "ced8bc3db310536be2b80c6cd31f01ec305b9939b8bd3c6758d51a3ed2e2999d",
+      "mb": 33.718272
+    },
+    "bank_04Turtle.f32": {
+      "sha256": "ece43ebbff5586c745d117331e91df1716d9a48d01250bc9e461b2577b19ced7",
+      "mb": 67.436544
+    },
+    "bank_05Whale.f16": {
+      "sha256": "1ace93fa5497aa30002e2e356f3a6a7cdb7a7e56f4b0117cbee29fab1bd8ce98",
+      "mb": 33.718272
+    },
+    "bank_05Whale.f32": {
+      "sha256": "0414ebacecbb484b90b7f4320cc51a9ecb67b5900147d0f859aaef7357927b9d",
+      "mb": 67.436544
+    },
+    "bank_06Bird.f16": {
+      "sha256": "7a39710ea107bd6faeecb54706d03ea0757d66c485c2dbcf7dad8a8b7c5f2562",
+      "mb": 33.718272
+    },
+    "bank_06Bird.f32": {
+      "sha256": "a1d713c3ffc551b49e13972b48a0b967ac918aa18b02028745b90f6a852ad0eb",
+      "mb": 67.436544
+    },
+    "bank_07Owl.f16": {
+      "sha256": "a5143eb61f28956f2174b37f8597ac90c5a686b7001724ec932fbc190c7c2bfd",
+      "mb": 33.718272
+    },
+    "bank_07Owl.f32": {
+      "sha256": "efc5d2aab92250e27ef7148a35a2b45610208d13ffe3fd83ab2e388e9d1e8e7f",
+      "mb": 67.436544
+    },
+    "bank_08Sabertooth.f16": {
+      "sha256": "2e73910403bc820ac7fb984e494e522e4a1b553294415ec4ef189a4245315a60",
+      "mb": 33.718272
+    },
+    "bank_08Sabertooth.f32": {
+      "sha256": "4e97f1453888691fb1851a3e9a0d401ba166786f1662b32e56700b46e84d16c9",
+      "mb": 67.436544
+    },
+    "bank_09Swan.f16": {
+      "sha256": "3cea997d3dec532abdbafff4b28224b75ceb81bbee9d36c5e4138466ef502605",
+      "mb": 33.718272
+    },
+    "bank_09Swan.f32": {
+      "sha256": "ff29cc577071ee43689c6538c82f2a6fcccdb99dfc2191cfa2a34e5bf92a3e46",
+      "mb": 67.436544
+    },
+    "bank_10Sheep.f16": {
+      "sha256": "3fed527907a9bfa344131f6634c3a93a39b3bb9b92a4db69468a9284bca34cd2",
+      "mb": 33.718272
+    },
+    "bank_10Sheep.f32": {
+      "sha256": "0afad06e0bdc248d85dd03b85d9740a7f0420a16e0785adacabdb2017403b092",
+      "mb": 67.436544
+    },
+    "bank_11Pig.f16": {
+      "sha256": "76605ebad54e5c4440b685be83b95f05ac57b6722110f5519028d50c6a346826",
+      "mb": 33.718272
+    },
+    "bank_11Pig.f32": {
+      "sha256": "a984932f1dbd0863434c22b733a720ea2ec8f35541d3d56e4f39d76e1bc7e642",
+      "mb": 67.436544
+    },
+    "bank_12Zalika.f16": {
+      "sha256": "e96394462a36b195b4a117be9d5adc271364faf6634a33243840dcbca358fc93",
+      "mb": 33.718272
+    },
+    "bank_12Zalika.f32": {
+      "sha256": "60e878cfeec60af879706bade2565f1a8f452fcde7f83745e14da8751e2b29ff",
+      "mb": 67.436544
+    },
+    "bank_13Pheonix.f16": {
+      "sha256": "b62500a88573cbddec67deb97a670bae23e1ed90200cccacadda9f05d2b702c3",
+      "mb": 33.718272
+    },
+    "bank_13Pheonix.f32": {
+      "sha256": "7d587016f78aa20c92d890e047eae3d8c9652cf024818987beea01bcefcd85fc",
+      "mb": 67.436544
+    },
+    "bank_14Elephant.f16": {
+      "sha256": "cf3843e707ef7da74b4dbfa83526498a6b6ee0651edefa254f3edd55d1478fee",
+      "mb": 33.718272
+    },
+    "bank_14Elephant.f32": {
+      "sha256": "f17ff5402a0784e2329f7752bbe728c1551be96981b3f72d140a3323cece9c96",
+      "mb": 67.436544
+    },
+    "bank_15Parrot.f16": {
+      "sha256": "05799ed4a940d12836db598b424f0795f405ba05b30421c22a1706b4fc93f49b",
+      "mb": 33.718272
+    },
+    "bank_15Parrot.f32": {
+      "sha256": "309891f3d00a8e3784df31086bd1927ed80d00f034df5b6fac6c817b0b9e8d3a",
+      "mb": 67.436544
+    },
+    "bank_16Cat.f16": {
+      "sha256": "9e009a3d70ac3c595c0fae431354f55b9b2213c975e6ffd468bdfd5c978d4f23",
+      "mb": 33.718272
+    },
+    "bank_16Cat.f32": {
+      "sha256": "d25ecb6f27b32d8b0c5e1fee406bd3396da574cc720491424266f2bab3fe1ead",
+      "mb": 67.436544
+    },
+    "bank_17Scorpion.f16": {
+      "sha256": "e25ed3e19921d867be21ac7f3e1a86400ee80236b7f3d659c6c387a543c570f4",
+      "mb": 33.718272
+    },
+    "bank_17Scorpion.f32": {
+      "sha256": "bda89785b63f8a83ae6deee5783fd3a0b5dfbd1710ce4ab37b36b730d4c339a7",
+      "mb": 67.436544
+    },
+    "bank_18Obesobeso.f16": {
+      "sha256": "9f6bdf3b5af474434271ededbcbbfbe6fc014576210867306a3d8d5e8b461c33",
+      "mb": 33.718272
+    },
+    "bank_18Obesobeso.f32": {
+      "sha256": "ade7e7ebd813f4900d4118f5356d02627bc695a53d757526fd7cdbe4098b6d50",
+      "mb": 67.436544
+    },
+    "bank_19Bear.f16": {
+      "sha256": "e6db1064ca827bfb0832c20a7d1009d6616e9d1bdb7aac92ba1806fac7c213fe",
+      "mb": 33.718272
+    },
+    "bank_19Bear.f32": {
+      "sha256": "02d047ec359e22a5e3c43e192951261fe638dcda267bdb1992d3f792a841d8ff",
+      "mb": 67.436544
+    },
+    "bank_20Puppy.f16": {
+      "sha256": "708259e2a6fc2f014ba3dcb906a485ec8228923b6da89a59ef76870a0dec0d16",
+      "mb": 33.718272
+    },
+    "bank_20Puppy.f32": {
+      "sha256": "6ec5a78cffaef86d164e45a2f3fea08ed8783ad3295874d6ba375e38b716a282",
+      "mb": 67.436544
+    },
+    "inspector_fp32.onnx": {
+      "sha256": "5cd58fdaf823764da0408400d45a09f2e6620d95f419241d1c5f1db30efe53c3",
+      "mb": 99.395468
+    },
+    "inspector_int8.onnx": {
+      "sha256": "188c71ed2e25a97a57e4e1ef3e0c497bd71a6cbe3949244dc990f74577bb2dcd",
+      "mb": 25.275542
+    },
+    "inspector_int8_bank32.onnx": {
+      "sha256": "6c02bafdab72ae2ffbe7db90abd19aef5a05c548e45b194b6d948c1a4fc0c0a3",
+      "mb": 25.275428
+    }
+  },
+  "timing": {
+    "image": "12Zalika/Missing/72",
+    "bank_rows": 16464,
+    "pytorch": {
+      "median_ms": 646.7712499979825,
+      "p95_ms": 679.0116900014254,
+      "cpu_median_ms": 593.75,
+      "runs": 100
+    },
+    "pytorch_network_only": {
+      "median_ms": 328.537649998907,
+      "p95_ms": 347.54289000593417,
+      "cpu_median_ms": 312.5,
+      "runs": 100
+    },
+    "float": {
+      "median_ms": 448.16500000524684,
+      "p95_ms": 461.0300799973629,
+      "cpu_median_ms": 406.25,
+      "runs": 100
+    },
+    "float_network_only": {
+      "median_ms": 164.94615000192425,
+      "p95_ms": 193.03204999996524,
+      "cpu_median_ms": 156.25,
+      "runs": 100
+    },
+    "int8_bank32": {
+      "median_ms": 334.9493999994593,
+      "p95_ms": 375.6737600044289,
+      "cpu_median_ms": 312.5,
+      "runs": 100
+    },
+    "int8_bank32_network_only": {
+      "median_ms": 49.217149997275556,
+      "p95_ms": 54.405920000499464,
+      "cpu_median_ms": 46.875,
+      "runs": 100
+    },
+    "deployed": {
+      "median_ms": 337.9096499993466,
+      "p95_ms": 352.5165799968817,
+      "cpu_median_ms": 312.5,
+      "runs": 100
+    },
+    "deployed_network_only": {
+      "median_ms": 49.39530000046943,
+      "p95_ms": 52.71435000431666,
+      "cpu_median_ms": 46.875,
+      "runs": 100
+    },
+    "power": {
+      "before": "battery",
+      "after": "battery",
+      "note": "The addendum asks for timings plugged in; if 'battery', this is a recorded deviation (the author chose to time on battery)."
+    }
+  },
+  "demo": {
+    "toys": [
+      "08Sabertooth",
+      "06Bird",
+      "03Mallard"
+    ],
+    "rule": "best, 10th of 20 and worst Phase 3 selection B1 image AUROC",
+    "selection_auroc": {
+      "08Sabertooth": 91.41414141414143,
+      "06Bird": 79.85185185185185,
+      "03Mallard": 60.25641025641026
+    },
+    "files": [
+      "inspector_fp32.onnx",
+      "bank_08Sabertooth.f32",
+      "bank_06Bird.f32",
+      "bank_03Mallard.f32"
+    ],
+    "total_mb": 301.7051
+  }
+}

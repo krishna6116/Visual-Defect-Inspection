@@ -2,6 +2,7 @@
 
 Run, in order:
   python -m scripts.run_phase7 --stage export
+  python -m scripts.run_phase7 --stage banks32    (float32 bank files, needed when the float model ships)
   python -m scripts.run_phase7 --stage float_check
   python -m scripts.run_phase7 --stage evaluate [--toys ...]   (worker-safe: one file per toy and variant)
   python -m scripts.run_phase7 --stage timing
@@ -35,6 +36,7 @@ SPEED = Path("results/phase7_speed.json")
 FOLDERS = ("Burrs", "Missing", "Stains", "good")
 FILES = {"float": "inspector_fp32.onnx", "int8_bank32": "inspector_int8_bank32.onnx", "deployed": "inspector_int8.onnx"}
 BANK = "bank_{toy}.f16"
+BANK32 = "bank_{toy}.f32"  # the float model is float32 throughout (addendum rule)
 
 
 def toys() -> list[str]:
@@ -88,12 +90,25 @@ def stage_export() -> None:
     for t in toys():
         check_frozen(t)
         X.save_bank(frozen_bank(t).numpy(), X.EXPORT / BANK.format(toy=t))
-    files = sorted(p for p in X.EXPORT.iterdir() if p.is_file())
-    manifest = {p.name: {"sha256": X.sha256(p), "mb": p.stat().st_size / 1e6} for p in files}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "export_manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", newline="\n")
+    write_manifest()
+    files = list(X.EXPORT.iterdir())
     reader.save_log(OUT / "access_export.csv.gz")
     print(f"Exported {len(files)} files; quantiser calibrated on {len(calib)} good training images")
+
+
+def write_manifest() -> None:
+    files = sorted(p for p in X.EXPORT.iterdir() if p.is_file())
+    manifest = {p.name: {"sha256": X.sha256(p), "mb": p.stat().st_size / 1e6} for p in files}
+    (OUT / "export_manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", newline="\n")
+
+
+def stage_banks32() -> None:
+    for t in toys():
+        check_frozen(t)
+        bank32(t).astype("<f4").tofile(X.EXPORT / BANK32.format(toy=t))
+    write_manifest()
+    print("Wrote 20 float32 bank files")
 
 
 def stage_float_check() -> None:
@@ -183,11 +198,24 @@ def timings() -> dict:
     return out
 
 
+def power_source() -> str:
+    """'mains' or 'battery' on Windows (Win32_Battery.BatteryStatus 2 = on AC); 'unknown' elsewhere."""
+    try:
+        out = subprocess.run(["powershell.exe", "-NoProfile", "-Command", "(Get-CimInstance Win32_Battery).BatteryStatus"],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+        return {"2": "mains"}.get(out, "battery" if out else "unknown")
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def stage_timing() -> None:
+    before = power_source()
     t = timings()
+    t["power"] = {"before": before, "after": power_source(),
+                  "note": "The addendum asks for timings plugged in; if 'battery', this is a recorded deviation (the author chose to time on battery)."}
     (OUT / "timing.json").write_text(json.dumps(t, indent=1) + "\n", newline="\n")
     for k, v in t.items():
-        if isinstance(v, dict):
+        if isinstance(v, dict) and "median_ms" in v:
             print(f"{k:28s} median {v['median_ms']:7.1f} ms  p95 {v['p95_ms']:7.1f} ms  cpu {v['cpu_median_ms']:7.1f} ms")
 
 
@@ -219,6 +247,7 @@ def stage_summary() -> None:
         per[v]["shares"] = D.band_shares(z[~lab], z[lab], th["t_low"], th["t_high"])
     ref = per["float"]
     comp = {}
+    bank16_effect = int((per["deployed"]["decisions"] != per["int8_bank32"]["decisions"]).sum())
     for v in ("int8_bank32", "deployed"):
         changed = int((per[v]["decisions"] != ref["decisions"]).sum())
         comp[v] = {"decisions_changed": changed, "n": len(ref["decisions"]), "share_changed": changed / len(ref["decisions"]),
@@ -229,8 +258,7 @@ def stage_summary() -> None:
     ranked = sorted(p3, key=lambda t: (-p3[t]["B1"]["image_auroc"], t))
     demo = [ranked[0], ranked[9], ranked[-1]]
     ships = "deployed" if comp["deployed"]["passes_rule"] else "float"
-    net = FILES[ships]
-    demo_files = [net] + [BANK.format(toy=t) for t in demo]
+    demo_files = [FILES[ships]] + [(BANK if ships == "deployed" else BANK32).format(toy=t) for t in demo]
     out = {"addendum": "prereg/phase7_addendum.json", "n_calibration_images": len(ref["decisions"]),
            "float_check": {k: fc[k] for k in ("n_images", "tolerance", "worst_float_patch_diff", "passes")},
            "metrics": {v: {"primary_mean_per_toy_auroc": per[v]["primary"], "pooled_z_auroc": per[v]["pooled_z_auroc"],
@@ -238,6 +266,7 @@ def stage_summary() -> None:
                            "decision_counts": {d: int((per[v]["decisions"] == d).sum()) for d in ("accept", "review", "reject")}}
                        for v in FILES},
            "comparison_vs_float": comp, "ships": ships,
+           "decisions_changed_by_float16_bank_alone": bank16_effect,
            "files": manifest, "timing": timing,
            "demo": {"toys": demo, "rule": "best, 10th of 20 and worst Phase 3 selection B1 image AUROC",
                     "selection_auroc": {t: p3[t]["B1"]["image_auroc"] for t in demo},
@@ -249,13 +278,15 @@ def stage_summary() -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["export", "float_check", "evaluate", "timing", "summary"])
+    ap.add_argument("--stage", required=True, choices=["export", "banks32", "float_check", "evaluate", "timing", "summary"])
     ap.add_argument("--toys", nargs="*")
     args = ap.parse_args(argv)
     if not committed("prereg/phase7_addendum.json"):
         sys.exit("commit prereg/phase7_addendum.json first")
     if args.stage == "export":
         stage_export()
+    elif args.stage == "banks32":
+        stage_banks32()
     elif args.stage == "float_check":
         stage_float_check()
     elif args.stage == "evaluate":

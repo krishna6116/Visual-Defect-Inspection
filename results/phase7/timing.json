@@ -1,0 +1,57 @@
+{
+ "image": "12Zalika/Missing/72",
+ "bank_rows": 16464,
+ "pytorch": {
+  "median_ms": 646.7712499979825,
+  "p95_ms": 679.0116900014254,
+  "cpu_median_ms": 593.75,
+  "runs": 100
+ },
+ "pytorch_network_only": {
+  "median_ms": 328.537649998907,
+  "p95_ms": 347.54289000593417,
+  "cpu_median_ms": 312.5,
+  "runs": 100
+ },
+ "float": {
+  "median_ms": 448.16500000524684,
+  "p95_ms": 461.0300799973629,
+  "cpu_median_ms": 406.25,
+  "runs": 100
+ },
+ "float_network_only": {
+  "median_ms": 164.94615000192425,
+  "p95_ms": 193.03204999996524,
+  "cpu_median_ms": 156.25,
+  "runs": 100
+ },
+ "int8_bank32": {
+  "median_ms": 334.9493999994593,
+  "p95_ms": 375.6737600044289,
+  "cpu_median_ms": 312.5,
+  "runs": 100
+ },
+ "int8_bank32_network_only": {
+  "median_ms": 49.217149997275556,
+  "p95_ms": 54.405920000499464,
+  "cpu_median_ms": 46.875,
+  "runs": 100
+ },
+ "deployed": {
+  "median_ms": 337.9096499993466,
+  "p95_ms": 352.5165799968817,
+  "cpu_median_ms": 312.5,
+  "runs": 100
+ },
+ "deployed_network_only": {
+  "median_ms": 49.39530000046943,
+  "p95_ms": 52.71435000431666,
+  "cpu_median_ms": 46.875,
+  "runs": 100
+ },
+ "power": {
+  "before": "battery",
+  "after": "battery",
+  "note": "The addendum asks for timings plugged in; if 'battery', this is a recorded deviation (the author chose to time on battery)."
+ }
+}
