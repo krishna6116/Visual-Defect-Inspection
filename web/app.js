@@ -235,6 +235,7 @@ function renderStatic() {
   }
   const n = cfg.note;
   const items = [
+    `Expect "Reject" on good samples too. To keep missed defects near 1%, the thresholds fixed in Phase 5 reject most good parts: on the test split only ${n.good_accept} of good parts were accepted and ${n.good_reject} were rejected. The heatmap and the score are the informative part; a real line would need better thresholds or a better model.`,
     `Trained only on computer renders of the toys (MAD-Sim). On real photos of the same toys (Phase 6) the ranking fell from ${n.render_auroc} to ${n.real_auroc} image AUROC, and the thresholds rejected every photo. Expect poor results on your own photos.`,
     `This is the full-precision model. A 4 times smaller INT8 version changed ${n.int8_changed} of decisions, above the 1% limit set in advance, so it is not used.`,
     "A portfolio demo, not a certified inspection system. Do not use it to accept or reject real parts.",

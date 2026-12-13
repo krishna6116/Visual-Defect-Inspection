@@ -169,6 +169,11 @@
    "source": "results/phase5/test_results.json: b_miss_rate"
   },
   {
+   "label": "Good parts rejected on the test split (the price of so few misses; added post hoc)",
+   "value": "81.2% (only 5.6% accepted)",
+   "source": "results/phase5/test_results.json: c_shares_at_mix.test_shares"
+  },
+  {
    "label": "Parts sent to a person on the test split (capacity 10%)",
    "value": "12.7%",
    "source": "results/phase5/test_results.json: c_shares_at_mix.review_share"
@@ -197,7 +202,9 @@
  "note": {
   "real_auroc": "59.5",
   "render_auroc": "83.8",
-  "int8_changed": "1.53%"
+  "int8_changed": "1.53%",
+  "good_accept": "5.6%",
+  "good_reject": "81.2%"
  },
  "heatmap": {
   "sigma": 4,

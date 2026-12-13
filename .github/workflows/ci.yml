@@ -37,3 +37,9 @@ jobs:
         run: python -m scripts.verify_phase7 --no-data
       - name: Phase 7 report is up to date
         run: python -m scripts.report_phase7 --check
+      - name: Phase 8 page data is generated from the results files
+        run: python -m scripts.build_web --check
+      - name: Phase 8 verification (displayed numbers by a second route, sample choice, model hashes, saved page-vs-Python evidence; no data)
+        run: python -m scripts.verify_phase8 --no-data
+      - name: Phase 8 report is up to date
+        run: python -m scripts.report_phase8 --check

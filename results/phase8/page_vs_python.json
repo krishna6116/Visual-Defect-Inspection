@@ -1,0 +1,221 @@
+{
+ "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
+ "browser": "Chromium 160.0.8195.19 (Playwright, headless)",
+ "run_started": "2026-12-13 16:26:09",
+ "run_finished": "2026-12-13 16:28:32",
+ "tolerance": 0.001,
+ "fixed": [
+  {
+   "file": "samples/08Sabertooth/Missing_92.png",
+   "page_score": 1.730159044265747,
+   "python_score": 1.7301605939865112,
+   "abs_diff": 1.5497207641601562e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "patch_max_diff": 4.887580871582031e-05,
+   "heatmap_max_diff": 2.0094990052066386e-05,
+   "page_ms": 3626.7999999970198
+  },
+  {
+   "file": "samples/08Sabertooth/good_8.png",
+   "page_score": 1.5204899311065674,
+   "python_score": 1.5204887390136719,
+   "abs_diff": 1.1920928955078125e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "patch_max_diff": 2.9824674129486084e-05,
+   "heatmap_max_diff": 2.5072118659069664e-05,
+   "page_ms": 3435.2000000029802
+  },
+  {
+   "file": "samples/06Bird/good_8.png",
+   "page_score": 1.9798705577850342,
+   "python_score": 1.9798686504364014,
+   "abs_diff": 1.9073486328125e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "patch_max_diff": 1.3560056686401367e-05,
+   "heatmap_max_diff": 1.0395529675688575e-05,
+   "page_ms": 1096.2000000029802
+  },
+  {
+   "file": "samples/06Bird/Stains_28.png",
+   "page_score": 1.8971842527389526,
+   "python_score": 1.8971822261810303,
+   "abs_diff": 2.0265579223632812e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "patch_max_diff": 1.7762184143066406e-05,
+   "heatmap_max_diff": 9.078028343711964e-06,
+   "page_ms": 1082.2000000029802
+  },
+  {
+   "file": "samples/03Mallard/Burrs_22.png",
+   "page_score": 2.1586458683013916,
+   "python_score": 2.1586484909057617,
+   "abs_diff": 2.6226043701171875e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "patch_max_diff": 3.793835639953613e-05,
+   "heatmap_max_diff": 1.6851585173505157e-05,
+   "page_ms": 1093.1000000014901
+  }
+ ],
+ "uploads": [
+  {
+   "file": "samples/08Sabertooth/Burrs_42.png",
+   "page_upload_score": 1.6118731498718262,
+   "python_png_score": 1.5781358480453491,
+   "abs_diff": 0.03373730182647705,
+   "abs_diff_z": 0.4108136094302529,
+   "same_decision": true
+  },
+  {
+   "file": "samples/08Sabertooth/Missing_92.png",
+   "page_upload_score": 1.7407883405685425,
+   "python_png_score": 1.7301605939865112,
+   "abs_diff": 0.01062774658203125,
+   "abs_diff_z": 0.12941233285134363,
+   "same_decision": true
+  },
+  {
+   "file": "samples/08Sabertooth/Stains_27.png",
+   "page_upload_score": 1.746215581893921,
+   "python_png_score": 1.7429181337356567,
+   "abs_diff": 0.00329744815826416,
+   "abs_diff_z": 0.04015248720164456,
+   "same_decision": true
+  },
+  {
+   "file": "samples/08Sabertooth/good_8.png",
+   "page_upload_score": 1.5551143884658813,
+   "python_png_score": 1.5204887390136719,
+   "abs_diff": 0.03462564945220947,
+   "abs_diff_z": 0.42163087325392723,
+   "same_decision": true
+  },
+  {
+   "file": "samples/08Sabertooth/good_21.png",
+   "page_upload_score": 1.6565206050872803,
+   "python_png_score": 1.6127746105194092,
+   "abs_diff": 0.043745994567871094,
+   "abs_diff_z": 0.5326878248585771,
+   "same_decision": true
+  },
+  {
+   "file": "samples/06Bird/Burrs_34.png",
+   "page_upload_score": 2.2199668884277344,
+   "python_png_score": 2.234304904937744,
+   "abs_diff": 0.014338016510009766,
+   "abs_diff_z": 0.13743366210108723,
+   "same_decision": true
+  },
+  {
+   "file": "samples/06Bird/Missing_116.png",
+   "page_upload_score": 2.483588695526123,
+   "python_png_score": 2.4662818908691406,
+   "abs_diff": 0.017306804656982422,
+   "abs_diff_z": 0.1658902778928119,
+   "same_decision": true
+  },
+  {
+   "file": "samples/06Bird/Stains_28.png",
+   "page_upload_score": 1.924816370010376,
+   "python_png_score": 1.8971822261810303,
+   "abs_diff": 0.027634143829345703,
+   "abs_diff_z": 0.2648805420780308,
+   "same_decision": true
+  },
+  {
+   "file": "samples/06Bird/good_8.png",
+   "page_upload_score": 2.0142884254455566,
+   "python_png_score": 1.9798686504364014,
+   "abs_diff": 0.03441977500915527,
+   "abs_diff_z": 0.329922602955663,
+   "same_decision": true
+  },
+  {
+   "file": "samples/06Bird/good_23.png",
+   "page_upload_score": 1.7959576845169067,
+   "python_png_score": 1.763573408126831,
+   "abs_diff": 0.032384276390075684,
+   "abs_diff_z": 0.3104118129362404,
+   "same_decision": true
+  },
+  {
+   "file": "samples/03Mallard/Burrs_22.png",
+   "page_upload_score": 2.1532931327819824,
+   "python_png_score": 2.1586484909057617,
+   "abs_diff": 0.005355358123779297,
+   "abs_diff_z": 0.048269677265783996,
+   "same_decision": true
+  },
+  {
+   "file": "samples/03Mallard/Missing_114.png",
+   "page_upload_score": 2.023646354675293,
+   "python_png_score": 2.024542808532715,
+   "abs_diff": 0.000896453857421875,
+   "abs_diff_z": 0.008080045700264795,
+   "same_decision": true
+  },
+  {
+   "file": "samples/03Mallard/Stains_15.png",
+   "page_upload_score": 2.377032518386841,
+   "python_png_score": 2.3656601905822754,
+   "abs_diff": 0.01137232780456543,
+   "abs_diff_z": 0.10250268613216236,
+   "same_decision": true
+  },
+  {
+   "file": "samples/03Mallard/good_8.png",
+   "page_upload_score": 1.637863278388977,
+   "python_png_score": 1.6360106468200684,
+   "abs_diff": 0.0018526315689086914,
+   "abs_diff_z": 0.01669840295582649,
+   "same_decision": true
+  },
+  {
+   "file": "samples/03Mallard/good_14.png",
+   "page_upload_score": 1.8707420825958252,
+   "python_png_score": 1.8410656452178955,
+   "abs_diff": 0.029676437377929688,
+   "abs_diff_z": 0.26748389585195737,
+   "same_decision": true
+  }
+ ],
+ "displayed": {
+  "headline_rows_equal": true,
+  "note_has_numbers": true,
+  "rule_has_thresholds": true,
+  "download_note_has_sizes": true,
+  "toys_listed": true
+ },
+ "desktop": {
+  "page_ready_s": 0.29947009999887086,
+  "load_s": {
+   "08Sabertooth": 13.577408999990439,
+   "06Bird": 3.612582999994629,
+   "03Mallard": 2.5597463000012795
+  },
+  "console_errors": []
+ },
+ "mobile": {
+  "viewport": "390 x 844, scale 2, touch",
+  "load_s": 12.560983100003796,
+  "file": "samples/08Sabertooth/Missing_92.png",
+  "score": 1.730159044265747,
+  "decision": "reject",
+  "ms": 1141,
+  "horizontal_scroll": false
+ },
+ "throttled": {
+  "network": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency",
+  "page_ready_s": 0.42877459998999257,
+  "first_model_load_s": 70.69516830000794,
+  "score": 1.730159044265747,
+  "decision": "reject",
+  "attempts": [
+   "ok"
+  ]
+ }
+}

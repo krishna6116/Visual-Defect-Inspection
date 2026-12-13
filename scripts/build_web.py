@@ -53,6 +53,9 @@ def headline() -> list[dict]:
          "source": "results/phase5/test_results.json: a_b1_test_image_auroc"},
         {"label": "Defective parts accepted on the test split (target: at most 1%)",
          "value": f"{100 * m5['rate']:.2f}% ({m5['misses']} of {m5['n']:,})", "source": "results/phase5/test_results.json: b_miss_rate"},
+        {"label": "Good parts rejected on the test split (the price of so few misses; added post hoc)",
+         "value": f"{100 * s5['test_shares']['good_reject']:.1f}% (only {100 * s5['test_shares']['good_accept']:.1f}% accepted)",
+         "source": "results/phase5/test_results.json: c_shares_at_mix.test_shares"},
         {"label": "Parts sent to a person on the test split (capacity 10%)", "value": f"{100 * s5['review_share']:.1f}%",
          "source": "results/phase5/test_results.json: c_shares_at_mix.review_share"},
         {"label": "Image AUROC on real photos (MAD-Real, opened once)",
@@ -91,7 +94,10 @@ def build(model_base: str) -> dict:
             "headline": headline(),
             "note": {"real_auroc": f"{100 * p6['primary']['pooled_image_auroc']:.1f}",
                      "render_auroc": f"{100 * p6['madsim_same_toys']['pooled_image_auroc']:.1f}",
-                     "int8_changed": f"{100 * p7['comparison_vs_float']['deployed']['share_changed']:.2f}%"},
+                     "int8_changed": f"{100 * p7['comparison_vs_float']['deployed']['share_changed']:.2f}%",
+                     # post hoc (after the first live check): why good samples usually show Reject
+                     "good_accept": f"{100 * j('results/phase5/test_results.json')['c_shares_at_mix']['test_shares']['good_accept']:.1f}%",
+                     "good_reject": f"{100 * j('results/phase5/test_results.json')['c_shares_at_mix']['test_shares']['good_reject']:.1f}%"},
             "heatmap": {"sigma": 4, "truncate": 4.0, "grid": 28, "size": 224,
                         # colours only: transparent at the accept threshold, fully red one band width above the reject threshold
                         "display_low_z": th["t_low"], "display_high_z": 2 * th["t_high"] - th["t_low"]}}
