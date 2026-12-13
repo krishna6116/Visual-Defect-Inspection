@@ -1,7 +1,7 @@
 {
  "generated_by": "python -m scripts.build_web",
  "ort_version": "1.31.1",
- "model_base_url": "https://huggingface.co/krishna6116/visual-defect-inspection-demo/resolve/main/",
+ "model_base_url": "https://huggingface.co/Krishnakumar6/visual-defect-inspection-demo/resolve/main/",
  "network": {
   "file": "inspector_fp32.onnx",
   "sha256": "5cd58fdaf823764da0408400d45a09f2e6620d95f419241d1c5f1db30efe53c3",

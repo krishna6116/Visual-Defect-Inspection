@@ -15,7 +15,7 @@ import numpy as np
 
 WEB = Path("web")
 OUT = WEB / "results.json"
-DEFAULT_BASE = "https://huggingface.co/krishna6116/visual-defect-inspection-demo/resolve/main/"
+DEFAULT_BASE = "https://huggingface.co/Krishnakumar6/visual-defect-inspection-demo/resolve/main/"
 ORT_VERSION = "1.31.1"
 
 
