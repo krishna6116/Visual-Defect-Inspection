@@ -229,3 +229,27 @@ A check against the guide and our own rules found three bookkeeping gaps, closed
 - **Per defect type**, as the rules promised: from the saved scores. With a bank of real photos, stains are found well (AUROC 92.5) but missing parts score below chance (39.4); with the render bank both are near 60. Each type is a different set of toys, so this is descriptive.
 - **The results file** now has the guide's name, `results/phase6_madreal.json`. It was rebuilt from the saved per-image scores and matches the original value for value.
 - **The verifier** now also redraws the bootstrap intervals, recomputes the reference-run scaling (and with `--full` refits it), the MAD-Sim comparison column and the per-type table: 15/15.
+
+## 2026-12-13 - Phase 7: fast and small
+
+**Concept: what has to ship.** The inspector is a feature network plus a memory bank searched for nearest neighbours. Both go into one ONNX graph so they run outside Python (and later in a browser). INT8 stores the weights as small integers: about 4 times smaller and faster, but every number is rounded.
+
+What we did and why:
+
+- **Rules first.** The addendum fixed the export, the INT8 settings, the evaluation and the timing protocol before any ONNX file existed. The INT8 rule itself dates from Phase 3.
+- **An exact rewrite.** PatchCore's pooling of a 3 x 3 patch (4,608 numbers to 1,024) uses uneven 4.5-wide windows that ONNX cannot express. Working through the window arithmetic, it collapses to 0.9 x (3 x 3 average) + 0.1 x (centre) for layer2 and a pair-of-channels average for layer3. The graph matches PyTorch to 0.00015 (limit 0.001).
+- **The rule decided:** INT8 changed 17 of 1,113 calibration decisions (1.53%), over the 1% limit, although its AUROC was slightly higher. The changed parts all sat right next to a threshold. So the float model ships, as pre-registered.
+- **Speed (one thread, on battery, a recorded deviation):** PyTorch 647 ms, ONNX float 448 ms, INT8 338 ms per image. Searching the 16,464-vector bank is a big part of the time.
+- **Demo:** best, median and worst toys (Sabertooth, Bird, Mallard); the float download is 302 MB, heavy for a web page. That is Phase 8's problem to solve honestly.
+- **Lesson:** a smaller model can rank parts just as well and still flip borderline decisions; the decision rule, not AUROC, is what a factory feels.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Addendum before export | Fix the INT8 decision before seeing INT8 | The rule was applied as written | The demo model is chosen by rule |
+| Exact export-friendly embedding | ONNX cannot do 4.5-wide pooling | It simplifies to two simple averages | One small, exact graph |
+| Scoring in the graph | One file from image to scores | Bank search dominates time | A smaller bank would be a new model |
+| INT8 | 4x smaller, faster | 1.53% decisions changed: fails | Float ships; 302 MB demo |
+| Timing | What a user waits | 448 ms float, 338 ms INT8 (battery) | Phase 8 measures the browser |
+| `verify_phase7.py` | A second route | 9/9; scores reproduce exactly | Phase 8 checks the page against these |

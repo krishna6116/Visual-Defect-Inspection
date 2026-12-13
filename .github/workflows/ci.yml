@@ -33,3 +33,7 @@ jobs:
         run: python -m scripts.verify_phase6 --no-data
       - name: Phase 6 report is up to date
         run: python -m scripts.report_phase6 --check
+      - name: Phase 7 verification (INT8 rule re-derived from saved scores, demo toys, quantiser read log, doc; no data)
+        run: python -m scripts.verify_phase7 --no-data
+      - name: Phase 7 report is up to date
+        run: python -m scripts.report_phase7 --check
