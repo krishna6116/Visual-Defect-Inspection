@@ -1,8 +1,8 @@
 {
  "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
  "browser": "Chromium 160.0.8195.19 (Playwright, headless)",
- "run_started": "2026-12-13 17:28:46",
- "run_finished": "2026-12-13 17:30:50",
+ "run_started": "2026-12-13 17:42:29",
+ "run_finished": "2026-12-13 17:45:56",
  "tolerance": 0.001,
  "fixed": [
   {
@@ -14,7 +14,7 @@
    "python_decision": "reject",
    "patch_max_diff": 4.887580871582031e-05,
    "heatmap_max_diff": 2.0094990052066386e-05,
-   "page_ms": 1264
+   "page_ms": 1202.4000000059605
   },
   {
    "file": "samples/08Sabertooth/good_8.png",
@@ -25,7 +25,7 @@
    "python_decision": "reject",
    "patch_max_diff": 2.9824674129486084e-05,
    "heatmap_max_diff": 2.5072118659069664e-05,
-   "page_ms": 1120.8999999910593
+   "page_ms": 1073.199999988079
   },
   {
    "file": "samples/06Bird/good_8.png",
@@ -36,7 +36,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.3560056686401367e-05,
    "heatmap_max_diff": 1.0395529675688575e-05,
-   "page_ms": 1073.5
+   "page_ms": 1090.3999999910593
   },
   {
    "file": "samples/06Bird/Stains_28.png",
@@ -47,7 +47,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.7762184143066406e-05,
    "heatmap_max_diff": 9.078028343711964e-06,
-   "page_ms": 1092.7000000029802
+   "page_ms": 1068.8999999910593
   },
   {
    "file": "samples/03Mallard/Burrs_22.png",
@@ -58,7 +58,162 @@
    "python_decision": "reject",
    "patch_max_diff": 3.793835639953613e-05,
    "heatmap_max_diff": 1.6851585173505157e-05,
-   "page_ms": 1069.7000000029802
+   "page_ms": 1105.5
+  }
+ ],
+ "per_toy": [
+  {
+   "file": "samples/10Sheep/good_20.png",
+   "page_score": 1.711511492729187,
+   "python_score": 1.7115148305892944,
+   "abs_diff": 3.337860107421875e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.96947692954852e-05
+  },
+  {
+   "file": "samples/17Scorpion/good_17.png",
+   "page_score": 1.609309196472168,
+   "python_score": 1.6093074083328247,
+   "abs_diff": 1.7881393432617188e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.025718065146176e-05
+  },
+  {
+   "file": "samples/11Pig/good_11.png",
+   "page_score": 1.6233676671981812,
+   "python_score": 1.6233723163604736,
+   "abs_diff": 4.649162292480469e-06,
+   "page_decision": "review",
+   "python_decision": "review",
+   "heatmap_max_diff": 2.6470612607409905e-05
+  },
+  {
+   "file": "samples/02Unicorn/good_14.png",
+   "page_score": 1.3491981029510498,
+   "python_score": 1.3491981029510498,
+   "abs_diff": 0.0,
+   "page_decision": "review",
+   "python_decision": "review",
+   "heatmap_max_diff": 1.3179022326281764e-05
+  },
+  {
+   "file": "samples/05Whale/good_21.png",
+   "page_score": 1.4506460428237915,
+   "python_score": 1.4506499767303467,
+   "abs_diff": 3.933906555175781e-06,
+   "page_decision": "accept",
+   "python_decision": "accept",
+   "heatmap_max_diff": 4.091251167415155e-05
+  },
+  {
+   "file": "samples/04Turtle/good_13.png",
+   "page_score": 1.6020275354385376,
+   "python_score": 1.6020275354385376,
+   "abs_diff": 0.0,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 4.401639414650105e-05
+  },
+  {
+   "file": "samples/18Obesobeso/good_14.png",
+   "page_score": 1.8423399925231934,
+   "python_score": 1.842335820198059,
+   "abs_diff": 4.172325134277344e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 3.615912477150651e-05
+  },
+  {
+   "file": "samples/16Cat/good_13.png",
+   "page_score": 1.596896767616272,
+   "python_score": 1.5969074964523315,
+   "abs_diff": 1.0728836059570312e-05,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.639873367001443e-05
+  },
+  {
+   "file": "samples/19Bear/good_10.png",
+   "page_score": 1.6508089303970337,
+   "python_score": 1.6508054733276367,
+   "abs_diff": 3.4570693969726562e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 9.66399562640774e-06
+  },
+  {
+   "file": "samples/09Swan/good_24.png",
+   "page_score": 1.6379663944244385,
+   "python_score": 1.637961745262146,
+   "abs_diff": 4.649162292480469e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.573351337058604e-05
+  },
+  {
+   "file": "samples/15Parrot/good_10.png",
+   "page_score": 1.7685760259628296,
+   "python_score": 1.7685760259628296,
+   "abs_diff": 0.0,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.2930606095862274e-05
+  },
+  {
+   "file": "samples/13Pheonix/good_27.png",
+   "page_score": 1.7568639516830444,
+   "python_score": 1.7568714618682861,
+   "abs_diff": 7.510185241699219e-06,
+   "page_decision": "accept",
+   "python_decision": "accept",
+   "heatmap_max_diff": 2.0758648951957337e-05
+  },
+  {
+   "file": "samples/07Owl/good_20.png",
+   "page_score": 1.8805419206619263,
+   "python_score": 1.880545973777771,
+   "abs_diff": 4.0531158447265625e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.115362796265008e-05
+  },
+  {
+   "file": "samples/20Puppy/good_17.png",
+   "page_score": 1.639103651046753,
+   "python_score": 1.6391059160232544,
+   "abs_diff": 2.2649765014648438e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 3.324429613843494e-05
+  },
+  {
+   "file": "samples/12Zalika/good_12.png",
+   "page_score": 2.0146031379699707,
+   "python_score": 2.014603614807129,
+   "abs_diff": 4.76837158203125e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 9.76560219978495e-06
+  },
+  {
+   "file": "samples/14Elephant/good_26.png",
+   "page_score": 2.1311850547790527,
+   "python_score": 2.131186008453369,
+   "abs_diff": 9.5367431640625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.3098464678673594e-05
+  },
+  {
+   "file": "samples/01Gorilla/good_12.png",
+   "page_score": 2.0261924266815186,
+   "python_score": 2.026188611984253,
+   "abs_diff": 3.814697265625e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.1967825337522164e-05
   }
  ],
  "uploads": [
@@ -189,32 +344,50 @@
   "rule_has_thresholds": true,
   "download_note_has_sizes": true,
   "toys_listed": true,
+  "all_toys_listed": true,
   "timeline_equal": true,
   "dataset_facts": true,
   "hero_chip_z": true
  },
  "desktop": {
-  "page_ready_s": 0.36397729998861905,
+  "page_ready_s": 0.5218842000031145,
   "load_s": {
-   "08Sabertooth": 7.710565300003509,
-   "06Bird": 2.3475080999924103,
-   "03Mallard": 4.013202000001911
+   "08Sabertooth": 11.158771300004446,
+   "06Bird": 4.396189599996433,
+   "03Mallard": 2.1746552999975393,
+   "10Sheep": 2.5740125000011176,
+   "17Scorpion": 2.9231397999974433,
+   "11Pig": 4.734079099987866,
+   "02Unicorn": 2.3194333000137703,
+   "05Whale": 3.04410289999214,
+   "04Turtle": 3.647085299991886,
+   "18Obesobeso": 2.2728409999981523,
+   "16Cat": 4.4984988999931375,
+   "19Bear": 4.589377800002694,
+   "09Swan": 2.9012874999898486,
+   "15Parrot": 2.2299863000080222,
+   "13Pheonix": 3.1244697000074666,
+   "07Owl": 2.312170499993954,
+   "20Puppy": 2.7776528999966104,
+   "12Zalika": 3.3737433000060264,
+   "14Elephant": 3.5233843000023626,
+   "01Gorilla": 4.3225664000055986
   },
   "console_errors": []
  },
  "mobile": {
   "viewport": "390 x 844, scale 2, touch",
-  "load_s": 6.853784200007794,
+  "load_s": 7.899715699997614,
   "file": "samples/08Sabertooth/Missing_92.png",
   "score": 1.730159044265747,
   "decision": "reject",
-  "ms": 1160.2999999970198,
+  "ms": 1291.3999999910593,
   "horizontal_scroll": false
  },
  "throttled": {
   "network": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency",
-  "page_ready_s": 0.5912144000030821,
-  "first_model_load_s": 71.21807969998918,
+  "page_ready_s": 0.4960938000003807,
+  "first_model_load_s": 70.57031650000135,
   "score": 1.730159044265747,
   "decision": "reject",
   "attempts": [

@@ -103,7 +103,7 @@ def render() -> str:
           "the score, and two sections generated from the results files: 'About the data' (dataset counts) and 'How it was "
           "built' (one line per phase). The checker was extended to these numbers. Again no number, model or threshold changed, "
           "and the checks above come from the live page after this pass.",
-          "* All 20 toys were added after the user asked why only three were shown (2026-12-13). The plan named three to keep the "
+          "* All 20 toys were added at the author's request (2026-12-13). The plan named three to keep the "
           "download small, but the page fetches only the toy a visitor picks, so the other 17 banks (already exported and hashed in "
           "Phase 7, unchanged) were put on Hugging Face. The three plan toys stay featured; the five fixed images of Q8 are still "
           "drawn from them alone. A new check (Q12, one image per added toy) was added; uploads stay limited to the featured toys.",

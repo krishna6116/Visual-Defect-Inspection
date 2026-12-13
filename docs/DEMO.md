@@ -11,27 +11,70 @@ A static page (GitHub Pages, folder `web/`) that runs the Phase 7 model on the v
 | File | Size |
 |---|---|
 | `inspector_fp32.onnx` (network, float32) | 99.4 MB |
-| `bank_08Sabertooth.f32` (Sabertooth, selection AUROC 91.4) | 67.4 MB |
-| `bank_06Bird.f32` (Bird, selection AUROC 79.9) | 67.4 MB |
-| `bank_03Mallard.f32` (Mallard, selection AUROC 60.3) | 67.4 MB |
+| `bank_08Sabertooth.f32` (Sabertooth, selection AUROC 91.4, featured: best of 20) | 67.4 MB |
+| `bank_06Bird.f32` (Bird, selection AUROC 79.9, featured: typical) | 67.4 MB |
+| `bank_03Mallard.f32` (Mallard, selection AUROC 60.3, featured: weakest of 20) | 67.4 MB |
+| `bank_10Sheep.f32` (Sheep, selection AUROC 91.4) | 67.4 MB |
+| `bank_17Scorpion.f32` (Scorpion, selection AUROC 86.9) | 67.4 MB |
+| `bank_11Pig.f32` (Pig, selection AUROC 86.8) | 67.4 MB |
+| `bank_02Unicorn.f32` (Unicorn, selection AUROC 86.1) | 67.4 MB |
+| `bank_05Whale.f32` (Whale, selection AUROC 86.1) | 67.4 MB |
+| `bank_04Turtle.f32` (Turtle, selection AUROC 85.6) | 67.4 MB |
+| `bank_18Obesobeso.f32` (Obesobeso, selection AUROC 82.6) | 67.4 MB |
+| `bank_16Cat.f32` (Cat, selection AUROC 80.2) | 67.4 MB |
+| `bank_19Bear.f32` (Bear, selection AUROC 79.8) | 67.4 MB |
+| `bank_09Swan.f32` (Swan, selection AUROC 73.6) | 67.4 MB |
+| `bank_15Parrot.f32` (Parrot, selection AUROC 72.4) | 67.4 MB |
+| `bank_13Pheonix.f32` (Pheonix, selection AUROC 70.6) | 67.4 MB |
+| `bank_07Owl.f32` (Owl, selection AUROC 70.4) | 67.4 MB |
+| `bank_20Puppy.f32` (Puppy, selection AUROC 69.4) | 67.4 MB |
+| `bank_12Zalika.f32` (Zalika, selection AUROC 66.6) | 67.4 MB |
+| `bank_14Elephant.f32` (Elephant, selection AUROC 66.4) | 67.4 MB |
+| `bank_01Gorilla.f32` (Gorilla, selection AUROC 63.1) | 67.4 MB |
 
-First visit downloads the network and one toy's bank (166.8 MB); all three toys are 301.7 MB.
+First visit downloads the network and one toy's bank (166.8 MB); other toys' banks are fetched only when picked. All 20 toys are on the page (three featured, chosen in Phase 7).
 
-The page shows the image with a heatmap, the image score, z on the Phase 5 scale and the decision (accept, reject, or send to a person because the model is unsure), with the time the model took. Fifteen sample images (MAD-Sim test split, 2 good and 1 per defect type per toy, drawn with `default_rng(8)`) are built in; visitors can also upload a photo. The headline numbers and the honest note are generated from the results files.
+The page shows the image with a heatmap, the image score, z on the Phase 5 scale and the decision (accept, reject, or send to a person because the model is unsure), with the time the model took. Five sample images per toy (MAD-Sim test split, 2 good and 1 per defect type, drawn with `default_rng(8)`; 100 in all) are built in; visitors can also upload a photo. The headline numbers and the honest note are generated from the results files.
 
 ## Page vs Python (five fixed images)
 
-Browser: Chromium 160.0.8195.19 (Playwright, headless); run 2026-12-13 17:28:46 on https://krishna6116.github.io/Visual-Defect-Inspection/. Tolerance fixed in advance: 0.001.
+Browser: Chromium 160.0.8195.19 (Playwright, headless); run 2026-12-13 17:42:29 on https://krishna6116.github.io/Visual-Defect-Inspection/. Tolerance fixed in advance: 0.001.
 
 | Image | Page score | Python score | Difference | Heatmap max difference | Decision (page / Python) | Page time |
 |---|---|---|---|---|---|---|
-| 08Sabertooth/Missing_92.png | 1.730159 | 1.730161 | 1.5e-06 | 2.0e-05 | reject / reject | 1264 ms |
-| 08Sabertooth/good_8.png | 1.520490 | 1.520489 | 1.2e-06 | 2.5e-05 | reject / reject | 1121 ms |
-| 06Bird/good_8.png | 1.979871 | 1.979869 | 1.9e-06 | 1.0e-05 | reject / reject | 1074 ms |
-| 06Bird/Stains_28.png | 1.897184 | 1.897182 | 2.0e-06 | 9.1e-06 | reject / reject | 1093 ms |
-| 03Mallard/Burrs_22.png | 2.158646 | 2.158648 | 2.6e-06 | 1.7e-05 | reject / reject | 1070 ms |
+| 08Sabertooth/Missing_92.png | 1.730159 | 1.730161 | 1.5e-06 | 2.0e-05 | reject / reject | 1202 ms |
+| 08Sabertooth/good_8.png | 1.520490 | 1.520489 | 1.2e-06 | 2.5e-05 | reject / reject | 1073 ms |
+| 06Bird/good_8.png | 1.979871 | 1.979869 | 1.9e-06 | 1.0e-05 | reject / reject | 1090 ms |
+| 06Bird/Stains_28.png | 1.897184 | 1.897182 | 2.0e-06 | 9.1e-06 | reject / reject | 1069 ms |
+| 03Mallard/Burrs_22.png | 2.158646 | 2.158648 | 2.6e-06 | 1.7e-05 | reject / reject | 1106 ms |
 
 All five within tolerance with the same decision: **yes**. The heatmap (bilinear 28 to 224, Gaussian sigma 4 with mirrored edges) is computed in JavaScript and matches `vdi.patchcore.heatmap`.
+
+## The 17 added toys (post hoc)
+
+One sample per added toy (`default_rng(12)` over its five samples), page vs Python, same tolerance.
+
+| Image | Page score | Python score | Difference | Heatmap max difference | Decision (page / Python) |
+|---|---|---|---|---|---|
+| 10Sheep/good_20.png | 1.711511 | 1.711515 | 3.3e-06 | 3.0e-05 | reject / reject |
+| 17Scorpion/good_17.png | 1.609309 | 1.609307 | 1.8e-06 | 2.0e-05 | reject / reject |
+| 11Pig/good_11.png | 1.623368 | 1.623372 | 4.6e-06 | 2.6e-05 | review / review |
+| 02Unicorn/good_14.png | 1.349198 | 1.349198 | 0.0e+00 | 1.3e-05 | review / review |
+| 05Whale/good_21.png | 1.450646 | 1.450650 | 3.9e-06 | 4.1e-05 | accept / accept |
+| 04Turtle/good_13.png | 1.602028 | 1.602028 | 0.0e+00 | 4.4e-05 | reject / reject |
+| 18Obesobeso/good_14.png | 1.842340 | 1.842336 | 4.2e-06 | 3.6e-05 | reject / reject |
+| 16Cat/good_13.png | 1.596897 | 1.596907 | 1.1e-05 | 1.6e-05 | reject / reject |
+| 19Bear/good_10.png | 1.650809 | 1.650805 | 3.5e-06 | 9.7e-06 | reject / reject |
+| 09Swan/good_24.png | 1.637966 | 1.637962 | 4.6e-06 | 1.6e-05 | reject / reject |
+| 15Parrot/good_10.png | 1.768576 | 1.768576 | 0.0e+00 | 1.3e-05 | reject / reject |
+| 13Pheonix/good_27.png | 1.756864 | 1.756871 | 7.5e-06 | 2.1e-05 | accept / accept |
+| 07Owl/good_20.png | 1.880542 | 1.880546 | 4.1e-06 | 2.1e-05 | reject / reject |
+| 20Puppy/good_17.png | 1.639104 | 1.639106 | 2.3e-06 | 3.3e-05 | reject / reject |
+| 12Zalika/good_12.png | 2.014603 | 2.014604 | 4.8e-07 | 9.8e-06 | reject / reject |
+| 14Elephant/good_26.png | 2.131185 | 2.131186 | 9.5e-07 | 1.3e-05 | reject / reject |
+| 01Gorilla/good_12.png | 2.026192 | 2.026189 | 3.8e-06 | 1.2e-05 | reject / reject |
+
+All within tolerance with the same decision: **yes**.
 
 ## Uploads: browser resizing vs Pillow (descriptive)
 
@@ -39,9 +82,9 @@ Each of the 15 sample images was also uploaded at full size, so the page resized
 
 ## Phone and slow network
 
-* Desktop (1280 x 900, fresh profile, live page): page ready in 0.4 s; first model load Sabertooth 8 s, Bird 2 s, Mallard 4 s (later toys reuse the network). Console errors: 0.
-* Phone-sized viewport (390 x 844, scale 2, touch): first model load 7 s, one image 1160 ms, no sideways scrolling: yes. Screenshots: `docs/figures/phase8/mobile_top.png`, `mobile_result.png`.
-* Throttled network (20 Mbit/s down, 5 Mbit/s up, 40 ms latency): page ready in 0.6 s; first model load 71 s.
+* Desktop (1280 x 900, fresh profile, live page): page ready in 0.5 s; first model load Sabertooth 11 s, Bird 4 s, Mallard 2 s, Sheep 3 s, Scorpion 3 s, Pig 5 s, Unicorn 2 s, Whale 3 s, Turtle 4 s, Obesobeso 2 s, Cat 4 s, Bear 5 s, Swan 3 s, Parrot 2 s, Pheonix 3 s, Owl 2 s, Puppy 3 s, Zalika 3 s, Elephant 4 s, Gorilla 4 s (later toys reuse the network). Console errors: 0.
+* Phone-sized viewport (390 x 844, scale 2, touch): first model load 8 s, one image 1291 ms, no sideways scrolling: yes. Screenshots: `docs/figures/phase8/mobile_top.png`, `mobile_result.png`.
+* Throttled network (20 Mbit/s down, 5 Mbit/s up, 40 ms latency): page ready in 0.5 s; first model load 71 s.
 * These are headless Chromium runs on the author's laptop and Wi-Fi; real phones will be slower. The author's own phone check is in `docs/PHASE8_CHECKLIST.md`.
 
 ## Honest limits
@@ -57,4 +100,5 @@ Each of the 15 sample images was also uploaded at full size, so the page resized
 * The verifier's throttled run retries once if the download breaks off and records every attempt (one run before this change ended with a network error under throttling).
 * The page was redesigned for presentation after the live checks: toy cards instead of a dropdown, a gauge showing where z falls between the decision bands, the sample's true label next to the verdict, a 'How it works' strip, results as cards, calmer wording of the limits, and an example image (`web/hero.png`, one sample scored offline by the same ONNX file and coloured as the page does). Clicking a sample now loads the model if needed. No number, model or threshold changed; every check above was re-run on the redesigned live page.
 * A second presentation pass added a dark header with the example's score (computed by the same ONNX file), heatmap controls (on/off, opacity, a ring on the most unusual spot), plain explanations of the defect types and of the score, and two sections generated from the results files: 'About the data' (dataset counts) and 'How it was built' (one line per phase). The checker was extended to these numbers. Again no number, model or threshold changed, and the checks above come from the live page after this pass.
+* All 20 toys were added at the author's request (2026-12-13). The plan named three to keep the download small, but the page fetches only the toy a visitor picks, so the other 17 banks (already exported and hashed in Phase 7, unchanged) were put on Hugging Face. The three plan toys stay featured; the five fixed images of Q8 are still drawn from them alone. A new check (Q12, one image per added toy) was added; uploads stay limited to the featured toys.
 * One GitHub Pages deployment (2026-12-13) served `app.js`, `style.css` and `results.json` as empty files although the commit was complete; the checker caught it. The deployment was re-run, and the Pages workflow now downloads the key files after every deployment and fails if any is empty or `results.json` does not parse.
