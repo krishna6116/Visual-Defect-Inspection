@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Defect Inspection: browser demo</title>
+<meta name="description" content="Anomaly detection for toy assemblies, running in your browser. Images never leave your device.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Visual Defect Inspection</h1>
+  <p class="lede">Pick a toy, choose an image, and the model marks where it looks unusual and decides: accept, reject, or send to a person. It runs entirely in your browser; images never leave your device.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="step1">
+    <h2 id="step1">1. Choose a toy</h2>
+    <div class="row">
+      <label for="toy">Toy</label>
+      <select id="toy" disabled></select>
+      <button id="load" disabled>Load model</button>
+    </div>
+    <p id="download-note" class="small"></p>
+    <div id="status" role="status" aria-live="polite" class="small">Loading page…</div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </section>
+
+  <section class="card" aria-labelledby="step2">
+    <h2 id="step2">2. Choose an image</h2>
+    <div id="samples" class="samples" aria-label="Sample images"></div>
+    <div class="row">
+      <label class="upload">Or upload your own photo <input type="file" id="upload" accept="image/*" disabled></label>
+    </div>
+    <p class="small">Uploads are resized in the browser (shorter side 256 pixels, centre crop 224), which differs slightly from the Python pipeline. The samples are already cropped, so they give exactly the model's input.</p>
+  </section>
+
+  <section class="card" aria-labelledby="step3">
+    <h2 id="step3">3. Result</h2>
+    <div class="result">
+      <canvas id="view" width="224" height="224" aria-label="Image with heatmap overlay"></canvas>
+      <div id="verdict">
+        <div id="badge" class="badge none">No image yet</div>
+        <dl>
+          <dt>Image score</dt><dd id="score">-</dd>
+          <dt>Standardised score z</dt><dd id="z">-</dd>
+          <dt>Inference time on this device</dt><dd id="ms">-</dd>
+        </dl>
+        <p class="small" id="rule"></p>
+        <p class="small">Red marks the patches that look least like the good training views of this toy (transparent at the typical good score, fully red six standard deviations above it).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="numbers">
+    <h2 id="numbers">Headline results</h2>
+    <p class="small">Generated from the project's results files when the page was built; hover a value to see its source.</p>
+    <table id="headline"><tbody></tbody></table>
+  </section>
+
+  <section class="card note" aria-labelledby="honest">
+    <h2 id="honest">Please read: what this demo is and is not</h2>
+    <ul id="note"></ul>
+  </section>
+</main>
+
+<footer class="small">
+  <p>Images: MAD-Sim (Zhou et al., PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection, NeurIPS 2023), licensed CC BY-NC-SA 4.0. Model: PatchCore (Roth et al., CVPR 2022) on a WideResNet-50 backbone, exported to ONNX and run with onnxruntime-web.</p>
+  <p><a href="https://github.com/krishna6116/Visual-Defect-Inspection">Source code, data checks and full results on GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

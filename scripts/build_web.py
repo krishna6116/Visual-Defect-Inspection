@@ -1,0 +1,132 @@
+"""Phase 8: generate web/results.json and web/samples/ from the results files (prereg/phase8_plan.json).
+
+Run:  python -m scripts.build_web [--model-base URL]   (needs data/ for the sample images)
+      python -m scripts.build_web --check               (exit 1 if web/results.json is out of date; no data needed)
+No number is typed into the page: every displayed value is computed here from a results file, with its source.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+WEB = Path("web")
+OUT = WEB / "results.json"
+DEFAULT_BASE = "https://huggingface.co/krishna6116/visual-defect-inspection-demo/resolve/main/"
+ORT_VERSION = "1.31.1"
+
+
+def j(path: str) -> dict:
+    return json.loads(Path(path).read_text())
+
+
+def samples(demo: list[str]) -> list[dict]:
+    split = j("prereg/split_madsim.json")["split"]
+    out = []
+    for toy in demo:
+        for folder in sorted(split[toy]):
+            nums = sorted(int(n) for n in split[toy][folder]["test"])
+            k = 2 if folder == "good" else 1
+            for n in sorted(np.random.default_rng(8).choice(nums, k, replace=False).tolist()):
+                out.append({"toy": toy, "file": f"samples/{toy}/{folder}_{n}.png", "folder": folder, "number": n,
+                            "label": "good" if folder == "good" else f"defective ({folder.lower()})"})
+    return out
+
+
+def headline() -> list[dict]:
+    p2 = j("results/phase2/metrics.json")
+    mv = sum(v["image_auroc"] for v in p2.values()) / len(p2)
+    p3 = j("results/phase3/baselines.json")["summary"]["B1"]["image_auroc"]
+    t5 = j("results/phase5/test_results.json")
+    a5, m5, s5 = t5["a_b1_test_image_auroc"], t5["b_miss_rate"], t5["c_shares_at_mix"]
+    p6 = j("results/phase6_madreal.json")
+    p7 = j("results/phase7_speed.json")
+    c7 = p7["comparison_vs_float"]["deployed"]
+    return [
+        {"label": "Image AUROC on MVTec AD (our PatchCore; the paper reports 99.0)", "value": f"{mv:.2f}",
+         "source": "results/phase2/metrics.json: mean of image_auroc over 15 categories"},
+        {"label": "Image AUROC on toy assemblies from many angles (MAD-Sim test split)",
+         "value": f"{100 * a5['mean']:.1f} ({100 * a5['ci95'][0]:.1f} to {100 * a5['ci95'][1]:.1f})",
+         "source": "results/phase5/test_results.json: a_b1_test_image_auroc"},
+        {"label": "Defective parts accepted on the test split (target: at most 1%)",
+         "value": f"{100 * m5['rate']:.2f}% ({m5['misses']} of {m5['n']:,})", "source": "results/phase5/test_results.json: b_miss_rate"},
+        {"label": "Parts sent to a person on the test split (capacity 10%)", "value": f"{100 * s5['review_share']:.1f}%",
+         "source": "results/phase5/test_results.json: c_shares_at_mix.review_share"},
+        {"label": "Image AUROC on real photos (MAD-Real, opened once)",
+         "value": f"{100 * p6['primary']['pooled_image_auroc']:.1f}", "source": "results/phase6_madreal.json: primary.pooled_image_auroc"},
+        {"label": "Real photos rejected by the render-trained thresholds",
+         "value": f"{100 * p6['primary']['shares']['good_reject']:.0f}% of good, {100 * p6['primary']['shares']['defect_reject']:.0f}% of defective",
+         "source": "results/phase6_madreal.json: primary.shares"},
+        {"label": "Decisions changed by the INT8 model (limit 1%)",
+         "value": f"{100 * c7['share_changed']:.2f}% ({c7['decisions_changed']} of {c7['n']:,})",
+         "source": "results/phase7_speed.json: comparison_vs_float.deployed"},
+        {"label": "Time per image on the author's laptop (ONNX float, one thread)",
+         "value": f"{p7['timing']['float']['median_ms']:.0f} ms", "source": "results/phase7_speed.json: timing.float.median_ms"},
+    ]
+
+
+def build(model_base: str) -> dict:
+    p7 = j("results/phase7_speed.json")
+    if p7["ships"] != "float":
+        sys.exit("Phase 8 plan assumes the float model ships")
+    man = p7["files"]
+    th = j("results/phase5/thresholds.json")
+    demo = p7["demo"]["toys"]
+    toys = []
+    for t in demo:
+        nm = j(f"results/phase5/norm/{t}.json")
+        bank = f"bank_{t}.f32"
+        toys.append({"id": t, "name": t[2:], "bank": bank, "bank_sha256": man[bank]["sha256"], "bank_mb": round(man[bank]["mb"], 1),
+                     "bank_rows": int(round(man[bank]["mb"] * 1e6 / 4096)), "mean": nm["mean"], "sd": nm["sd"],
+                     "selection_auroc": round(p7["demo"]["selection_auroc"][t], 1)})
+    p6 = j("results/phase6_madreal.json")
+    return {"generated_by": "python -m scripts.build_web", "ort_version": ORT_VERSION, "model_base_url": model_base,
+            "network": {"file": "inspector_fp32.onnx", "sha256": man["inspector_fp32.onnx"]["sha256"],
+                        "mb": round(man["inspector_fp32.onnx"]["mb"], 1)},
+            "t_low": th["t_low"], "t_high": th["t_high"], "toys": toys, "samples": samples(demo),
+            "demo_total_mb": round(p7["demo"]["total_mb"], 1),
+            "headline": headline(),
+            "note": {"real_auroc": f"{100 * p6['primary']['pooled_image_auroc']:.1f}",
+                     "render_auroc": f"{100 * p6['madsim_same_toys']['pooled_image_auroc']:.1f}",
+                     "int8_changed": f"{100 * p7['comparison_vs_float']['deployed']['share_changed']:.2f}%"},
+            "heatmap": {"sigma": 4, "truncate": 4.0, "grid": 28, "size": 224, "display_low_sd": 0.0, "display_high_sd": 6.0}}
+
+
+def write_samples(spec: dict) -> None:
+    from PIL import Image
+    from torchvision import transforms
+
+    from vdi.data import MAD_SIM, GuardedReader, load_split
+    crop = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224)])
+    reader = GuardedReader("phase8", {"test"}, load_split())
+    for s in spec["samples"]:
+        out = WEB / s["file"]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im = crop(reader.image(MAD_SIM / s["toy"] / "test" / s["folder"] / f"{s['number']}.png").convert("RGB"))
+        assert isinstance(im, Image.Image) and im.size == (224, 224)
+        im.save(out, optimize=False, pnginfo=None)
+    reader.save_log(Path("results/phase8/access_samples.csv.gz"))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-base", default=DEFAULT_BASE)
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    if args.check:
+        cur = json.loads(OUT.read_text())
+        ok = cur == build(cur["model_base_url"])
+        print("web/results.json is up to date." if ok else "web/results.json is out of date: run python -m scripts.build_web")
+        return 0 if ok else 1
+    spec = build(args.model_base)
+    write_samples(spec)
+    OUT.write_text(json.dumps(spec, indent=1) + "\n", newline="\n")
+    print(f"Wrote {OUT} and {len(spec['samples'])} samples")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

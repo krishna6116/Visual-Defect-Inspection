@@ -1,0 +1,210 @@
+{
+ "generated_by": "python -m scripts.build_web",
+ "ort_version": "1.31.1",
+ "model_base_url": "https://huggingface.co/krishna6116/visual-defect-inspection-demo/resolve/main/",
+ "network": {
+  "file": "inspector_fp32.onnx",
+  "sha256": "5cd58fdaf823764da0408400d45a09f2e6620d95f419241d1c5f1db30efe53c3",
+  "mb": 99.4
+ },
+ "t_low": -5.470164775848389,
+ "t_high": -4.002243518829346,
+ "toys": [
+  {
+   "id": "08Sabertooth",
+   "name": "Sabertooth",
+   "bank": "bank_08Sabertooth.f32",
+   "bank_sha256": "4e97f1453888691fb1851a3e9a0d401ba166786f1662b32e56700b46e84d16c9",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.8227581847281682,
+   "sd": 0.0821231357774794,
+   "selection_auroc": 91.4
+  },
+  {
+   "id": "06Bird",
+   "name": "Bird",
+   "bank": "bank_06Bird.f32",
+   "bank_sha256": "a1d713c3ffc551b49e13972b48a0b967ac918aa18b02028745b90f6a852ad0eb",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.3030791793550764,
+   "sd": 0.10432681695888782,
+   "selection_auroc": 79.9
+  },
+  {
+   "id": "03Mallard",
+   "name": "Mallard",
+   "bank": "bank_03Mallard.f32",
+   "bank_sha256": "5e2e5911ed8e433f719664cbb0a0f69475121267ec428e446345aeced9afd956",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.0985997506550382,
+   "sd": 0.11094663207071921,
+   "selection_auroc": 60.3
+  }
+ ],
+ "samples": [
+  {
+   "toy": "08Sabertooth",
+   "file": "samples/08Sabertooth/Burrs_42.png",
+   "folder": "Burrs",
+   "number": 42,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "08Sabertooth",
+   "file": "samples/08Sabertooth/Missing_92.png",
+   "folder": "Missing",
+   "number": 92,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "08Sabertooth",
+   "file": "samples/08Sabertooth/Stains_27.png",
+   "folder": "Stains",
+   "number": 27,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "08Sabertooth",
+   "file": "samples/08Sabertooth/good_8.png",
+   "folder": "good",
+   "number": 8,
+   "label": "good"
+  },
+  {
+   "toy": "08Sabertooth",
+   "file": "samples/08Sabertooth/good_21.png",
+   "folder": "good",
+   "number": 21,
+   "label": "good"
+  },
+  {
+   "toy": "06Bird",
+   "file": "samples/06Bird/Burrs_34.png",
+   "folder": "Burrs",
+   "number": 34,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "06Bird",
+   "file": "samples/06Bird/Missing_116.png",
+   "folder": "Missing",
+   "number": 116,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "06Bird",
+   "file": "samples/06Bird/Stains_28.png",
+   "folder": "Stains",
+   "number": 28,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "06Bird",
+   "file": "samples/06Bird/good_8.png",
+   "folder": "good",
+   "number": 8,
+   "label": "good"
+  },
+  {
+   "toy": "06Bird",
+   "file": "samples/06Bird/good_23.png",
+   "folder": "good",
+   "number": 23,
+   "label": "good"
+  },
+  {
+   "toy": "03Mallard",
+   "file": "samples/03Mallard/Burrs_22.png",
+   "folder": "Burrs",
+   "number": 22,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "03Mallard",
+   "file": "samples/03Mallard/Missing_114.png",
+   "folder": "Missing",
+   "number": 114,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "03Mallard",
+   "file": "samples/03Mallard/Stains_15.png",
+   "folder": "Stains",
+   "number": 15,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "03Mallard",
+   "file": "samples/03Mallard/good_8.png",
+   "folder": "good",
+   "number": 8,
+   "label": "good"
+  },
+  {
+   "toy": "03Mallard",
+   "file": "samples/03Mallard/good_14.png",
+   "folder": "good",
+   "number": 14,
+   "label": "good"
+  }
+ ],
+ "demo_total_mb": 301.7,
+ "headline": [
+  {
+   "label": "Image AUROC on MVTec AD (our PatchCore; the paper reports 99.0)",
+   "value": "99.02",
+   "source": "results/phase2/metrics.json: mean of image_auroc over 15 categories"
+  },
+  {
+   "label": "Image AUROC on toy assemblies from many angles (MAD-Sim test split)",
+   "value": "78.9 (76.4 to 81.4)",
+   "source": "results/phase5/test_results.json: a_b1_test_image_auroc"
+  },
+  {
+   "label": "Defective parts accepted on the test split (target: at most 1%)",
+   "value": "1.05% (26 of 2,481)",
+   "source": "results/phase5/test_results.json: b_miss_rate"
+  },
+  {
+   "label": "Parts sent to a person on the test split (capacity 10%)",
+   "value": "12.7%",
+   "source": "results/phase5/test_results.json: c_shares_at_mix.review_share"
+  },
+  {
+   "label": "Image AUROC on real photos (MAD-Real, opened once)",
+   "value": "59.5",
+   "source": "results/phase6_madreal.json: primary.pooled_image_auroc"
+  },
+  {
+   "label": "Real photos rejected by the render-trained thresholds",
+   "value": "100% of good, 100% of defective",
+   "source": "results/phase6_madreal.json: primary.shares"
+  },
+  {
+   "label": "Decisions changed by the INT8 model (limit 1%)",
+   "value": "1.53% (17 of 1,113)",
+   "source": "results/phase7_speed.json: comparison_vs_float.deployed"
+  },
+  {
+   "label": "Time per image on the author's laptop (ONNX float, one thread)",
+   "value": "448 ms",
+   "source": "results/phase7_speed.json: timing.float.median_ms"
+  }
+ ],
+ "note": {
+  "real_auroc": "59.5",
+  "render_auroc": "83.8",
+  "int8_changed": "1.53%"
+ },
+ "heatmap": {
+  "sigma": 4,
+  "truncate": 4.0,
+  "grid": 28,
+  "size": 224,
+  "display_low_sd": 0.0,
+  "display_high_sd": 6.0
+ }
+}
