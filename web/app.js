@@ -167,7 +167,7 @@ function draw(base, heat, toy) {
   const h = state.cfg.heatmap;
   const view = $("view"), vctx = view.getContext("2d");
   vctx.putImageData(base, 0, 0);
-  const lo = toy.mean + h.display_low_sd * toy.sd, hi = toy.mean + h.display_high_sd * toy.sd;
+  const lo = toy.mean + h.display_low_z * toy.sd, hi = toy.mean + h.display_high_z * toy.sd;
   const over = vctx.createImageData(224, 224);
   for (let i = 0; i < heat.length; i++) {
     const t = Math.max(0, Math.min(1, (heat[i] - lo) / (hi - lo)));

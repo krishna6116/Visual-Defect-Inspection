@@ -92,7 +92,9 @@ def build(model_base: str) -> dict:
             "note": {"real_auroc": f"{100 * p6['primary']['pooled_image_auroc']:.1f}",
                      "render_auroc": f"{100 * p6['madsim_same_toys']['pooled_image_auroc']:.1f}",
                      "int8_changed": f"{100 * p7['comparison_vs_float']['deployed']['share_changed']:.2f}%"},
-            "heatmap": {"sigma": 4, "truncate": 4.0, "grid": 28, "size": 224, "display_low_sd": 0.0, "display_high_sd": 6.0}}
+            "heatmap": {"sigma": 4, "truncate": 4.0, "grid": 28, "size": 224,
+                        # colours only: transparent at the accept threshold, fully red one band width above the reject threshold
+                        "display_low_z": th["t_low"], "display_high_z": 2 * th["t_high"] - th["t_low"]}}
 
 
 def write_samples(spec: dict) -> None:

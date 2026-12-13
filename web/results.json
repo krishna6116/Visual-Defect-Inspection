@@ -204,7 +204,7 @@
   "truncate": 4.0,
   "grid": 28,
   "size": 224,
-  "display_low_sd": 0.0,
-  "display_high_sd": 6.0
+  "display_low_z": -5.470164775848389,
+  "display_high_z": -2.5343222618103027
  }
 }
