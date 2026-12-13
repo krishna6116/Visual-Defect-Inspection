@@ -253,3 +253,30 @@ What we did and why:
 | INT8 | 4x smaller, faster | 1.53% decisions changed: fails | Float ships; 302 MB demo |
 | Timing | What a user waits | 448 ms float, 338 ms INT8 (battery) | Phase 8 measures the browser |
 | `verify_phase7.py` | A second route | 9/9; scores reproduce exactly | Phase 8 checks the page against these |
+
+## 2026-12-13 - Phase 8: the browser demo
+
+**Concept: running the model where the user is.** The Phase 7 ONNX graph runs inside the visitor's browser with onnxruntime-web (WebAssembly). The page downloads the model once, checks its fingerprint (SHA-256) and scores images on the device; nothing is uploaded. The risk is that the browser computes something different from Python, so the page is tested against Python.
+
+What we did and why:
+
+- **Plan first.** Hosting, the sample choice, the heatmap maths, the tolerances (0.001) and the five test images were fixed before any page code.
+- **Hosting tested, not assumed.** A browser may only download from another site if that site allows it (CORS). GitHub release files do not; Hugging Face does. So the page lives on GitHub Pages and the model files on Hugging Face.
+- **Integrity.** Every model file is hashed in the browser and must match the Phase 7 manifest, so a corrupted or swapped file never runs.
+- **Same answers.** On the live page, Playwright ran the five fixed images: scores match Python to 0.000003 and heatmaps to 0.00003, same decisions. Every number on the page is generated from the results files and was checked on the live page.
+- **What the first live check found.** All five images were rejected, including two good ones. The page was right: to keep misses near 1%, Phase 5's thresholds accept only 5.6% of good parts. The page did not say so; now it does (post hoc, no model change).
+- **Phones and slow networks.** First model load 9-13 s on a phone-sized screen over Wi-Fi, 71 s at 20 Mbit/s. Uploaded photos are resized by the browser, not Pillow: scores shift by about 0.17 z, decisions the same on 15/15.
+- **Lesson:** a demo can be numerically perfect and still mislead; showing the price of the decision rule matters as much as matching the scores.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Plan before page code | Fix tolerances before any browser score | Applied as written; one post hoc change, labelled | Phase 9 cites the plan |
+| Host test | Browsers block cross-site downloads without CORS | GitHub releases fail, Hugging Face works | Files on Hugging Face |
+| SHA-256 in the page | Never run a wrong model | Web Crypto does it natively | Safe to cache files |
+| JS heatmap | Display steps outside the graph | Matches Python to 3e-5 | One model for both |
+| Playwright verifier | Second route on the real page | 11/11; 3e-6 score difference | Page changes re-checked the same way |
+| Good-parts note | Good samples showed Reject | Phase 5 accepts only 5.6% of good parts | Honest demo; Phase 9 explains the trade-off |
+| Phone and throttled runs | Most visitors use phones | 9-13 s Wi-Fi, 71 s at 20 Mbit/s | Size stated up front |
+

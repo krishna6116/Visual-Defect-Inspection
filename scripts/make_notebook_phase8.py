@@ -26,11 +26,12 @@ def why_table() -> str:
 |---|---|---|---|
 | Plan before page code | Tolerances and the five test images had to be fixed before any browser score existed | The plan was applied as written | Changes after the first live check are labelled post hoc |
 | Test hosts before choosing | A browser can only download model files from a host that allows cross-site requests | GitHub release files are blocked; Hugging Face allows them | Model files on Hugging Face, page on GitHub Pages |
-| SHA-256 check in the page | A visitor should never run a corrupted or swapped model | The browser can hash {cfg['demo_total_mb']:.0f} MB quickly with Web Crypto | The page refuses to run on a mismatch |
+| SHA-256 check in the page | A visitor should never run a corrupted or swapped model | The browser's built-in Web Crypto computes SHA-256, so no extra library is needed | The page refuses to run on a mismatch |
 | Heatmap in JavaScript | Enlarging and smoothing are display steps outside the ONNX graph | Bilinear + Gaussian with mirrored edges match Python to {heat:.0e} | One model file serves Python and the browser |
 | Generated results panel | No number typed by hand | Every displayed value traced to a results file and checked on the live page | The README can link the demo without copying numbers |
 | Playwright verifier | A second route, on the real live page | Page vs Python worst score difference {worst:.0e} (limit 1e-3), same decisions | Future page changes are re-checked the same way |
 | Uploads vs Pillow resizing | Browsers resize images differently | Median {uz:.2f} z difference; same decision {same}/{len(u)} | The page warns that uploads are approximate |
+| Explain good samples showing Reject (post hoc) | The first live check rejected both good test images | The page was right: Phase 5's thresholds accept only {cfg['note']['good_accept']} of good parts | The page now says so; better thresholds need a better model |
 | Phone and throttled runs | Most visitors open a portfolio link on a phone | First model load {m['load_s']:.0f} s on Wi-Fi, {t['first_model_load_s']:.0f} s at {t['network'].split(',')[0]} | The download size is stated up front; Phase 9 writes it up |
 """
 
