@@ -29,7 +29,10 @@ def wait_ready(page, value):
 
 
 def load_toy(page, toy) -> float:
-    page.click(f'#toys button[data-toy="{toy}"]')
+    if page.query_selector(f'#toys button[data-toy="{toy}"]'):
+        page.click(f'#toys button[data-toy="{toy}"]')
+    else:
+        page.select_option("#toy-select", toy)
     t0 = time.perf_counter()
     page.click("#load")
     page.wait_for_function("/^(Ready|Error)/.test(document.getElementById('status').textContent)", timeout=LOAD_TIMEOUT)
@@ -66,6 +69,7 @@ def displayed(page) -> dict:
       rule: document.getElementById('rule').textContent,
       download_note: document.getElementById('download-note').textContent,
       toys: [...document.querySelectorAll('#toys button')].map(b => [b.dataset.toy, b.textContent]),
+      all_toys: [...document.querySelectorAll('#toy-select option')].map(o => [o.value, o.textContent]),
       samples: [...document.querySelectorAll('#samples button')].map(b => b.dataset.file),
       timeline: [...document.querySelectorAll('#timeline li')].map(li => [li.querySelector('strong').textContent, li.textContent.slice(li.querySelector('strong').textContent.length)]),
       dataset: [document.getElementById('d-toys').textContent, document.getElementById('d-views').textContent, document.getElementById('d-test').textContent],
@@ -113,8 +117,13 @@ def main() -> None:
                 r = run_upload(page, u["path"])
                 uploads.append({"file": u["file"], "toy": toy, "score": r["score"], "decision": r["decision"], "ms": r["ms"]})
         page.screenshot(path=str(shots / "desktop_full.png"), full_page=True)
+        per_toy = []  # post hoc: one image of each of the 17 toys added after the first live check
+        for f in plan.get("per_toy", []):
+            toy = f.split("/")[1]
+            loads[toy] = load_toy(page, toy)
+            per_toy.append({"file": f, **run_sample(page, f)})
         out["desktop"].update({"load_s": loads, "console_errors": errors})
-        out["fixed"], out["uploads"] = fixed, uploads
+        out["fixed"], out["uploads"], out["per_toy"] = fixed, uploads, per_toy
         ctx.close()
 
         # 2. phone-sized viewport, fresh browser profile (nothing cached)

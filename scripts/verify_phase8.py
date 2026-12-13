@@ -83,7 +83,25 @@ def expected_display() -> dict:
             "render": "%.1f" % (100 * p6["madsim_same_toys"]["pooled_image_auroc"]),
             "int8": "%.2f%%" % (100 * d7["share_changed"]),
             "good_accept": "%.1f%%" % (100 * c["test_shares"]["good_accept"]), "good_reject": "%.1f%%" % (100 * c["test_shares"]["good_reject"]), "t_low": th["t_low"], "t_high": th["t_high"],
-            "demo": p7["demo"]["toys"], "total_mb": "%.1f" % p7["demo"]["total_mb"], "files": p7["files"]}
+            "demo": p7["demo"]["toys"], "all_toys": all_toys(p7["demo"]["toys"]), "total_mb": "%.1f" % p7["demo"]["total_mb"], "files": p7["files"]}
+
+
+def all_toys(demo) -> list[str]:
+    """Post hoc: page order = the three pre-registered demo toys, then the rest by Phase 3 selection AUROC (re-ranked here)."""
+    p3 = j("results", "phase3", "per_toy.json")
+    ranked = sorted(p3, key=lambda t: (-p3[t]["B1"]["image_auroc"], t))
+    return demo + [t for t in ranked if t not in demo]
+
+
+def per_toy_pick(files, demo) -> list[str]:
+    """Post hoc: one sample per added toy, default_rng(12) over that toy's five sorted samples."""
+    out = []
+    for toy in dict.fromkeys(f.split("/")[1] for f in files):
+        if toy in demo:
+            continue
+        own = sorted(f for f in files if f.split("/")[1] == toy)
+        out.append(own[int(np.random.default_rng(12).choice(len(own)))])
+    return out
 
 
 def sample_choice(demo) -> list[str]:
@@ -127,7 +145,7 @@ def python_scores(files, cfg) -> dict:
     return out
 
 
-def browser_run(url, fixed, samples, cfg) -> dict:
+def browser_run(url, fixed, samples, cfg, per_toy=()) -> dict:
     """Copy the 15 full-size originals (test split, logged), then drive the page in the Playwright environment."""
     from vdi.data import MAD_SIM, GuardedReader, load_split
     tmp = tempfile.mkdtemp(prefix="vdi_phase8_")
@@ -141,7 +159,7 @@ def browser_run(url, fixed, samples, cfg) -> dict:
         uploads.append({"toy": toy, "file": f, "path": dst})
     reader.save_log(Path(RES) / "access_samples.csv.gz", merge=True)
     plan = os.path.join(tmp, "plan.json")
-    json.dump({"fixed": fixed, "uploads": uploads}, open(plan, "w"))
+    json.dump({"fixed": fixed, "uploads": uploads, "per_toy": list(per_toy)}, open(plan, "w"))
     raw = os.path.join(tmp, "run.json")
     subprocess.run([PW, os.path.join(ROOT, "scripts", "browser_phase8.py"), "--url", url, "--plan", plan, "--out", raw,
                     "--shots", SHOTS], check=True)
@@ -167,19 +185,28 @@ def compare(run, py, cfg, exp) -> dict:
         ups.append({"file": u["file"], "page_upload_score": u["score"], "python_png_score": p["score"],
                     "abs_diff": abs(u["score"] - p["score"]), "abs_diff_z": abs(u["score"] - p["score"]) / t["sd"],
                     "same_decision": u["decision"] == p["decision"]})
+    per = []
+    for r in run.get("per_toy", []):
+        p = py[r["file"]]
+        per.append({"file": r["file"], "page_score": r["score"], "python_score": p["score"], "abs_diff": abs(r["score"] - p["score"]),
+                    "page_decision": r["decision"], "python_decision": p["decision"],
+                    "heatmap_max_diff": float(np.max(np.abs(np.asarray(r["heatmap"]) - p["heat"])))})
     d = run["displayed"]
+    ranked = sorted(cfg["toys"], key=lambda t: t["rank"])
     want_rows = [[h["label"], v] for h, v in zip(cfg["headline"], exp["values"])]
     shown = {"headline_rows_equal": d["headline"] == want_rows,
              "note_has_numbers": all(any(s in n for n in d["note"]) for s in (exp["real"], exp["render"], exp["int8"], exp["good_accept"], exp["good_reject"])),
              "rule_has_thresholds": f"{exp['t_low']:.3f}" in d["rule"] and f"{exp['t_high']:.3f}" in d["rule"],
-             "download_note_has_sizes": all(s in d["download_note"] for s in (f"{cfg['network']['mb']} MB", f"{cfg['toys'][0]['bank_mb']} MB", f"{exp['total_mb']} MB")),
+             "download_note_has_sizes": all(s in d["download_note"] for s in (f"{cfg['network']['mb']} MB", f"{cfg['toys'][0]['bank_mb']} MB")),
              "toys_listed": [v for v, _ in d["toys"]] == exp["demo"],
+             "all_toys_listed": [v for v, _ in d["all_toys"]] == [t["id"] for t in ranked]
+                                and all(f"AUROC {t['selection_auroc']}" in txt for t, (_, txt) in zip(ranked, d["all_toys"])),
              "timeline_equal": d["timeline"] == [[t["title"], t["text"]] for t in cfg["timeline"]],
              "dataset_facts": d["dataset"][:2] == [str(exp["dataset"]["toys"]), str(exp["dataset"]["train_views"])]
                               and format(exp["dataset"]["test_good"], ",") in d["dataset"][2] and format(exp["dataset"]["test_defective"], ",") in d["dataset"][2],
              "hero_chip_z": f"{cfg['hero']['z']:.2f}" in d["hero_chip"] and abs(cfg["hero"]["score"] - py[cfg["hero"]["file"]]["score"]) < 1e-9}
     return {"url": run["url"], "browser": run["browser"], "run_started": run["started"], "run_finished": run["finished"],
-            "tolerance": TOL, "fixed": fixed, "uploads": ups, "displayed": shown,
+            "tolerance": TOL, "fixed": fixed, "per_toy": per, "uploads": ups, "displayed": shown,
             "desktop": run["desktop"], "mobile": run["mobile"], "throttled": run["throttled"]}
 
 
@@ -192,6 +219,12 @@ def check_evidence(ev, fixed):
           f"worst {max(x['heatmap_max_diff'] for x in f):.1e} (patch scores {max(x['patch_max_diff'] for x in f):.1e})")
     sh = ev["displayed"]
     check("Q10 every number the live page shows equals the results files", all(sh.values()), ", ".join(k for k, v in sh.items() if not v) or "headline, note, rule, sizes, toys")
+    if "per_toy" in ev:
+        p = ev["per_toy"]
+        check("Q12 (post hoc) one image of each of the 17 added toys: page vs Python within 1e-3, same decision, heatmap within 1e-3",
+              len(p) == 17 and all(x["abs_diff"] <= TOL and x["page_decision"] == x["python_decision"] and x["heatmap_max_diff"] <= TOL for x in p),
+              f"{len(p)} toys; worst score {max(x['abs_diff'] for x in p):.1e}, heatmap {max(x['heatmap_max_diff'] for x in p):.1e}; decisions "
+              + ", ".join(f"{k} {sum(x['page_decision'] == k for x in p)}" for k in ("accept", "review", "reject")))
     m, t = ev["mobile"], ev["throttled"]
     shots = all(os.path.exists(os.path.join(SHOTS, s)) for s in ("desktop_full.png", "mobile_top.png", "mobile_result.png"))
     check("Q11 phone-sized run and throttled run recorded (screenshots, load times)",
@@ -242,16 +275,20 @@ def main(argv=None) -> int:
 
     # Q3 model description: hashes, sizes, scale, thresholds, runtime pin
     man = exp["files"]
-    ok = (cfg["network"]["sha256"] == man["inspector_fp32.onnx"]["sha256"] and [t["id"] for t in cfg["toys"]] == exp["demo"]
+    p3 = j("results", "phase3", "per_toy.json")
+    ok = (cfg["network"]["sha256"] == man["inspector_fp32.onnx"]["sha256"] and [t["id"] for t in cfg["toys"]] == exp["all_toys"]
+          and [t["id"] for t in cfg["toys"] if t["featured"]] == exp["demo"]
+          and all(t["selection_auroc"] == round(p3[t["id"]]["B1"]["image_auroc"], 1) and t["rank"] == 1 + sorted(p3, key=lambda x: (-p3[x]["B1"]["image_auroc"], x)).index(t["id"]) for t in cfg["toys"])
           and all(t["bank_sha256"] == man[t["bank"]]["sha256"] and t["bank"] == f"bank_{t['id']}.f32" and t["bank_rows"] * 4096 == round(man[t["bank"]]["mb"] * 1e6)
                   and (t["mean"], t["sd"]) == tuple(j("results", "phase5", "norm", f"{t['id']}.json")[k] for k in ("mean", "sd")) for t in cfg["toys"])
           and (cfg["t_low"], cfg["t_high"]) == (exp["t_low"], exp["t_high"]) and cfg["ort_version"] == "1.31.1"
           and "onnxruntime-web@${state.cfg.ort_version}" in open(os.path.join(ROOT, "web", "app.js"), encoding="utf-8").read())
-    check("Q3 page model = Phase 7 float network + float32 banks of the demo toys (hashes, scale, thresholds, ORT 1.31.1)", ok,
+    check("Q3 page model = Phase 7 float network + float32 banks of all 20 toys, 3 featured (hashes, scale, thresholds, ORT 1.31.1)", ok,
           f"{cfg['network']['file']} + {len(cfg['toys'])} banks")
 
     # Q4 sample choice
-    samples = sample_choice(exp["demo"])
+    samples = sample_choice(exp["all_toys"])
+    featured = sample_choice(exp["demo"])
     ok = [s["file"] for s in cfg["samples"]] == samples and all(os.path.exists(os.path.join(ROOT, "web", s)) for s in samples)
     detail = f"{len(samples)} samples"
     if ok and not args.no_data:
@@ -267,27 +304,28 @@ def main(argv=None) -> int:
         detail += ", pixels equal a fresh Resize(256) + CenterCrop(224)"
     check("Q4 sample images re-drawn (default_rng(8), test split)", ok, detail)
 
-    fixed = fixed_five(samples)
+    fixed = fixed_five(featured)  # pre-registered: drawn from the three demo toys' samples only, unchanged
+    per_toy = per_toy_pick(samples, exp["demo"])
     print("INFO  five fixed images: " + ", ".join(f.split("/", 1)[1] for f in fixed))
 
     if not args.no_data:
         # Q5 local exports
         bad = [f for f in [cfg["network"]["file"]] + [t["bank"] for t in cfg["toys"]]
                if hashlib.sha256(open(os.path.join(ROOT, "data", "export", f), "rb").read()).hexdigest() != man[f]["sha256"]]
-        check("Q5 local model files hash to the Phase 7 manifest", not bad, ", ".join(bad) or "4 files")
+        check("Q5 local model files hash to the Phase 7 manifest", not bad, ", ".join(bad) or f"{1 + len(cfg['toys'])} files")
 
         # Q6 hosted copies and the live page
         rows, base = [], cfg["model_base_url"]
         for f, sha in [(cfg["network"]["file"], cfg["network"]["sha256"])] + [(t["bank"], t["bank_sha256"]) for t in cfg["toys"]]:
             code, h = head(base + f)
             rows.append(h.get("x-linked-etag", "").strip('"') == sha and "access-control-allow-origin" in h and code in (200, 302))
-        check("Q6 Hugging Face copies: SHA-256 headers match, cross-site downloads allowed", all(rows), f"{sum(rows)}/4 files")
+        check("Q6 Hugging Face copies: SHA-256 headers match, cross-site downloads allowed", all(rows), f"{sum(rows)}/{len(rows)} files")
         live = urllib.request.urlopen(urllib.request.Request(url + "results.json?v=" + str(int(time.time())), headers={"User-Agent": "vdi-verify", "Cache-Control": "no-cache"}), timeout=60).read()
         check("Q7 the live page serves the committed web/results.json", json.loads(live) == cfg, url)
 
         if not args.no_browser:
-            run = json.load(open(RAW)) if args.reuse_raw else browser_run(url, fixed, samples, cfg)
-            py = python_scores(samples, cfg)
+            run = json.load(open(RAW)) if args.reuse_raw else browser_run(url, fixed, featured, cfg, per_toy)
+            py = python_scores(featured + per_toy, cfg)
             ev = compare(run, py, cfg, exp)
             os.makedirs(RES, exist_ok=True)
             json.dump(ev, open(EVIDENCE, "w", encoding="utf-8"), indent=1)

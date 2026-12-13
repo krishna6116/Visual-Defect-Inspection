@@ -91,11 +91,15 @@ async function loadModel() {
 
 function loaded() { return state.toy && state.toy.id === state.selected; }
 
-function setToysDisabled(off) { for (const b of $("toys").querySelectorAll("button")) b.disabled = off; }
+function setToysDisabled(off) {
+  for (const b of $("toys").querySelectorAll("button")) b.disabled = off;
+  $("toy-select").disabled = off;
+}
 
 function selectToy(id) {
   state.selected = id;
   for (const b of $("toys").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.toy === id));
+  $("toy-select").value = id;
   renderSamples();
   $("load").textContent = loaded() ? "Model loaded" : "Load model";
   $("upload").disabled = !loaded();
@@ -269,11 +273,17 @@ async function runUpload(file) {
 
 function renderStatic() {
   const cfg = state.cfg;
-  const role = ["best of 20", "typical", "weakest of 20"];
-  cfg.toys.forEach((t, i) => {
+  for (const t of [...cfg.toys].sort((a, b) => a.rank - b.rank)) {
+    const o = document.createElement("option");
+    o.value = t.id; o.textContent = `${t.rank}. ${t.name} · AUROC ${t.selection_auroc}${t.featured ? " · featured" : ""}`;
+    $("toy-select").appendChild(o);
+  }
+  $("toy-select").addEventListener("change", (e) => selectToy(e.target.value));
+  $("n-toys-2").textContent = cfg.toys.length;
+  cfg.toys.filter((t) => t.featured).forEach((t) => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.toy = t.id; b.setAttribute("role", "radio"); b.disabled = true;
-    b.innerHTML = `<span class="t-name">${t.name}</span><span class="t-meta">AUROC ${t.selection_auroc} · ${role[i] || ""}</span>`
+    b.innerHTML = `<span class="t-name">${t.name}</span><span class="t-meta">AUROC ${t.selection_auroc} · ${t.featured}</span>`
       + `<span class="t-bar"><i style="width:${Math.max(0, Math.min(100, 2 * (t.selection_auroc - 50)))}%"></i></span>`;
     b.addEventListener("click", () => selectToy(t.id));
     $("toys").appendChild(b);
@@ -283,7 +293,8 @@ function renderStatic() {
   g.style.setProperty("--g-r", `${100 * (cfg.t_high - cfg.t_low) / (hi - lo)}%`);
   state.selected = cfg.toys[0].id;
   for (const b of $("toys").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.toy === state.selected));
-  $("download-note").textContent = `First load: network ${cfg.network.mb} MB + memory bank ${cfg.toys[0].bank_mb} MB per toy (about ${cfg.demo_total_mb} MB for all three), cached for your next visit.`;
+  $("toy-select").value = state.selected;
+  $("download-note").textContent = `First load: network ${cfg.network.mb} MB + memory bank ${cfg.toys[0].bank_mb} MB for the toy you pick (only that toy is downloaded), cached for your next visit.`;
   $("rule").textContent = `Decision rule (fixed in Phase 5): accept if z < ${cfg.t_low.toFixed(3)}, reject if z ≥ ${cfg.t_high.toFixed(3)}, otherwise send to a person.`;
   const d = cfg.dataset;
   $("n-toys").textContent = d.toys; $("d-toys").textContent = d.toys; $("d-views").textContent = d.train_views;

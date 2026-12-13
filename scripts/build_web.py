@@ -104,19 +104,24 @@ def build(model_base: str) -> dict:
     man = p7["files"]
     th = j("results/phase5/thresholds.json")
     demo = p7["demo"]["toys"]
+    # post hoc (after the Phase 8 live check): all 20 toys. The three pre-registered demo toys stay first ("featured");
+    # the other 17 follow in Phase 3 selection AUROC order (the same ranking Phase 7 used to pick the three).
+    p3 = j("results/phase3/per_toy.json")
+    ranked = sorted(p3, key=lambda t: (-p3[t]["B1"]["image_auroc"], t))
+    roles = dict(zip(demo, ["best of 20", "typical", "weakest of 20"]))
     toys = []
-    for t in demo:
+    for t in demo + [x for x in ranked if x not in demo]:
         nm = j(f"results/phase5/norm/{t}.json")
         bank = f"bank_{t}.f32"
         toys.append({"id": t, "name": t[2:], "bank": bank, "bank_sha256": man[bank]["sha256"], "bank_mb": round(man[bank]["mb"], 1),
                      "bank_rows": int(round(man[bank]["mb"] * 1e6 / 4096)), "mean": nm["mean"], "sd": nm["sd"],
-                     "selection_auroc": round(p7["demo"]["selection_auroc"][t], 1)})
+                     "selection_auroc": round(p3[t]["B1"]["image_auroc"], 1),
+                     "rank": ranked.index(t) + 1, "featured": roles.get(t)})
     p6 = j("results/phase6_madreal.json")
     return {"generated_by": "python -m scripts.build_web", "ort_version": ORT_VERSION, "model_base_url": model_base,
             "network": {"file": "inspector_fp32.onnx", "sha256": man["inspector_fp32.onnx"]["sha256"],
                         "mb": round(man["inspector_fp32.onnx"]["mb"], 1)},
-            "t_low": th["t_low"], "t_high": th["t_high"], "toys": toys, "samples": samples(demo),
-            "demo_total_mb": round(p7["demo"]["total_mb"], 1),
+            "t_low": th["t_low"], "t_high": th["t_high"], "toys": toys, "samples": samples([t["id"] for t in toys]),
             "headline": (head := headline()), **details(head),
             "hero": j("results/phase8/hero.json") if Path("results/phase8/hero.json").exists() else None,
             "note": {"real_auroc": f"{100 * p6['primary']['pooled_image_auroc']:.1f}",

@@ -34,12 +34,12 @@ def render() -> str:
          "refuses to run on a mismatch; files are kept in the browser cache for the next visit.", "",
          "| File | Size |", "|---|---|",
          f"| `{cfg['network']['file']}` (network, float32) | {cfg['network']['mb']} MB |"]
-    L += [f"| `{x['bank']}` ({x['name']}, selection AUROC {x['selection_auroc']}) | {x['bank_mb']} MB |" for x in cfg["toys"]]
+    L += [f"| `{x['bank']}` ({x['name']}, selection AUROC {x['selection_auroc']}{', featured: ' + x['featured'] if x['featured'] else ''}) | {x['bank_mb']} MB |" for x in cfg["toys"]]
     L += ["", f"First visit downloads the network and one toy's bank ({cfg['network']['mb'] + cfg['toys'][0]['bank_mb']:.1f} MB); "
-          f"all three toys are {cfg['demo_total_mb']} MB.", "",
+          f"other toys' banks are fetched only when picked. All {len(cfg['toys'])} toys are on the page (three featured, chosen in Phase 7).", "",
           "The page shows the image with a heatmap, the image score, z on the Phase 5 scale and the decision (accept, reject, or "
-          "send to a person because the model is unsure), with the time the model took. Fifteen sample images (MAD-Sim test "
-          "split, 2 good and 1 per defect type per toy, drawn with `default_rng(8)`) are built in; visitors can also upload a photo. "
+          "send to a person because the model is unsure), with the time the model took. Five sample images per toy (MAD-Sim test "
+          f"split, 2 good and 1 per defect type, drawn with `default_rng(8)`; {len(cfg['samples'])} in all) are built in; visitors can also upload a photo. "
           "The headline numbers and the honest note are generated from the results files.", "",
           "## Page vs Python (five fixed images)", "",
           f"Browser: {ev['browser']}; run {ev['run_started']} on {ev['url']}. Tolerance fixed in advance: {ev['tolerance']:g}.", "",
@@ -53,7 +53,17 @@ def render() -> str:
           + ("**yes**" if all(x["abs_diff"] <= ev["tolerance"] and x["heatmap_max_diff"] <= ev["tolerance"] and x["page_decision"] == x["python_decision"] for x in f) else "**no**")
           + ". The heatmap (bilinear 28 to 224, Gaussian sigma 4 with mirrored edges) is computed in JavaScript and matches "
           "`vdi.patchcore.heatmap`.", "",
-          "## Uploads: browser resizing vs Pillow (descriptive)", "",
+    ]
+    if ev.get("per_toy"):
+        p = ev["per_toy"]
+        L += ["## The 17 added toys (post hoc)", "",
+              "One sample per added toy (`default_rng(12)` over its five samples), page vs Python, same tolerance.", "",
+              "| Image | Page score | Python score | Difference | Heatmap max difference | Decision (page / Python) |", "|---|---|---|---|---|---|"]
+        L += [f"| {x['file'].split('/', 1)[1]} | {x['page_score']:.6f} | {x['python_score']:.6f} | {x['abs_diff']:.1e} | "
+              f"{x['heatmap_max_diff']:.1e} | {x['page_decision']} / {x['python_decision']} |" for x in p]
+        L += ["", "All within tolerance with the same decision: " + ("**yes**" if all(x["abs_diff"] <= ev["tolerance"] and x["heatmap_max_diff"] <= ev["tolerance"]
+              and x["page_decision"] == x["python_decision"] for x in p) else "**no**") + ".", ""]
+    L += ["## Uploads: browser resizing vs Pillow (descriptive)", "",
           f"Each of the {len(u)} sample images was also uploaded at full size, so the page resized it with the browser's canvas "
           "instead of Pillow. Score difference from the Pillow-resized image: median "
           f"{statistics.median(x['abs_diff_z'] for x in u):.2f} z, largest {max(x['abs_diff_z'] for x in u):.2f} z; same decision "
@@ -93,6 +103,10 @@ def render() -> str:
           "the score, and two sections generated from the results files: 'About the data' (dataset counts) and 'How it was "
           "built' (one line per phase). The checker was extended to these numbers. Again no number, model or threshold changed, "
           "and the checks above come from the live page after this pass.",
+          "* All 20 toys were added after the user asked why only three were shown (2026-12-13). The plan named three to keep the "
+          "download small, but the page fetches only the toy a visitor picks, so the other 17 banks (already exported and hashed in "
+          "Phase 7, unchanged) were put on Hugging Face. The three plan toys stay featured; the five fixed images of Q8 are still "
+          "drawn from them alone. A new check (Q12, one image per added toy) was added; uploads stay limited to the featured toys.",
           "* One GitHub Pages deployment (2026-12-13) served `app.js`, `style.css` and `results.json` as empty files although the "
           "commit was complete; the checker caught it. The deployment was re-run, and the Pages workflow now downloads the key "
           "files after every deployment and fails if any is empty or `results.json` does not parse.", ""]

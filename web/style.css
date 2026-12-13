@@ -72,6 +72,11 @@ h2 { font-size: 1.15rem; margin: 0; }
 .toys .t-bar { display: block; height: 5px; border-radius: 999px; background: #eef2f7; margin-top: 10px; overflow: hidden; }
 .toys .t-bar i { display: block; height: 100%; background: var(--accent-2); }
 .toys button:disabled { opacity: .55; cursor: not-allowed; }
+.all-toys { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: .9rem; color: var(--ink2); }
+.all-toys label { font-weight: 600; color: var(--ink); }
+.all-toys select { font: inherit; font-size: .9rem; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); min-width: 0; max-width: 100%; flex: 1 1 260px; cursor: pointer; }
+.all-toys select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.all-toys select:disabled { opacity: .55; cursor: not-allowed; }
 
 .samples { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .samples button { padding: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; font: inherit; color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s; }

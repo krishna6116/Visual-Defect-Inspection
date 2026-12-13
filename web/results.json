@@ -19,7 +19,9 @@
    "bank_rows": 16464,
    "mean": 1.8227581847281682,
    "sd": 0.0821231357774794,
-   "selection_auroc": 91.4
+   "selection_auroc": 91.4,
+   "rank": 1,
+   "featured": "best of 20"
   },
   {
    "id": "06Bird",
@@ -30,7 +32,9 @@
    "bank_rows": 16464,
    "mean": 2.3030791793550764,
    "sd": 0.10432681695888782,
-   "selection_auroc": 79.9
+   "selection_auroc": 79.9,
+   "rank": 10,
+   "featured": "typical"
   },
   {
    "id": "03Mallard",
@@ -41,7 +45,230 @@
    "bank_rows": 16464,
    "mean": 2.0985997506550382,
    "sd": 0.11094663207071921,
-   "selection_auroc": 60.3
+   "selection_auroc": 60.3,
+   "rank": 20,
+   "featured": "weakest of 20"
+  },
+  {
+   "id": "10Sheep",
+   "name": "Sheep",
+   "bank": "bank_10Sheep.f32",
+   "bank_sha256": "0afad06e0bdc248d85dd03b85d9740a7f0420a16e0785adacabdb2017403b092",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.029754996867407,
+   "sd": 0.1766483625301358,
+   "selection_auroc": 91.4,
+   "rank": 2,
+   "featured": null
+  },
+  {
+   "id": "17Scorpion",
+   "name": "Scorpion",
+   "bank": "bank_17Scorpion.f32",
+   "bank_sha256": "bda89785b63f8a83ae6deee5783fd3a0b5dfbd1710ce4ab37b36b730d4c339a7",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.9180408403986977,
+   "sd": 0.08538902119645286,
+   "selection_auroc": 86.9,
+   "rank": 3,
+   "featured": null
+  },
+  {
+   "id": "11Pig",
+   "name": "Pig",
+   "bank": "bank_11Pig.f32",
+   "bank_sha256": "a984932f1dbd0863434c22b733a720ea2ec8f35541d3d56e4f39d76e1bc7e642",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.160017769109635,
+   "sd": 0.12664925724228934,
+   "selection_auroc": 86.8,
+   "rank": 4,
+   "featured": null
+  },
+  {
+   "id": "02Unicorn",
+   "name": "Unicorn",
+   "bank": "bank_02Unicorn.f32",
+   "bank_sha256": "5c43d0560e30d0609cee9760945d55078577685f50a6d8c052826bb7ad14eb99",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.9480880368323552,
+   "sd": 0.1396068163926868,
+   "selection_auroc": 86.1,
+   "rank": 5,
+   "featured": null
+  },
+  {
+   "id": "05Whale",
+   "name": "Whale",
+   "bank": "bank_05Whale.f32",
+   "bank_sha256": "0414ebacecbb484b90b7f4320cc51a9ecb67b5900147d0f859aaef7357927b9d",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.908983017717089,
+   "sd": 0.07898416859295183,
+   "selection_auroc": 86.1,
+   "rank": 6,
+   "featured": null
+  },
+  {
+   "id": "04Turtle",
+   "name": "Turtle",
+   "bank": "bank_04Turtle.f32",
+   "bank_sha256": "ece43ebbff5586c745d117331e91df1716d9a48d01250bc9e461b2577b19ced7",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.9393095646585736,
+   "sd": 0.1380140888623171,
+   "selection_auroc": 85.6,
+   "rank": 7,
+   "featured": null
+  },
+  {
+   "id": "18Obesobeso",
+   "name": "Obesobeso",
+   "bank": "bank_18Obesobeso.f32",
+   "bank_sha256": "ade7e7ebd813f4900d4118f5356d02627bc695a53d757526fd7cdbe4098b6d50",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.1094541651862007,
+   "sd": 0.1428592006828565,
+   "selection_auroc": 82.6,
+   "rank": 8,
+   "featured": null
+  },
+  {
+   "id": "16Cat",
+   "name": "Cat",
+   "bank": "bank_16Cat.f32",
+   "bank_sha256": "d25ecb6f27b32d8b0c5e1fee406bd3396da574cc720491424266f2bab3fe1ead",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.1631896206310817,
+   "sd": 0.14420275150291467,
+   "selection_auroc": 80.2,
+   "rank": 9,
+   "featured": null
+  },
+  {
+   "id": "19Bear",
+   "name": "Bear",
+   "bank": "bank_19Bear.f32",
+   "bank_sha256": "02d047ec359e22a5e3c43e192951261fe638dcda267bdb1992d3f792a841d8ff",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.9739141895657495,
+   "sd": 0.17000776481220292,
+   "selection_auroc": 79.8,
+   "rank": 11,
+   "featured": null
+  },
+  {
+   "id": "09Swan",
+   "name": "Swan",
+   "bank": "bank_09Swan.f32",
+   "bank_sha256": "ff29cc577071ee43689c6538c82f2a6fcccdb99dfc2191cfa2a34e5bf92a3e46",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.0420049252964203,
+   "sd": 0.18621802914647423,
+   "selection_auroc": 73.6,
+   "rank": 12,
+   "featured": null
+  },
+  {
+   "id": "15Parrot",
+   "name": "Parrot",
+   "bank": "bank_15Parrot.f32",
+   "bank_sha256": "309891f3d00a8e3784df31086bd1927ed80d00f034df5b6fac6c817b0b9e8d3a",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.8593175070626395,
+   "sd": 0.07900842440385056,
+   "selection_auroc": 72.4,
+   "rank": 13,
+   "featured": null
+  },
+  {
+   "id": "13Pheonix",
+   "name": "Pheonix",
+   "bank": "bank_13Pheonix.f32",
+   "bank_sha256": "7d587016f78aa20c92d890e047eae3d8c9652cf024818987beea01bcefcd85fc",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.205881696655637,
+   "sd": 0.08156438423802509,
+   "selection_auroc": 70.6,
+   "rank": 14,
+   "featured": null
+  },
+  {
+   "id": "07Owl",
+   "name": "Owl",
+   "bank": "bank_07Owl.f32",
+   "bank_sha256": "efc5d2aab92250e27ef7148a35a2b45610208d13ffe3fd83ab2e388e9d1e8e7f",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.0235296805699665,
+   "sd": 0.15321333456005407,
+   "selection_auroc": 70.4,
+   "rank": 15,
+   "featured": null
+  },
+  {
+   "id": "20Puppy",
+   "name": "Puppy",
+   "bank": "bank_20Puppy.f32",
+   "bank_sha256": "6ec5a78cffaef86d164e45a2f3fea08ed8783ad3295874d6ba375e38b716a282",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 1.8026611220268975,
+   "sd": 0.07943944215724465,
+   "selection_auroc": 69.4,
+   "rank": 16,
+   "featured": null
+  },
+  {
+   "id": "12Zalika",
+   "name": "Zalika",
+   "bank": "bank_12Zalika.f32",
+   "bank_sha256": "60e878cfeec60af879706bade2565f1a8f452fcde7f83745e14da8751e2b29ff",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.124608490580604,
+   "sd": 0.09517885772939134,
+   "selection_auroc": 66.6,
+   "rank": 17,
+   "featured": null
+  },
+  {
+   "id": "14Elephant",
+   "name": "Elephant",
+   "bank": "bank_14Elephant.f32",
+   "bank_sha256": "f17ff5402a0784e2329f7752bbe728c1551be96981b3f72d140a3323cece9c96",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.0746974394434976,
+   "sd": 0.10645002333825493,
+   "selection_auroc": 66.4,
+   "rank": 18,
+   "featured": null
+  },
+  {
+   "id": "01Gorilla",
+   "name": "Gorilla",
+   "bank": "bank_01Gorilla.f32",
+   "bank_sha256": "4eb14d09626916817dd09ee33b262e28f2d14f63e40f0309a90b7105258458eb",
+   "bank_mb": 67.4,
+   "bank_rows": 16464,
+   "mean": 2.1638500826699394,
+   "sd": 0.0935085658580141,
+   "selection_auroc": 63.1,
+   "rank": 19,
+   "featured": null
   }
  ],
  "samples": [
@@ -149,9 +376,603 @@
    "folder": "good",
    "number": 14,
    "label": "good"
+  },
+  {
+   "toy": "10Sheep",
+   "file": "samples/10Sheep/Burrs_28.png",
+   "folder": "Burrs",
+   "number": 28,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "10Sheep",
+   "file": "samples/10Sheep/Missing_109.png",
+   "folder": "Missing",
+   "number": 109,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "10Sheep",
+   "file": "samples/10Sheep/Stains_38.png",
+   "folder": "Stains",
+   "number": 38,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "10Sheep",
+   "file": "samples/10Sheep/good_8.png",
+   "folder": "good",
+   "number": 8,
+   "label": "good"
+  },
+  {
+   "toy": "10Sheep",
+   "file": "samples/10Sheep/good_20.png",
+   "folder": "good",
+   "number": 20,
+   "label": "good"
+  },
+  {
+   "toy": "17Scorpion",
+   "file": "samples/17Scorpion/Burrs_48.png",
+   "folder": "Burrs",
+   "number": 48,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "17Scorpion",
+   "file": "samples/17Scorpion/Missing_89.png",
+   "folder": "Missing",
+   "number": 89,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "17Scorpion",
+   "file": "samples/17Scorpion/Stains_37.png",
+   "folder": "Stains",
+   "number": 37,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "17Scorpion",
+   "file": "samples/17Scorpion/good_7.png",
+   "folder": "good",
+   "number": 7,
+   "label": "good"
+  },
+  {
+   "toy": "17Scorpion",
+   "file": "samples/17Scorpion/good_17.png",
+   "folder": "good",
+   "number": 17,
+   "label": "good"
+  },
+  {
+   "toy": "11Pig",
+   "file": "samples/11Pig/Burrs_55.png",
+   "folder": "Burrs",
+   "number": 55,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "11Pig",
+   "file": "samples/11Pig/Missing_105.png",
+   "folder": "Missing",
+   "number": 105,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "11Pig",
+   "file": "samples/11Pig/Stains_52.png",
+   "folder": "Stains",
+   "number": 52,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "11Pig",
+   "file": "samples/11Pig/good_11.png",
+   "folder": "good",
+   "number": 11,
+   "label": "good"
+  },
+  {
+   "toy": "11Pig",
+   "file": "samples/11Pig/good_21.png",
+   "folder": "good",
+   "number": 21,
+   "label": "good"
+  },
+  {
+   "toy": "02Unicorn",
+   "file": "samples/02Unicorn/Burrs_39.png",
+   "folder": "Burrs",
+   "number": 39,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "02Unicorn",
+   "file": "samples/02Unicorn/Missing_87.png",
+   "folder": "Missing",
+   "number": 87,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "02Unicorn",
+   "file": "samples/02Unicorn/Stains_27.png",
+   "folder": "Stains",
+   "number": 27,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "02Unicorn",
+   "file": "samples/02Unicorn/good_4.png",
+   "folder": "good",
+   "number": 4,
+   "label": "good"
+  },
+  {
+   "toy": "02Unicorn",
+   "file": "samples/02Unicorn/good_14.png",
+   "folder": "good",
+   "number": 14,
+   "label": "good"
+  },
+  {
+   "toy": "05Whale",
+   "file": "samples/05Whale/Burrs_45.png",
+   "folder": "Burrs",
+   "number": 45,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "05Whale",
+   "file": "samples/05Whale/Missing_90.png",
+   "folder": "Missing",
+   "number": 90,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "05Whale",
+   "file": "samples/05Whale/Stains_34.png",
+   "folder": "Stains",
+   "number": 34,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "05Whale",
+   "file": "samples/05Whale/good_6.png",
+   "folder": "good",
+   "number": 6,
+   "label": "good"
+  },
+  {
+   "toy": "05Whale",
+   "file": "samples/05Whale/good_21.png",
+   "folder": "good",
+   "number": 21,
+   "label": "good"
+  },
+  {
+   "toy": "04Turtle",
+   "file": "samples/04Turtle/Burrs_25.png",
+   "folder": "Burrs",
+   "number": 25,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "04Turtle",
+   "file": "samples/04Turtle/Missing_92.png",
+   "folder": "Missing",
+   "number": 92,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "04Turtle",
+   "file": "samples/04Turtle/Stains_23.png",
+   "folder": "Stains",
+   "number": 23,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "04Turtle",
+   "file": "samples/04Turtle/good_4.png",
+   "folder": "good",
+   "number": 4,
+   "label": "good"
+  },
+  {
+   "toy": "04Turtle",
+   "file": "samples/04Turtle/good_13.png",
+   "folder": "good",
+   "number": 13,
+   "label": "good"
+  },
+  {
+   "toy": "18Obesobeso",
+   "file": "samples/18Obesobeso/Burrs_63.png",
+   "folder": "Burrs",
+   "number": 63,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "18Obesobeso",
+   "file": "samples/18Obesobeso/Missing_89.png",
+   "folder": "Missing",
+   "number": 89,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "18Obesobeso",
+   "file": "samples/18Obesobeso/Stains_42.png",
+   "folder": "Stains",
+   "number": 42,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "18Obesobeso",
+   "file": "samples/18Obesobeso/good_14.png",
+   "folder": "good",
+   "number": 14,
+   "label": "good"
+  },
+  {
+   "toy": "18Obesobeso",
+   "file": "samples/18Obesobeso/good_24.png",
+   "folder": "good",
+   "number": 24,
+   "label": "good"
+  },
+  {
+   "toy": "16Cat",
+   "file": "samples/16Cat/Burrs_66.png",
+   "folder": "Burrs",
+   "number": 66,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "16Cat",
+   "file": "samples/16Cat/Missing_109.png",
+   "folder": "Missing",
+   "number": 109,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "16Cat",
+   "file": "samples/16Cat/Stains_36.png",
+   "folder": "Stains",
+   "number": 36,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "16Cat",
+   "file": "samples/16Cat/good_13.png",
+   "folder": "good",
+   "number": 13,
+   "label": "good"
+  },
+  {
+   "toy": "16Cat",
+   "file": "samples/16Cat/good_27.png",
+   "folder": "good",
+   "number": 27,
+   "label": "good"
+  },
+  {
+   "toy": "19Bear",
+   "file": "samples/19Bear/Burrs_53.png",
+   "folder": "Burrs",
+   "number": 53,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "19Bear",
+   "file": "samples/19Bear/Missing_69.png",
+   "folder": "Missing",
+   "number": 69,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "19Bear",
+   "file": "samples/19Bear/Stains_46.png",
+   "folder": "Stains",
+   "number": 46,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "19Bear",
+   "file": "samples/19Bear/good_10.png",
+   "folder": "good",
+   "number": 10,
+   "label": "good"
+  },
+  {
+   "toy": "19Bear",
+   "file": "samples/19Bear/good_25.png",
+   "folder": "good",
+   "number": 25,
+   "label": "good"
+  },
+  {
+   "toy": "09Swan",
+   "file": "samples/09Swan/Burrs_47.png",
+   "folder": "Burrs",
+   "number": 47,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "09Swan",
+   "file": "samples/09Swan/Missing_107.png",
+   "folder": "Missing",
+   "number": 107,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "09Swan",
+   "file": "samples/09Swan/Stains_26.png",
+   "folder": "Stains",
+   "number": 26,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "09Swan",
+   "file": "samples/09Swan/good_9.png",
+   "folder": "good",
+   "number": 9,
+   "label": "good"
+  },
+  {
+   "toy": "09Swan",
+   "file": "samples/09Swan/good_24.png",
+   "folder": "good",
+   "number": 24,
+   "label": "good"
+  },
+  {
+   "toy": "15Parrot",
+   "file": "samples/15Parrot/Burrs_21.png",
+   "folder": "Burrs",
+   "number": 21,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "15Parrot",
+   "file": "samples/15Parrot/Missing_89.png",
+   "folder": "Missing",
+   "number": 89,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "15Parrot",
+   "file": "samples/15Parrot/Stains_23.png",
+   "folder": "Stains",
+   "number": 23,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "15Parrot",
+   "file": "samples/15Parrot/good_10.png",
+   "folder": "good",
+   "number": 10,
+   "label": "good"
+  },
+  {
+   "toy": "15Parrot",
+   "file": "samples/15Parrot/good_27.png",
+   "folder": "good",
+   "number": 27,
+   "label": "good"
+  },
+  {
+   "toy": "13Pheonix",
+   "file": "samples/13Pheonix/Burrs_60.png",
+   "folder": "Burrs",
+   "number": 60,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "13Pheonix",
+   "file": "samples/13Pheonix/Missing_102.png",
+   "folder": "Missing",
+   "number": 102,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "13Pheonix",
+   "file": "samples/13Pheonix/Stains_54.png",
+   "folder": "Stains",
+   "number": 54,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "13Pheonix",
+   "file": "samples/13Pheonix/good_9.png",
+   "folder": "good",
+   "number": 9,
+   "label": "good"
+  },
+  {
+   "toy": "13Pheonix",
+   "file": "samples/13Pheonix/good_27.png",
+   "folder": "good",
+   "number": 27,
+   "label": "good"
+  },
+  {
+   "toy": "07Owl",
+   "file": "samples/07Owl/Burrs_28.png",
+   "folder": "Burrs",
+   "number": 28,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "07Owl",
+   "file": "samples/07Owl/Missing_79.png",
+   "folder": "Missing",
+   "number": 79,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "07Owl",
+   "file": "samples/07Owl/Stains_35.png",
+   "folder": "Stains",
+   "number": 35,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "07Owl",
+   "file": "samples/07Owl/good_9.png",
+   "folder": "good",
+   "number": 9,
+   "label": "good"
+  },
+  {
+   "toy": "07Owl",
+   "file": "samples/07Owl/good_20.png",
+   "folder": "good",
+   "number": 20,
+   "label": "good"
+  },
+  {
+   "toy": "20Puppy",
+   "file": "samples/20Puppy/Burrs_48.png",
+   "folder": "Burrs",
+   "number": 48,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "20Puppy",
+   "file": "samples/20Puppy/Missing_89.png",
+   "folder": "Missing",
+   "number": 89,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "20Puppy",
+   "file": "samples/20Puppy/Stains_34.png",
+   "folder": "Stains",
+   "number": 34,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "20Puppy",
+   "file": "samples/20Puppy/good_17.png",
+   "folder": "good",
+   "number": 17,
+   "label": "good"
+  },
+  {
+   "toy": "20Puppy",
+   "file": "samples/20Puppy/good_27.png",
+   "folder": "good",
+   "number": 27,
+   "label": "good"
+  },
+  {
+   "toy": "12Zalika",
+   "file": "samples/12Zalika/Burrs_45.png",
+   "folder": "Burrs",
+   "number": 45,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "12Zalika",
+   "file": "samples/12Zalika/Missing_92.png",
+   "folder": "Missing",
+   "number": 92,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "12Zalika",
+   "file": "samples/12Zalika/Stains_43.png",
+   "folder": "Stains",
+   "number": 43,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "12Zalika",
+   "file": "samples/12Zalika/good_12.png",
+   "folder": "good",
+   "number": 12,
+   "label": "good"
+  },
+  {
+   "toy": "12Zalika",
+   "file": "samples/12Zalika/good_27.png",
+   "folder": "good",
+   "number": 27,
+   "label": "good"
+  },
+  {
+   "toy": "14Elephant",
+   "file": "samples/14Elephant/Burrs_55.png",
+   "folder": "Burrs",
+   "number": 55,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "14Elephant",
+   "file": "samples/14Elephant/Missing_106.png",
+   "folder": "Missing",
+   "number": 106,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "14Elephant",
+   "file": "samples/14Elephant/Stains_40.png",
+   "folder": "Stains",
+   "number": 40,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "14Elephant",
+   "file": "samples/14Elephant/good_9.png",
+   "folder": "good",
+   "number": 9,
+   "label": "good"
+  },
+  {
+   "toy": "14Elephant",
+   "file": "samples/14Elephant/good_26.png",
+   "folder": "good",
+   "number": 26,
+   "label": "good"
+  },
+  {
+   "toy": "01Gorilla",
+   "file": "samples/01Gorilla/Burrs_45.png",
+   "folder": "Burrs",
+   "number": 45,
+   "label": "defective (burrs)"
+  },
+  {
+   "toy": "01Gorilla",
+   "file": "samples/01Gorilla/Missing_99.png",
+   "folder": "Missing",
+   "number": 99,
+   "label": "defective (missing)"
+  },
+  {
+   "toy": "01Gorilla",
+   "file": "samples/01Gorilla/Stains_23.png",
+   "folder": "Stains",
+   "number": 23,
+   "label": "defective (stains)"
+  },
+  {
+   "toy": "01Gorilla",
+   "file": "samples/01Gorilla/good_8.png",
+   "folder": "good",
+   "number": 8,
+   "label": "good"
+  },
+  {
+   "toy": "01Gorilla",
+   "file": "samples/01Gorilla/good_12.png",
+   "folder": "good",
+   "number": 12,
+   "label": "good"
   }
  ],
- "demo_total_mb": 301.7,
  "headline": [
   {
    "label": "Image AUROC on MVTec AD (our PatchCore; the paper reports 99.0)",

@@ -43,8 +43,12 @@
 
   <section class="card" aria-labelledby="step1">
     <div class="step-head"><span class="num">1</span><h2 id="step1">Choose a toy</h2></div>
-    <p class="muted small">Three of the <span id="n-toys">20</span> toys: the one the model handles best, a typical one and the weakest (AUROC on held-out views; 100 is perfect, 50 is chance).</p>
-    <div id="toys" class="toys" role="radiogroup" aria-label="Toy"></div>
+    <p class="muted small">Start with one of three featured toys: the one the model handles best, a typical one and the weakest. Or pick any of the <span id="n-toys">20</span> below (AUROC on held-out views; 100 is perfect, 50 is chance).</p>
+    <div id="toys" class="toys" role="radiogroup" aria-label="Featured toys"></div>
+    <div class="all-toys">
+      <label for="toy-select">All <span id="n-toys-2">20</span> toys</label>
+      <select id="toy-select" disabled></select>
+    </div>
     <div class="row">
       <button id="load" class="btn primary" disabled>Load model</button>
       <span id="download-note" class="muted small"></span>
