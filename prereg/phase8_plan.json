@@ -1,0 +1,31 @@
+{
+  "purpose": "Phase 8 plan: the browser demo, its tolerances and its checks, committed before any page code or browser score exists.",
+  "written": "2026-12-13",
+
+  "model": "Exactly what Phase 7's rule shipped: inspector_fp32.onnx + float32 banks (bank_<toy>.f32) of the three demo toys 08Sabertooth, 06Bird, 03Mallard (results/phase7_speed.json). Phase 5 per-toy scale and thresholds, unchanged. Nothing is retrained, recalibrated or swapped for a lighter model.",
+  "hosting": {
+    "page": "Static files in web/, published with GitHub Pages from the repository (no model files in git).",
+    "model_files": "A public Hugging Face Hub repository, uploaded by the author through the website (day-one test 2026-12-13: Hugging Face answers cross-site requests with Access-Control-Allow-Origin; GitHub release assets do not, so browsers would block them).",
+    "integrity": "The page computes the SHA-256 of every downloaded model file and refuses to run if it does not match results/phase7/export_manifest.json.",
+    "runtime": "onnxruntime-web 1.31.1, pinned (CDN URL with the exact version), WebAssembly backend."
+  },
+  "page": {
+    "inputs": "A toy selector (the three demo toys), a row of sample images and an upload button. Uploads stay on the visitor's device.",
+    "samples": "For each demo toy, from its MAD-Sim TEST split (already used in Phase 5): 2 good images and 1 image of each defect type in that toy's test split, chosen with numpy default_rng(8) per toy and folder from the sorted image numbers. Saved as 224 x 224 PNGs made with the same Pillow Resize(256) + CenterCrop(224) as the model, so the page feeds them unchanged. Credited: MAD-Sim, CC BY-NC-SA 4.0.",
+    "uploads": "Resized in the browser (canvas, shorter side 256, centre crop 224). Browser resizing differs from Pillow; the page says so, and the size of the difference on the sample images (rendered at full size and resized in the browser) is reported descriptively.",
+    "output": "The image with a heatmap overlay, the image score, z on the Phase 5 scale, and a decision badge: accept, reject, or 'send to a person' with the reason 'unsure'. The inference time is shown.",
+    "heatmap": "28 x 28 patch scores -> bilinear 224 x 224 (align_corners false) -> Gaussian smoothing sigma 4, truncate 4, symmetric ('reflect' in scipy) edges, written in JavaScript to match vdi.patchcore.heatmap.",
+    "results_panel": "Headline numbers from a generated web/results.json (scripts/build_web.py reads the results files; no number is typed into the page).",
+    "honest_note": "Trained on computer renders; on real photos (Phase 6) ranking fell to the pooled AUROC in results/phase6_madreal.json and every photo was rejected; the INT8 model was not used because it changed too many decisions; not a certified inspection system."
+  },
+  "checks": {
+    "five_fixed_images": "numpy default_rng(5).choice over the 15 samples sorted by (toy, file name), 5 without replacement.",
+    "score_tolerance": "Page image score vs Python onnxruntime (CPU) on the same 224 x 224 PNG: absolute difference at most 1e-3, and the same decision for all five.",
+    "heatmap_tolerance": "Page heatmap vs vdi.patchcore.heatmap: largest absolute difference at most 1e-3 (score units).",
+    "displayed_numbers": "Every number the page shows in its results panel and honest note equals the value in the results files, formatted as stated in scripts/build_web.py.",
+    "phone_and_slow": "Headless mobile viewport screenshot and a throttled-network run (download speed recorded); the author also opens the live page on a phone. Load times are reported as measured.",
+    "verifier": "scripts/verify_phase8.py with Playwright in a separate environment (not a project requirement): loads the page (local server or live URL), runs the five images, compares scores, heatmaps and decisions with Python ONNX, and checks every displayed number."
+  },
+  "outputs": "web/ (index.html, app.js, style.css, results.json generated, samples/), docs/app_url.txt, screenshots and evidence in docs/figures/phase8/, results/phase8/ (page vs Python checks), docs/DEMO.md (generated).",
+  "after": "Anything changed after the first live check is labelled post hoc."
+}
