@@ -1,13 +1,13 @@
 {
  "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
- "started": "2026-12-13 16:32:24",
+ "started": "2026-12-13 16:49:56",
  "browser": "Chromium 160.0.8195.19 (Playwright, headless)",
  "desktop": {
-  "page_ready_s": 0.7336226000043098,
+  "page_ready_s": 0.4947695000009844,
   "load_s": {
-   "08Sabertooth": 8.55520639999304,
-   "06Bird": 2.435669099999359,
-   "03Mallard": 5.600841800012859
+   "08Sabertooth": 8.785123900001054,
+   "06Bird": 2.1902416000084486,
+   "03Mallard": 3.188363199995365
   },
   "console_errors": []
  },
@@ -26,7 +26,7 @@
     "1.05% (26 of 2,481)"
    ],
    [
-    "Good parts rejected on the test split (the price of so few misses; added post hoc)",
+    "Good parts rejected on the test split (the price of so few misses)",
     "81.2% (only 5.6% accepted)"
    ],
    [
@@ -51,25 +51,25 @@
    ]
   ],
   "note": [
-   "Expect \"Reject\" on good samples too. To keep missed defects near 1%, the thresholds fixed in Phase 5 reject most good parts: on the test split only 5.6% of good parts were accepted and 81.2% were rejected. The heatmap and the score are the informative part; a real line would need better thresholds or a better model.",
-   "Trained only on computer renders of the toys (MAD-Sim). On real photos of the same toys (Phase 6) the ranking fell from 83.8 to 59.5 image AUROC, and the thresholds rejected every photo. Expect poor results on your own photos.",
-   "This is the full-precision model. A 4 times smaller INT8 version changed 1.53% of decisions, above the 1% limit set in advance, so it is not used.",
-   "A portfolio demo, not a certified inspection system. Do not use it to accept or reject real parts."
+   "Good parts are often rejected. The thresholds were set to keep missed defects near 1%; the price is that only 5.6% of good parts were accepted on the test split (81.2% rejected). The heatmap and the score are the more informative part.",
+   "Trained on computer renders only. On real photos of the same toys the ranking fell from 83.8 to 59.5 AUROC and every photo was rejected, so photos you upload will mostly be rejected too.",
+   "Full-precision model. A 4 times smaller INT8 version changed 1.53% of decisions, above the 1% limit set in advance, so it is not used.",
+   "A portfolio project, not a certified inspection system."
   ],
   "rule": "Decision rule (fixed in Phase 5): accept if z < -5.470, reject if z \u2265 -4.002, otherwise send to a person.",
-  "download_note": "First load downloads the network (99.4 MB) and one toy's memory bank (67.4 MB each); about 301.7 MB for all three toys. Files are cached for your next visit.",
+  "download_note": "First load: network 99.4 MB + memory bank 67.4 MB per toy (about 301.7 MB for all three), cached for your next visit.",
   "toys": [
    [
     "08Sabertooth",
-    "Sabertooth (selection AUROC 91.4)"
+    "SabertoothAUROC 91.4 \u00b7 best of 20"
    ],
    [
     "06Bird",
-    "Bird (selection AUROC 79.9)"
+    "BirdAUROC 79.9 \u00b7 typical"
    ],
    [
     "03Mallard",
-    "Mallard (selection AUROC 60.3)"
+    "MallardAUROC 60.3 \u00b7 weakest of 20"
    ]
   ],
   "samples": [
@@ -86,127 +86,127 @@
    "toy": "08Sabertooth",
    "score": 1.6118731498718262,
    "decision": "reject",
-   "ms": 1129.3999999985099
+   "ms": 1196.1999999955297
   },
   {
    "file": "samples/08Sabertooth/Missing_92.png",
    "toy": "08Sabertooth",
    "score": 1.7407883405685425,
    "decision": "reject",
-   "ms": 1115
+   "ms": 1178.8999999985099
   },
   {
    "file": "samples/08Sabertooth/Stains_27.png",
    "toy": "08Sabertooth",
    "score": 1.746215581893921,
    "decision": "reject",
-   "ms": 1152.1000000014901
+   "ms": 1159.3999999985099
   },
   {
    "file": "samples/08Sabertooth/good_8.png",
    "toy": "08Sabertooth",
    "score": 1.5551143884658813,
    "decision": "reject",
-   "ms": 1098.1000000014901
+   "ms": 1163.2999999970198
   },
   {
    "file": "samples/08Sabertooth/good_21.png",
    "toy": "08Sabertooth",
    "score": 1.6565206050872803,
    "decision": "reject",
-   "ms": 1078.2000000029802
+   "ms": 1153.3000000044703
   },
   {
    "file": "samples/06Bird/Burrs_34.png",
    "toy": "06Bird",
    "score": 2.2199668884277344,
    "decision": "reject",
-   "ms": 1069.6000000014901
+   "ms": 1167.3999999985099
   },
   {
    "file": "samples/06Bird/Missing_116.png",
    "toy": "06Bird",
    "score": 2.483588695526123,
    "decision": "reject",
-   "ms": 1070.5
+   "ms": 1162
   },
   {
    "file": "samples/06Bird/Stains_28.png",
    "toy": "06Bird",
    "score": 1.924816370010376,
    "decision": "reject",
-   "ms": 1081.6000000014901
+   "ms": 1165.3000000044703
   },
   {
    "file": "samples/06Bird/good_8.png",
    "toy": "06Bird",
    "score": 2.0142884254455566,
    "decision": "reject",
-   "ms": 1071.5
+   "ms": 1161.5
   },
   {
    "file": "samples/06Bird/good_23.png",
    "toy": "06Bird",
    "score": 1.7959576845169067,
    "decision": "review",
-   "ms": 1075.7000000029802
+   "ms": 1156.3999999985099
   },
   {
    "file": "samples/03Mallard/Burrs_22.png",
    "toy": "03Mallard",
    "score": 2.1532931327819824,
    "decision": "reject",
-   "ms": 1065.2999999970198
+   "ms": 1160
   },
   {
    "file": "samples/03Mallard/Missing_114.png",
    "toy": "03Mallard",
    "score": 2.023646354675293,
    "decision": "reject",
-   "ms": 1061.5
+   "ms": 1158.7000000029802
   },
   {
    "file": "samples/03Mallard/Stains_15.png",
    "toy": "03Mallard",
    "score": 2.377032518386841,
    "decision": "reject",
-   "ms": 1063.7000000029802
+   "ms": 1161.6000000014901
   },
   {
    "file": "samples/03Mallard/good_8.png",
    "toy": "03Mallard",
    "score": 1.637863278388977,
    "decision": "review",
-   "ms": 1060.7000000029802
+   "ms": 1156
   },
   {
    "file": "samples/03Mallard/good_14.png",
    "toy": "03Mallard",
    "score": 1.8707420825958252,
    "decision": "reject",
-   "ms": 1057.7000000029802
+   "ms": 1154.7000000029802
   }
  ],
  "mobile": {
   "viewport": "390 x 844, scale 2, touch",
-  "load_s": 8.752566600000137,
+  "load_s": 9.248140600000625,
   "file": "samples/08Sabertooth/Missing_92.png",
   "score": 1.730159044265747,
   "decision": "reject",
-  "ms": 1145,
+  "ms": 1429.1999999955297,
   "horizontal_scroll": false
  },
  "throttled": {
   "network": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency",
-  "page_ready_s": 0.6042890999960946,
-  "first_model_load_s": 70.8515977999923,
+  "page_ready_s": 0.3867922999925213,
+  "first_model_load_s": 70.92414540000027,
   "score": 1.730159044265747,
   "decision": "reject",
   "attempts": [
    "ok"
   ]
  },
- "finished": "2026-12-13 16:34:30",
+ "finished": "2026-12-13 16:52:03",
  "fixed": [
   {
    "file": "samples/08Sabertooth/Missing_92.png",
@@ -214,7 +214,7 @@
    "score": 1.730159044265747,
    "z": -1.1275645965751657,
    "decision": "reject",
-   "ms": 1201.9000000059605
+   "ms": 1325.2000000029802
   },
   {
    "file": "samples/08Sabertooth/good_8.png",
@@ -222,7 +222,7 @@
    "score": 1.5204899311065674,
    "z": -3.6806711136874504,
    "decision": "reject",
-   "ms": 1133.1999999955297
+   "ms": 1222.5999999940395
   },
   {
    "file": "samples/06Bird/good_8.png",
@@ -230,7 +230,7 @@
    "score": 1.9798705577850342,
    "z": -3.0980397082124096,
    "decision": "reject",
-   "ms": 1104.0999999940395
+   "ms": 1184.7000000029802
   },
   {
    "file": "samples/06Bird/Stains_28.png",
@@ -238,7 +238,7 @@
    "score": 1.8971842527389526,
    "z": -3.890609705614571,
    "decision": "reject",
-   "ms": 1067.1000000014901
+   "ms": 1158.3999999985099
   },
   {
    "file": "samples/03Mallard/Burrs_22.png",
@@ -246,7 +246,7 @@
    "score": 2.1586458683013916,
    "z": 0.5412162273486498,
    "decision": "reject",
-   "ms": 1091.6000000014901
+   "ms": 1167.6000000014901
   }
  ]
 }
