@@ -3,70 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Defect Inspection: browser demo</title>
-<meta name="description" content="Anomaly detection for toy assemblies, running in your browser. Images never leave your device.">
+<title>Visual Defect Inspection: in-browser demo</title>
+<meta name="description" content="An anomaly detector trained only on good parts, running in your browser. Images never leave your device.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Visual Defect Inspection</h1>
-  <p class="lede">Pick a toy, choose an image, and the model marks where it looks unusual and decides: accept, reject, or send to a person. It runs entirely in your browser; images never leave your device.</p>
+<header class="hero">
+  <div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Portfolio project · computer vision</p>
+    <h1>Visual defect inspection, running in your browser</h1>
+    <p class="lede">An anomaly detector trained only on images of good parts. Pick a toy assembly and a sample image: the model marks what looks unusual and suggests <strong>accept</strong>, <strong>send to a person</strong> or <strong>reject</strong>.</p>
+    <ul class="facts">
+      <li><span class="dot"></span>Runs on your device; nothing is uploaded</li>
+      <li><span class="dot"></span>Model files checked by SHA-256 before use</li>
+      <li><span class="dot"></span>Every number below comes from the project's results files</li>
+    </ul>
+    <p class="links"><a class="btn primary" href="#step1">Try it</a> <a class="btn ghost" href="https://github.com/krishna6116/Visual-Defect-Inspection">Source code and write-up</a> <a class="btn ghost" href="#limits">Limits</a></p>
+  </div>
+  <figure class="hero-fig">
+    <img src="hero.png" alt="A toy assembly with a missing piece; the model highlights the spot in red" width="448" height="448">
+    <figcaption class="muted small">Example: a missing piece, highlighted by this model.</figcaption>
+  </figure>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
   <section class="card" aria-labelledby="step1">
-    <h2 id="step1">1. Choose a toy</h2>
+    <div class="step-head"><span class="num">1</span><h2 id="step1">Choose a toy</h2></div>
+    <p class="muted small">Three of the 20 toys: the one the model handles best, a typical one and the weakest (AUROC on held-out views, higher is better).</p>
+    <div id="toys" class="toys" role="radiogroup" aria-label="Toy"></div>
     <div class="row">
-      <label for="toy">Toy</label>
-      <select id="toy" disabled></select>
-      <button id="load" disabled>Load model</button>
+      <button id="load" class="btn primary" disabled>Load model</button>
+      <span id="download-note" class="muted small"></span>
     </div>
-    <p id="download-note" class="small"></p>
-    <div id="status" role="status" aria-live="polite" class="small">Loading page…</div>
-    <progress id="progress" max="1" value="0" hidden></progress>
+    <div class="progress-wrap" id="progress-wrap" hidden><div class="progress"><div id="bar"></div></div></div>
+    <p id="status" role="status" aria-live="polite" class="status">Loading page…</p>
   </section>
 
   <section class="card" aria-labelledby="step2">
-    <h2 id="step2">2. Choose an image</h2>
+    <div class="step-head"><span class="num">2</span><h2 id="step2">Choose an image</h2></div>
     <div id="samples" class="samples" aria-label="Sample images"></div>
-    <div class="row">
-      <label class="upload">Or upload your own photo <input type="file" id="upload" accept="image/*" disabled></label>
+    <div class="row upload-row">
+      <label class="btn ghost upload">Upload your own photo<input type="file" id="upload" accept="image/*" disabled></label>
+      <span class="muted small">Uploads are resized by the browser, so scores differ slightly from the Python pipeline; the samples are exact.</span>
     </div>
-    <p class="small">Uploads are resized in the browser (shorter side 256 pixels, centre crop 224), which differs slightly from the Python pipeline. The samples are already cropped, so they give exactly the model's input.</p>
   </section>
 
-  <section class="card" aria-labelledby="step3">
-    <h2 id="step3">3. Result</h2>
+  <section class="card result-card" aria-labelledby="step3">
+    <div class="step-head"><span class="num">3</span><h2 id="step3">Result</h2></div>
     <div class="result">
-      <canvas id="view" width="224" height="224" aria-label="Image with heatmap overlay"></canvas>
+      <figure class="viewer">
+        <canvas id="view" width="224" height="224" aria-label="Image with heatmap overlay"></canvas>
+        <figcaption class="muted small">Red marks patches that look unlike the good training views of this toy.</figcaption>
+      </figure>
       <div id="verdict">
         <div id="badge" class="badge none">No image yet</div>
-        <dl>
-          <dt>Image score</dt><dd id="score">-</dd>
-          <dt>Standardised score z</dt><dd id="z">-</dd>
-          <dt>Inference time on this device</dt><dd id="ms">-</dd>
+        <p id="truth" class="truth"></p>
+        <div class="gauge" aria-hidden="true">
+          <div class="track"><div id="marker" class="marker" hidden></div></div>
+          <div class="legend"><span><i class="k-accept"></i>accept</span><span><i class="k-review"></i>send to a person</span><span><i class="k-reject"></i>reject</span><span class="muted">← lower z · higher z →</span></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Image score</dt><dd id="score">-</dd></div>
+          <div><dt>Standardised score z</dt><dd id="z">-</dd></div>
+          <div><dt>Time on this device</dt><dd id="ms">-</dd></div>
         </dl>
-        <p class="small" id="rule"></p>
-        <p class="small">Red marks patches that look unlike the good training views of this toy: transparent where a patch alone would still pass the accept threshold, fully red one band width above the reject threshold.</p>
+        <p class="muted small" id="rule"></p>
       </div>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="numbers">
-    <h2 id="numbers">Headline results</h2>
-    <p class="small">Generated from the project's results files when the page was built; hover a value to see its source.</p>
-    <table id="headline"><tbody></tbody></table>
+  <section class="how" aria-labelledby="howh">
+    <h2 id="howh">How it works</h2>
+    <ol class="steps">
+      <li><strong>Features.</strong> A WideResNet-50 pretrained on ImageNet turns the image into a 28 × 28 grid of patch descriptors.</li>
+      <li><strong>Memory of good parts.</strong> PatchCore keeps a compact memory of patches from good training views of the toy.</li>
+      <li><strong>Distance.</strong> Each patch is scored by its distance to the nearest remembered patch; the largest is the image score.</li>
+      <li><strong>Decision.</strong> Two thresholds, calibrated in advance to keep missed defects near 1%, give accept, send to a person, or reject.</li>
+    </ol>
   </section>
 
-  <section class="card note" aria-labelledby="honest">
-    <h2 id="honest">Please read: what this demo is and is not</h2>
+  <section aria-labelledby="numbers">
+    <h2 id="numbers">Measured results</h2>
+    <p class="muted small">From the project's test runs, generated when this page was built. Hover a value to see its source file.</p>
+    <div id="headline" class="metrics"></div>
+  </section>
+
+  <section class="card note" id="limits" aria-labelledby="honest">
+    <h2 id="honest">Limits worth knowing</h2>
     <ul id="note"></ul>
   </section>
 </main>
 
-<footer class="small">
-  <p>Images: MAD-Sim (Zhou et al., PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection, NeurIPS 2023), licensed CC BY-NC-SA 4.0. Model: PatchCore (Roth et al., CVPR 2022) on a WideResNet-50 backbone, exported to ONNX and run with onnxruntime-web.</p>
-  <p><a href="https://github.com/krishna6116/Visual-Defect-Inspection">Source code, data checks and full results on GitHub</a></p>
+<footer class="wrap small muted">
+  <p>Images: MAD-Sim (Zhou et al., <em>PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection</em>, NeurIPS 2023), CC BY-NC-SA 4.0. Method: PatchCore (Roth et al., CVPR 2022). Runtime: onnxruntime-web.</p>
+  <p>Built by Krishnakumar Balasundaram · <a href="https://github.com/krishna6116/Visual-Defect-Inspection">github.com/krishna6116/Visual-Defect-Inspection</a></p>
 </footer>
 <script src="app.js"></script>
 </body>

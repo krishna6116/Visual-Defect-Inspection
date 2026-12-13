@@ -82,7 +82,12 @@ def render() -> str:
           f"of good parts and reject {cfg['note']['good_reject']}. The page did not say so, so a headline row and the first line of "
           "the note were added. No model, threshold or score changed.",
           "* The verifier's throttled run retries once if the download breaks off and records every attempt (one run before this "
-          "change ended with a network error under throttling).", ""]
+          "change ended with a network error under throttling).",
+          "* The page was redesigned for presentation after the live checks: toy cards instead of a dropdown, a gauge showing "
+          "where z falls between the decision bands, the sample's true label next to the verdict, a 'How it works' strip, results "
+          "as cards, calmer wording of the limits, and an example image (`web/hero.png`, one sample scored offline by the same "
+          "ONNX file and coloured as the page does). Clicking a sample now loads the model if needed. No number, model or "
+          "threshold changed; every check above was re-run on the redesigned live page.", ""]
     return "\n".join(L)
 
 

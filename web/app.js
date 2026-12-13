@@ -3,7 +3,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const state = { cfg: null, session: null, toy: null, bank: null, busy: false };
+const state = { cfg: null, session: null, toy: null, bank: null, busy: false, selected: null, ready: false };
 
 function setStatus(text) { $("status").textContent = text; }
 
@@ -36,21 +36,21 @@ async function fetchVerified(name, sha, mb) {
     const total = Number(res.headers.get("content-length")) || mb * 1e6;
     const reader = res.body.getReader();
     const parts = []; let got = 0;
-    $("progress").hidden = false;
+    $("progress-wrap").hidden = false;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       parts.push(value); got += value.length;
-      $("progress").value = Math.min(got / total, 1);
-      setStatus(`Downloading ${name} (${mb} MB): ${Math.round(100 * got / total)}%`);
+      $("bar").style.width = `${Math.min(100, 100 * got / total).toFixed(1)}%`;
+      setStatus(`Downloading ${name}: ${(got / 1e6).toFixed(0)} of ${mb} MB (${Math.round(100 * got / total)}%)`);
     }
     const all = new Uint8Array(got); let off = 0;
     for (const p of parts) { all.set(p, off); off += p.length; }
     buf = all.buffer;
-    $("progress").hidden = true;
+    $("progress-wrap").hidden = true;
     if (cache) { try { await cache.put(url, new Response(buf.slice(0))); } catch (e) { /* storage full: skip caching */ } }
   }
-  setStatus(`Checking ${name}…`);
+  setStatus(`Checking the fingerprint of ${name}…`);
   const got = await sha256Hex(buf);
   if (got !== sha) {
     if (cache) await cache.delete(url);
@@ -61,8 +61,8 @@ async function fetchVerified(name, sha, mb) {
 
 async function loadModel() {
   const cfg = state.cfg;
-  const toy = cfg.toys.find((t) => t.id === $("toy").value);
-  $("load").disabled = true; $("toy").disabled = true; disableInputs(true);
+  const toy = cfg.toys.find((t) => t.id === state.selected);
+  $("load").disabled = true; setToysDisabled(true); disableInputs(true);
   try {
     if (!state.session) {
       const net = await fetchVerified(cfg.network.file, cfg.network.sha256, cfg.network.mb);
@@ -75,29 +75,49 @@ async function loadModel() {
       state.bank = new ort.Tensor("float32", new Float32Array(b), [toy.bank_rows, 1024]);
       state.toy = toy;
     }
-    setStatus(`Ready: ${toy.name}. Choose an image.`);
+    setStatus(`Ready: ${toy.name}. Choose an image below.`);
     renderSamples();
     disableInputs(false);
+    return true;
   } catch (e) {
-    setStatus("Error: " + e.message);
+    setStatus("Error: " + e.message + ". Press Load model to try again.");
+    return false;
   } finally {
-    $("load").disabled = false; $("toy").disabled = false;
+    $("load").disabled = false; setToysDisabled(false);
+    $("load").textContent = loaded() ? "Model loaded" : "Load model";
   }
 }
 
+function loaded() { return state.toy && state.toy.id === state.selected; }
+
+function setToysDisabled(off) { for (const b of $("toys").querySelectorAll("button")) b.disabled = off; }
+
+function selectToy(id) {
+  state.selected = id;
+  for (const b of $("toys").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.toy === id));
+  renderSamples();
+  $("load").textContent = loaded() ? "Model loaded" : "Load model";
+  $("upload").disabled = !loaded();
+  if (state.ready) setStatus(loaded() ? `Ready: ${state.toy.name}. Choose an image below.` : (state.session ? "Press Load model to fetch this toy's memory bank, or click a sample." : "Press Load model, or just click a sample image."));
+}
+
 function disableInputs(off) {
-  $("upload").disabled = off;
+  $("upload").disabled = off || !loaded();
   for (const b of $("samples").querySelectorAll("button")) b.disabled = off;
+}
+
+function sampleTag(s) {
+  return s.folder === "good" ? '<span class="tag good">Good</span>' : `<span class="tag bad">Defect</span> ${s.folder.toLowerCase()}`;
 }
 
 function renderSamples() {
   const box = $("samples"); box.innerHTML = "";
-  const toyId = $("toy").value;
+  const toyId = state.selected;
   for (const s of state.cfg.samples.filter((x) => x.toy === toyId)) {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.file = s.file; b.setAttribute("aria-pressed", "false");
-    b.disabled = !state.toy || state.toy.id !== toyId;
-    b.innerHTML = `<img src="${s.file}" alt="${s.label} sample" width="224" height="224"><span>${s.label}</span>`;
+    b.disabled = !state.ready || state.busy;
+    b.innerHTML = `<img src="${s.file}" alt="${s.label} sample" width="224" height="224"><span>${sampleTag(s)}</span>`;
     b.addEventListener("click", () => runSample(s, b));
     box.appendChild(b);
   }
@@ -146,7 +166,7 @@ function gaussian(img, size, sigma, truncate) {
   return out;
 }
 
-async function infer(ctx, base) {
+async function infer(ctx, base, truth) {
   const cfg = state.cfg, toy = state.toy;
   const x = new ort.Tensor("float32", imageToTensor(ctx), [1, 3, 224, 224]);
   const t0 = performance.now();
@@ -158,7 +178,7 @@ async function infer(ctx, base) {
   const z = (score - toy.mean) / toy.sd;
   const decision = z < cfg.t_low ? "accept" : z < cfg.t_high ? "review" : "reject";
   draw(base, heat, toy);
-  show(score, z, decision, ms);
+  show(score, z, decision, ms, truth);
   window.__lastResult = { toy: toy.id, score, z, decision, ms, patch: Array.from(patch), heatmap: Array.from(heat) };
   document.body.dataset.ready = "result";
 }
@@ -178,23 +198,32 @@ function draw(base, heat, toy) {
   vctx.drawImage(tmp, 0, 0);
 }
 
-function show(score, z, decision, ms) {
+function show(score, z, decision, ms, truth) {
   const text = { accept: "Accept", review: "Send to a person (unsure)", reject: "Reject" }[decision];
   const b = $("badge"); b.className = "badge " + decision; b.textContent = text;
+  $("truth").innerHTML = truth || "";
+  const cfg = state.cfg, lo = cfg.t_low - 3, hi = cfg.t_high + 5, pos = (v) => Math.max(0, Math.min(100, 100 * (v - lo) / (hi - lo)));
+  const m = $("marker"); m.hidden = false; m.style.left = `${pos(z)}%`;
   $("score").textContent = score.toFixed(4);
   $("z").textContent = z.toFixed(2);
   $("ms").textContent = `${Math.round(ms)} ms`;
 }
 
 async function runSample(s, btn) {
-  if (state.busy) return; state.busy = true; document.body.dataset.ready = "running";
+  if (state.busy) return;
+  if (!loaded() && !(await loadModel())) return;
+  state.busy = true; document.body.dataset.ready = "running";
   for (const b of $("samples").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === btn));
   try {
     const img = new Image(); img.src = s.file; await img.decode();
     const c = document.createElement("canvas"); c.width = 224; c.height = 224;
     const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
     setStatus(`Running on ${s.label} sample…`);
-    await infer(ctx, ctx.getImageData(0, 0, 224, 224));
+    const isGood = s.folder === "good";
+    const truth = `This sample is ${isGood ? "<strong>a good part</strong>" : `<strong>defective</strong> (${s.folder.toLowerCase()})`}.`;
+    await infer(ctx, ctx.getImageData(0, 0, 224, 224), truth);
+    if (isGood && window.__lastResult.decision !== "accept")
+      $("truth").innerHTML += ` <span class="muted">The thresholds trade many false rejects for few missed defects; see <a href="#limits">Limits</a>.</span>`;
     setStatus(`Done: ${s.label} sample of ${state.toy.name}.`);
   } catch (e) { setStatus("Error: " + e.message); } finally { state.busy = false; }
 }
@@ -213,32 +242,39 @@ async function runUpload(file) {
     const ctx = c.getContext("2d", { willReadFrequently: true });
     ctx.drawImage(big, left, top, 224, 224, 0, 0, 224, 224);
     setStatus("Running on your image…");
-    await infer(ctx, ctx.getImageData(0, 0, 224, 224));
+    await infer(ctx, ctx.getImageData(0, 0, 224, 224), `Your photo, compared with good renders of ${state.toy.name}. Real photos look different from renders, so expect Reject.`);
     setStatus(`Done: your image, scored against ${state.toy.name}.`);
   } catch (e) { setStatus("Error: " + e.message); } finally { state.busy = false; }
 }
 
 function renderStatic() {
   const cfg = state.cfg;
-  const sel = $("toy");
-  for (const t of cfg.toys) {
-    const o = document.createElement("option"); o.value = t.id;
-    o.textContent = `${t.name} (selection AUROC ${t.selection_auroc})`; sel.appendChild(o);
-  }
-  $("download-note").textContent = `First load downloads the network (${cfg.network.mb} MB) and one toy's memory bank (${cfg.toys[0].bank_mb} MB each); about ${cfg.demo_total_mb} MB for all three toys. Files are cached for your next visit.`;
+  const role = ["best of 20", "typical", "weakest of 20"];
+  cfg.toys.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.toy = t.id; b.setAttribute("role", "radio"); b.disabled = true;
+    b.innerHTML = `<span class="t-name">${t.name}</span><span class="t-meta">AUROC ${t.selection_auroc} · ${role[i] || ""}</span>`;
+    b.addEventListener("click", () => selectToy(t.id));
+    $("toys").appendChild(b);
+  });
+  const lo = cfg.t_low - 3, hi = cfg.t_high + 5, g = document.querySelector(".gauge");
+  g.style.setProperty("--g-a", `${100 * (cfg.t_low - lo) / (hi - lo)}%`);
+  g.style.setProperty("--g-r", `${100 * (cfg.t_high - cfg.t_low) / (hi - lo)}%`);
+  state.selected = cfg.toys[0].id;
+  for (const b of $("toys").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.toy === state.selected));
+  $("download-note").textContent = `First load: network ${cfg.network.mb} MB + memory bank ${cfg.toys[0].bank_mb} MB per toy (about ${cfg.demo_total_mb} MB for all three), cached for your next visit.`;
   $("rule").textContent = `Decision rule (fixed in Phase 5): accept if z < ${cfg.t_low.toFixed(3)}, reject if z ≥ ${cfg.t_high.toFixed(3)}, otherwise send to a person.`;
-  const tb = $("headline").querySelector("tbody");
   for (const h of cfg.headline) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${h.label}</td><td class="value" title="${h.source}">${h.value}</td>`;
-    tb.appendChild(tr);
+    const d = document.createElement("div"); d.className = "metric"; d.title = h.source;
+    d.innerHTML = `<span class="m-value">${h.value}</span><span class="m-label">${h.label}</span>`;
+    $("headline").appendChild(d);
   }
   const n = cfg.note;
   const items = [
-    `Expect "Reject" on good samples too. To keep missed defects near 1%, the thresholds fixed in Phase 5 reject most good parts: on the test split only ${n.good_accept} of good parts were accepted and ${n.good_reject} were rejected. The heatmap and the score are the informative part; a real line would need better thresholds or a better model.`,
-    `Trained only on computer renders of the toys (MAD-Sim). On real photos of the same toys (Phase 6) the ranking fell from ${n.render_auroc} to ${n.real_auroc} image AUROC, and the thresholds rejected every photo. Expect poor results on your own photos.`,
-    `This is the full-precision model. A 4 times smaller INT8 version changed ${n.int8_changed} of decisions, above the 1% limit set in advance, so it is not used.`,
-    "A portfolio demo, not a certified inspection system. Do not use it to accept or reject real parts.",
+    `Good parts are often rejected. The thresholds were set to keep missed defects near 1%; the price is that only ${n.good_accept} of good parts were accepted on the test split (${n.good_reject} rejected). The heatmap and the score are the more informative part.`,
+    `Trained on computer renders only. On real photos of the same toys the ranking fell from ${n.render_auroc} to ${n.real_auroc} AUROC and every photo was rejected, so photos you upload will mostly be rejected too.`,
+    `Full-precision model. A 4 times smaller INT8 version changed ${n.int8_changed} of decisions, above the 1% limit set in advance, so it is not used.`,
+    "A portfolio project, not a certified inspection system.",
   ];
   const ul = $("note");
   for (const t of items) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }
@@ -256,11 +292,11 @@ async function main() {
     await loadScript(base + "ort.wasm.min.js");
     ort.env.wasm.wasmPaths = base;
     ort.env.wasm.numThreads = 1;
-    $("toy").disabled = false; $("load").disabled = false;
-    $("toy").addEventListener("change", () => { renderSamples(); setStatus(state.toy && state.toy.id === $("toy").value ? `Ready: ${state.toy.name}.` : "Press Load model for this toy."); disableInputs(!(state.toy && state.toy.id === $("toy").value)); });
+    state.ready = true;
+    setToysDisabled(false); $("load").disabled = false; renderSamples();
     $("load").addEventListener("click", loadModel);
     $("upload").addEventListener("change", (e) => runUpload(e.target.files[0]));
-    setStatus("Press Load model to download the model for the chosen toy.");
+    setStatus("Press Load model, or just click a sample image.");
     document.body.dataset.ready = "page";
   } catch (e) {
     setStatus("Error: " + e.message);

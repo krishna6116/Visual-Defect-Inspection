@@ -53,7 +53,7 @@ def headline() -> list[dict]:
          "source": "results/phase5/test_results.json: a_b1_test_image_auroc"},
         {"label": "Defective parts accepted on the test split (target: at most 1%)",
          "value": f"{100 * m5['rate']:.2f}% ({m5['misses']} of {m5['n']:,})", "source": "results/phase5/test_results.json: b_miss_rate"},
-        {"label": "Good parts rejected on the test split (the price of so few misses; added post hoc)",
+        {"label": "Good parts rejected on the test split (the price of so few misses)",
          "value": f"{100 * s5['test_shares']['good_reject']:.1f}% (only {100 * s5['test_shares']['good_accept']:.1f}% accepted)",
          "source": "results/phase5/test_results.json: c_shares_at_mix.test_shares"},
         {"label": "Parts sent to a person on the test split (capacity 10%)", "value": f"{100 * s5['review_share']:.1f}%",
@@ -117,6 +117,29 @@ def write_samples(spec: dict) -> None:
         assert isinstance(im, Image.Image) and im.size == (224, 224)
         im.save(out, optimize=False, pnginfo=None)
     reader.save_log(Path("results/phase8/access_samples.csv.gz"))
+    write_hero(spec)
+
+
+HERO = {"toy": "08Sabertooth", "file": "samples/08Sabertooth/Missing_92.png"}
+
+
+def write_hero(spec: dict) -> None:
+    """web/hero.png: one sample with its heatmap, scored offline by the same ONNX file and coloured as app.js does."""
+    import torch
+    from PIL import Image
+
+    from vdi import export as X
+    from vdi import patchcore as P
+    toy = next(t for t in spec["toys"] if t["id"] == HERO["toy"])
+    im = np.asarray(Image.open(WEB / HERO["file"]).convert("RGB"), dtype=np.float32) / 255
+    bank = np.fromfile(X.EXPORT / toy["bank"], dtype="<f4").reshape(-1, 1024)
+    patch, _ = X.run(X.session(X.EXPORT / spec["network"]["file"]), torch.from_numpy(im.transpose(2, 0, 1).copy()), bank)
+    heat = P.heatmap(torch.from_numpy(patch.reshape(1, -1)))[0]
+    h = spec["heatmap"]
+    lo, hi = toy["mean"] + h["display_low_z"] * toy["sd"], toy["mean"] + h["display_high_z"] * toy["sd"]
+    a = np.round(170 * np.clip((heat - lo) / (hi - lo), 0, 1))[..., None] / 255
+    out = (im * 255) * (1 - a) + np.array([230, 30, 30]) * a
+    Image.fromarray(np.round(out).astype(np.uint8)).resize((448, 448), Image.LANCZOS).save(WEB / "hero.png")
 
 
 def main(argv=None) -> int:

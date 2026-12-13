@@ -169,7 +169,7 @@
    "source": "results/phase5/test_results.json: b_miss_rate"
   },
   {
-   "label": "Good parts rejected on the test split (the price of so few misses; added post hoc)",
+   "label": "Good parts rejected on the test split (the price of so few misses)",
    "value": "81.2% (only 5.6% accepted)",
    "source": "results/phase5/test_results.json: c_shares_at_mix.test_shares"
   },

@@ -25,7 +25,7 @@ def wait_ready(page, value):
 
 
 def load_toy(page, toy) -> float:
-    page.select_option("#toy", toy)
+    page.click(f'#toys button[data-toy="{toy}"]')
     t0 = time.perf_counter()
     page.click("#load")
     page.wait_for_function("/^(Ready|Error)/.test(document.getElementById('status').textContent)", timeout=LOAD_TIMEOUT)
@@ -57,11 +57,11 @@ def run_upload(page, path) -> dict:
 
 def displayed(page) -> dict:
     return page.evaluate("""() => ({
-      headline: [...document.querySelectorAll('#headline tr')].map(tr => [...tr.querySelectorAll('td')].map(td => td.textContent)),
+      headline: [...document.querySelectorAll('#headline .metric')].map(m => [m.querySelector('.m-label').textContent, m.querySelector('.m-value').textContent]),
       note: [...document.querySelectorAll('#note li')].map(li => li.textContent),
       rule: document.getElementById('rule').textContent,
       download_note: document.getElementById('download-note').textContent,
-      toys: [...document.querySelectorAll('#toy option')].map(o => [o.value, o.textContent]),
+      toys: [...document.querySelectorAll('#toys button')].map(b => [b.dataset.toy, b.textContent]),
       samples: [...document.querySelectorAll('#samples button')].map(b => b.dataset.file),
     })""")
 
