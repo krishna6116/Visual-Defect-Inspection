@@ -17,6 +17,8 @@ LINKEDIN = "https://www.linkedin.com/in/krishnakumar-balasundaram-3a92b6422"
 HF = "https://huggingface.co/Krishnakumar6/visual-defect-inspection-demo"
 
 
+BADGES = '![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) ![ONNX](https://img.shields.io/badge/ONNX-005CED?logo=onnx&logoColor=white) ![ONNX Runtime Web](https://img.shields.io/badge/ONNX%20Runtime%20Web-5C2D91?logo=webassembly&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)'
+
 WORDS = {"2": "two", "3": "three", "4": "four", "5": "five"}
 
 
@@ -64,7 +66,7 @@ def readme(v) -> str:
     L = ["# Visual Defect Inspection", "",
          "A visual inspector that learns from images of good parts only, marks what looks wrong, and decides whether to accept, "
          "reject or ask a person.", "",
-         f"[![CI]({CI}/badge.svg)]({CI})", "",
+         f"[![CI]({CI}/badge.svg)]({CI}) " + BADGES, "",
          f"**[▶ Try the demo]({url})** (runs in your browser, no upload, about {v.mb_first} on first load) · "
          "[Case study](docs/CASE_STUDY.md) · [All results](docs/RESULTS.md) · [Docs](docs/README.md)", "",
          "![The demo: choosing a toy, then a sample image, and reading the heatmap and the decision](docs/figures/phase9/demo.gif)", "",
