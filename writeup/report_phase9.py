@@ -75,6 +75,57 @@ def readme(v) -> str:
          f"- **Real photos:** the score fell from {v.render} on renders to {v.real}, and every photo was rejected.", "",
          "**Tech stack:** Python · PyTorch · PatchCore · DINOv2 · scikit-learn · ONNX Runtime · onnxruntime-web (WebAssembly) · "
          "JavaScript · Playwright · pytest · GitHub Actions", "",
+         "[TL;DR](#tldr) · [At a glance](#project-at-a-glance) · [Results](#results-at-a-glance) · [The problem](#the-problem) · "
+         "[How it works](#how-it-works) · [Skills](#skills-demonstrated) · [Status](#status) · [Limitations](#limitations-and-what-i-would-do-next) · "
+         "[Run it](#run-locally) · [Author](#author)", "",
+         "## TL;DR", "",
+         "- **Problem:** factories have thousands of images of good parts and very few of defects, parts often reach the camera at "
+         "different angles, and a score on its own does not tell the line what to do with a part.",
+         f"- **Built end to end:** PatchCore reproduced from the paper, {v.n_candidates} pre-registered ideas for handling many "
+         "angles, conformal thresholds that accept, reject or send a part to a person, a single test on real photos, and an ONNX "
+         "model that runs on the visitor's own device, with an independent verifier for every phase in CI.",
+         f"- **Reproduced first:** {v.mvtec} mean image AUROC on MVTec AD, against {v.mvtec_paper} in the paper.",
+         f"- **A controlled miss rate, at a price:** {v.miss} of defective test parts were accepted for a target of {v.alpha}, but "
+         f"{v.good_reject} of good parts were rejected, so with the assumed costs a person checking every part is cheaper.",
+         f"- **Renders to real photos:** the score fell from {v.render} to {v.real}, and a simple drift check flagged the change "
+         "before any defect label was needed.", "",
+         "The honest summary: the method is built correctly and the decision layer keeps its promise on missed defects, but the "
+         "detector underneath is not yet good enough for a real line. The value of the project is knowing exactly where and why.", "",
+         "## Project at a glance", "",
+         "| | |", "|---|---|",
+         "| **What it does** | Learns what good parts look like from images of good parts only, draws a heatmap of what looks "
+         "wrong, and turns the score into accept, send to a person, or reject |",
+         f"| **Data** | MVTec AD ({v.mvtec_classes} categories, fixed camera) to check the method; MAD-Sim ({v.toys} toy "
+         f"assemblies, {v.train_views} good training views each, many angles) to test it; MAD-Real ({v.real_good} good and "
+         f"{v.real_defects} defective photos of {v.real_toys} toys) for the move to real photos. Every archive is checked "
+         "against committed checksums |",
+         "| **Computer vision** | PatchCore: WideResNet-50 patch features and a memory of good patches; DINOv2 features, rotated "
+         "training views and similar-angle memory tried as alternatives |",
+         "| **Statistics** | Rank-based AUROC, paired bootstrap intervals, Holm correction for several comparisons, conformal risk "
+         "control for the miss rate, Clopper-Pearson intervals and a Kolmogorov-Smirnov drift check |",
+         "| **Decision analysis** | Two thresholds, a planned review capacity, and a cost model with assumed costs that compares "
+         "this rule with a single threshold and with a person checking every part |",
+         f"| **Deployment** | The network and the nearest-patch search exported as one ONNX file and run on the visitor's device "
+         f"with onnxruntime-web; a smaller INT8 version was tested and rejected by a rule set in advance; page and Python agree on "
+         f"{v.demo_same} of {v.demo_images} checked images |",
+         "| **Engineering** | Rules committed to git before the data they govern, a verifier per phase that recomputes every "
+         "number by a second route, pytest, GitHub Actions, and a README generated from the results files and checked for "
+         "typed numbers, broken links and overclaims |", "",
+         "## Results at a glance", "",
+         "| What | Result | Compared with |", "|---|---|---|",
+         f"| Reproduction on MVTec AD | {v.mvtec} mean image AUROC | {v.mvtec_paper} in the PatchCore paper |",
+         f"| Many angles, MAD-Sim (selection images) | PatchCore {v.b1} ({v.b1_ci}) | naive baseline {v.b0}; best of "
+         f"{v.n_candidates} ideas {v.C3}, Holm-adjusted p {v.C3_holm}, not adopted |",
+         f"| Many angles, unseen test images | {v.test_auroc} image AUROC ({v.test_auroc_ci}) | |",
+         f"| Defective parts accepted | {v.miss} ({v.miss_ci}) | target {v.alpha}, fixed before the test |",
+         f"| Good parts rejected | {v.good_reject} | no target was set |",
+         f"| Parts sent to a person | {v.review} | planned capacity {v.capacity} |",
+         f"| Cost per 1,000 parts (assumed costs) | {v.cost1000_three_way} | {v.cost1000_human_all} if a person checks every part |",
+         f"| Real photos, pooled image AUROC | {v.real} ({v.real_ci}) | {v.render} ({v.render_ci}) on renders of the same toys |",
+         f"| Smaller INT8 model | changed {v.int8_changed} of decisions, not shipped | limit of {v.int8_limit} set before export |",
+         f"| Browser against Python | same decision on {v.demo_same} of {v.demo_images} images | |", "",
+         "Every number on this page is generated from the results files and recomputed by independent code on every push. "
+         "Full results with their source files: [docs/RESULTS.md](docs/RESULTS.md).", "",
          "## The problem", "",
          "Factories have thousands of images of good parts and very few of defects, so a normal classifier has little to learn from. "
          "Anomaly detection turns the question around: learn what good looks like and flag everything else.", "",
@@ -107,26 +158,94 @@ def readme(v) -> str:
           f"decisions, over the {v.int8_limit} limit I had set, so it was not shipped. The full-precision model runs in the browser "
           f"and gave the same decision as Python on all {v.demo_images} checked images.", "",
           "## How it works", "",
-          "```mermaid", "flowchart LR", "  A[Image] --> B[WideResNet-50 features<br/>one vector per patch]",
-          "  B --> C[Distance to the nearest patch<br/>in a memory of good parts]", "  C --> D[Heatmap and image score]",
-          "  D --> E{Two thresholds}", "  E -->|low score| F[Accept]", "  E -->|in between| G[Send to a person]",
-          "  E -->|high score| H[Reject]", "```", "",
-          "How I kept the results honest:", "",
+          "```mermaid", "flowchart LR", "    A[Image] --> B[WideResNet-50 features<br/>one vector per patch]",
+          "    B --> C[Distance to the nearest patch<br/>in a memory of good parts]", "    C --> D[Heatmap and image score]",
+          "    D --> E{Two thresholds}", "    E -->|low score| F[Accept]", "    E -->|in between| G[Send to a person]",
+          "    E -->|high score| H[Reject]", "```", "",
+          "1. **Features:** a pretrained network turns each small patch of the image into a list of numbers.",
+          "2. **Memory of good parts:** the patches of the good training images are stored; a new patch is scored by its distance "
+          "to the closest stored one, which gives the heatmap, and the worst patch gives the image score.",
+          "3. **Decision:** a low threshold, set with conformal risk control on defective calibration images, keeps missed defects "
+          "near the target; a second, higher threshold separates parts to reject from parts to send to a person.",
+          "4. **Drift check:** a Kolmogorov-Smirnov test compares the scores of new good parts with those of the good parts the "
+          "thresholds were set on; on the real photos it flagged the change.",
+          "5. **Deployment:** the network and the memory search run as one ONNX file on the visitor's device, with no server and "
+          "no upload.", "",
+          "## What makes this trustworthy", "",
           "- **Rules first.** Metrics, candidate methods, thresholds and pass marks were committed to git ([prereg/](prereg)) before "
           "the data they apply to was opened.",
           "- **Test data opened once.** The thresholds and the model were frozen before the test images and the real photos were scored.",
           "- **Everything checked twice.** Each phase has a verification script that recomputes its numbers a different way, and CI "
           "runs the parts that need no data.",
-          "- **No typed results.** This README is generated from the results files.", "",
-          "## Limitations", ""] + limitations(v)
-    L += ["", "## Run locally", "", "Python 3.14, CPU only. Tests and checks that need no data:", "",
-          "```bash", "python -m venv .venv && . .venv/bin/activate   # Windows: .venv\\Scripts\\activate",
+          "- **Honest about misses.** The review share went over its planned capacity, the INT8 model failed its own rule and the "
+          "real photos broke the thresholds; all three are published as they came out.",
+          "- **No typed results.** This README is generated from the results files, and CI fails if it contains a number the "
+          "results do not, a broken link or an overclaim.", "",
+          "## Skills demonstrated", "",
+          "Computer vision and anomaly detection · Model evaluation and statistics · Experiment design and pre-registration · "
+          "Decision analysis under uncertainty · Quality control and inspection · Drift monitoring · Model export and on-device "
+          "inference (ONNX, WebAssembly) · Reproducible research · Automated testing and CI/CD (pytest, GitHub Actions)", "",
+          "| Job function | What this project shows | Proof |", "|---|---|---|",
+          "| Quality analytics | Turning a defect score into accept, send to a person or reject, with a controlled miss rate, a "
+          "review capacity and a cost per 1,000 parts | [vdi/decide.py](vdi/decide.py) · [docs/DECISIONS.md](docs/DECISIONS.md) |",
+          "| Data science and statistics | Paired bootstrap, Holm correction, conformal risk control, Clopper-Pearson intervals, "
+          "rank-based AUROC | [vdi/stats.py](vdi/stats.py) · [vdi/metrics.py](vdi/metrics.py) |",
+          "| Machine learning and computer vision | PatchCore written from the paper and reproduced within a tolerance fixed in "
+          "advance; feature extractors compared | [vdi/patchcore.py](vdi/patchcore.py) · [vdi/features.py](vdi/features.py) · "
+          "[docs/REPRODUCTION.md](docs/REPRODUCTION.md) |",
+          "| Experiment design | Candidates and the decision rule named before scoring; separate selection, calibration and test "
+          "images; test images opened once | [prereg/](prereg) · [docs/MODEL_SELECTION.md](docs/MODEL_SELECTION.md) |",
+          "| Model monitoring | A drift check on good parts that flagged the move from renders to real photos | "
+          "[docs/SIM_TO_REAL.md](docs/SIM_TO_REAL.md) |",
+          "| Deployment | ONNX export, an INT8 rule set before export, and the model running in a web page checked against "
+          "Python | [vdi/export.py](vdi/export.py) · [web/app.js](web/app.js) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |",
+          "| Operations and product thinking | Comparing the rule with a person checking every part, and what a factory would "
+          "need before using it | [docs/CASE_STUDY.md](docs/CASE_STUDY.md) |",
+          "| Engineering practice | A verifier per phase, documents generated from results, planted-error tests in CI | "
+          "[.github/workflows/ci.yml](.github/workflows/ci.yml) · [scripts/verify_phase9.py](scripts/verify_phase9.py) · "
+          "[writeup/report_phase9.py](writeup/report_phase9.py) |", "",
+          "## Status", "",
+          "| Phase | State |", "|---|---|",
+          "| Phase 0 Data | Done: three datasets downloaded and checked against committed checksums, licenses recorded; "
+          "[datasets](docs/DATASETS.md) |",
+          "| Phase 1 Exploration | Done: camera angles and defect sizes explored, and the selection, calibration and test split "
+          "committed before any model ran; [findings](docs/EDA_FINDINGS.md) |",
+          f"| Phase 2 Reproduction | Done: my PatchCore {v.mvtec} on MVTec AD against {v.mvtec_paper} in the paper; "
+          "[reproduction](docs/REPRODUCTION.md) |",
+          f"| Phase 3 Baselines | Done: naive baseline {v.b0} and PatchCore {v.b1} on {v.toys} multi-angle toys; "
+          "[baselines](docs/BASELINES.md) |",
+          f"| Phase 4 Angles | Done: {v.n_candidates} pre-registered ideas, none adopted after Holm correction; "
+          "[model selection](docs/MODEL_SELECTION.md) |",
+          f"| Phase 5 Decisions | Done: test images opened once; {v.miss} of defects missed for a {v.alpha} target, {v.good_reject} "
+          f"of good parts rejected, {v.review} sent to a person against {v.capacity} planned; [decisions](docs/DECISIONS.md) |",
+          f"| Phase 6 Real photos | Done: {v.real} on real photos against {v.render} on renders, every photo rejected, drift "
+          "flagged; [sim to real](docs/SIM_TO_REAL.md) |",
+          f"| Phase 7 Deployment | Done: one ONNX file; INT8 changed {v.int8_changed} of decisions against a {v.int8_limit} limit, "
+          "so the full-precision model shipped; [deployment](docs/DEPLOYMENT.md) |",
+          f"| Phase 8 Browser demo | Done: the [live demo]({url}) runs on the visitor's device and agrees with Python on "
+          f"{v.demo_same} of {v.demo_images} images; [demo](docs/DEMO.md) |",
+          "| Phase 9 Write-up | Done: this README, the case study, results and release notes, generated from the results files and "
+          "checked by an independent verifier; [results](docs/RESULTS.md) |", "",
+          "## Limitations and what I would do next", ""] + limitations(v)
+    L += ["", "**Next:** collect good images from a real line and build the memory from those, fix the camera angle where "
+          "possible, calibrate on real defects, start beside the inspectors as a ranking aid instead of rejecting parts, and "
+          "watch the scores of good parts from day one. Details in the [case study](docs/CASE_STUDY.md).", "",
+          "## Run locally", "", "Python 3.14, CPU only. Tests and checks that need no data:", "",
+          "```bash", "python -m venv .venv && . .venv/bin/activate  # Windows: .venv\\Scripts\\activate",
           "pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu",
           "pip install -r requirements-lock.txt", "pytest -q", "python -m scripts.verify_phase8 --no-data",
           "python -m scripts.verify_phase9", "```", "",
+          "CI runs this block exactly as written on a fresh runner. It also runs every other check that needs no data:", "",
+          "```bash", "python -m scripts.verify_phase0 --no-data", "python -m scripts.verify_phase1 --no-data",
+          "python -m scripts.verify_phase2 --no-data", "python -m scripts.verify_phase3 --no-data",
+          "python -m scripts.verify_phase4 --no-data", "python -m scripts.verify_phase5 --no-data",
+          "python -m scripts.verify_phase6 --no-data", "python -m scripts.report_phase6 --check",
+          "python -m scripts.verify_phase7 --no-data", "python -m scripts.report_phase7 --check",
+          "python -m scripts.build_web --check", "python -m scripts.report_phase8 --check",
+          "python -m writeup.report_phase9 --check", "```", "",
           "To rebuild from the datasets (about 8 GB; non-commercial licenses, see [docs/DATASETS.md](docs/DATASETS.md)):", "",
-          "```bash", "python -m scripts.download_data      # checks every archive against data/checksums.sha256",
-          "python -m scripts.verify_phase0      # independent recount and re-hash", "```", "",
+          "```bash", "python -m scripts.download_data  # checks every archive against data/checksums.sha256",
+          "python -m scripts.verify_phase0  # independent recount and re-hash", "```", "",
           "## Repository", "",
           "| Folder | What is in it |", "|---|---|",
           "| [vdi/](vdi) | The library: features, PatchCore, metrics, decisions, export |",
@@ -135,7 +254,15 @@ def readme(v) -> str:
           "| [results/](results) | Small result files every number comes from |",
           "| [docs/](docs/README.md) | Reports, case study, learning log |",
           "| [notebooks/](notebooks) | One notebook per phase, with what I learned |",
-          "| [web/](web) | The browser demo |", "",
+          "| [web/](web) | The browser demo |",
+          "| [writeup/](writeup) | The facts and the renderer that write this README and the docs |",
+          "| [tests/](tests) | pytest suite, including a check that every document is current |",
+          f"| [models/](models) | The frozen model settings; the model files are on [Hugging Face]({HF}) |",
+          "| [data/](data) | Dataset checksums; the images are downloaded, not committed |",
+          "| [.github/](.github) | CI and GitHub Pages workflows |", "",
+          "## How this was built", "",
+          "Built with Claude Code as a coding assistant. I set the goals, chose between the options at each phase and reviewed "
+          "every rule and published claim; the verification scripts re-check the numbers.", "",
           "## Author", "",
           "**Krishnakumar Balasundaram**, MS Business Analytics candidate at the Isenberg School of Management, UMass Amherst "
           "(expected May 2028). B.E. Mechanical Engineering, with industry experience in production, quality control and operations "
