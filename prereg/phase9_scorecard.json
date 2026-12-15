@@ -1,0 +1,74 @@
+{
+ "phase": "9",
+ "written": "2026-12-15",
+ "committed_before_writing": true,
+ "scoring": "10 checks, pass/fail; Phase 9 passes only if all 10 pass. Criteria are not loosened after results are seen. If a check itself turns out to be wrong it is changed in a separate, labelled 'post hoc' commit and reported.",
+ "kinds": {
+  "code": "python -m scripts.verify_phase9 (runs in CI)",
+  "ci": "a CI job runs the documented commands",
+  "network": "python -m scripts.verify_phase9 --network; evidence saved to results/phase9/evidence.json",
+  "release": "python -m scripts.verify_phase9 --release, after the tag, plus docs/PHASE9_CHECKLIST.md"
+ },
+ "checks": [
+  {
+   "id": "S1",
+   "name": "Numbers",
+   "kind": "code",
+   "check": "README.md, docs/CASE_STUDY.md, docs/RESULTS.md and docs/RELEASE_NOTES.md are byte-identical to python -m writeup.report_phase9 (line endings aside). Every numeric token in them is structural (spec.structural) or equals a value the verifier recomputes itself, at the precision shown. The headline claims in spec.claims are also matched in context (label and number together), with AUROCs, miss rate, shares and INT8 changes recomputed from per-image scores."
+  },
+  {
+   "id": "S2",
+   "name": "No overclaims or stale text",
+   "kind": "code",
+   "check": "No match of spec.forbidden in the README, case study, results, release notes, docs index and spec.release.description."
+  },
+  {
+   "id": "S3",
+   "name": "Links",
+   "kind": "network",
+   "check": "Every relative link and image in every tracked *.md file resolves to a tracked file (code part, blocking in CI). Every external link in the README, case study, results, release notes and docs index answers HTTP 200 after redirects, apart from spec.link_exceptions."
+  },
+  {
+   "id": "S4",
+   "name": "30-second test",
+   "kind": "code",
+   "check": "Before its first '## ' heading the README has: a one-sentence pitch of at most 200 characters, the demo URL, the animated demo image, the three headline results (multi-angle AUROC, miss rate with the share of good parts rejected, real-photo AUROC) and a tech-stack line, in at most 220 words."
+  },
+  {
+   "id": "S5",
+   "name": "Honesty",
+   "kind": "code",
+   "check": "README and case study each state, with numbers: no candidate beat PatchCore after Holm correction; the share of good test parts rejected; checking every part by hand is cheaper under the assumed costs; the review share above capacity; the real-photo AUROC and that every photo was rejected; INT8 was not shipped. Each has a Limitations section covering every item in spec.limitations."
+  },
+  {
+   "id": "S6",
+   "name": "Reproducible",
+   "kind": "ci",
+   "check": "The README's first 'Run locally' bash block (no data needed) runs verbatim in the CI job 'readme-commands' on a fresh runner, and the job's commands are read from the README itself."
+  },
+  {
+   "id": "S7",
+   "name": "Demo",
+   "kind": "network",
+   "check": "The live page loads in a headless browser, runs one sample image, gives the same decision as Python ONNX with a score within 0.001, logs no console error, and serves the committed web/results.json."
+  },
+  {
+   "id": "S8",
+   "name": "Docs index",
+   "kind": "code",
+   "check": "docs/README.md links every tracked file directly in docs/ (except itself) and every notebook, each with a description of at least 4 words."
+  },
+  {
+   "id": "S9",
+   "name": "Verifier works",
+   "kind": "code",
+   "check": "Six planted errors (a changed README headline, a changed interval, a typed extra number, a broken link, an overclaim, a removed limitation) are each caught."
+  },
+  {
+   "id": "S10",
+   "name": "Release",
+   "kind": "release",
+   "check": "Tag v1.0.0 is on a commit of main with CI green; the GitHub release body equals docs/RELEASE_NOTES.md; description, homepage and topics equal spec.release; the manual items in docs/PHASE9_CHECKLIST.md are ticked."
+  }
+ ]
+}

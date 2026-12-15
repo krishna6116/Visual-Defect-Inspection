@@ -1,0 +1,69 @@
+{
+ "structural": "dates, version numbers, phase numbers, list numbering, file and link names, model and dataset names (WideResNet-50, MVTec AD, DINOv2, INT8, SHA-256), the 95% of a confidence interval, and units fixed by definition (AUROC 50 = chance, 100 = perfect)",
+ "claims": [
+  "MVTec AD image AUROC vs paper",
+  "B0 and B1 selection AUROC with intervals",
+  "C1-C4 AUROC, difference, interval, Holm p",
+  "test-split AUROC with interval",
+  "miss rate with count and interval",
+  "good parts rejected / accepted",
+  "review share vs capacity",
+  "cost of the three policies",
+  "real-photo and render AUROC with intervals",
+  "INT8 decisions changed vs limit",
+  "time per image"
+ ],
+ "forbidden": [
+  "robust to (part |viewing |any )?(angle|pose)",
+  "guaranteed maximum",
+  "guaranteed miss rate",
+  "at any angle",
+  "INT8[^.]{0,40}in the browser",
+  "work in progress",
+  "state[- ]of[- ]the[- ]art",
+  "production[- ]ready",
+  "\\blego\\b",
+  "\\bTODO\\b",
+  "\\bTBD\\b"
+ ],
+ "limitations": {
+  "good parts rejected": "good parts",
+  "renders only": "renders",
+  "real photos": "real photos",
+  "assumed costs": "assum",
+  "pooled guarantee": "pooled",
+  "capacity exceeded": "capacity",
+  "small real test set": "50 good",
+  "non-commercial data": "non-commercial"
+ },
+ "link_exceptions": {
+  "linkedin.com": "answers 999 to automated requests; checked by hand"
+ },
+ "release": {
+  "tag": "v1.0.0",
+  "homepage": "https://krishna6116.github.io/Visual-Defect-Inspection/",
+  "description": "Visual anomaly detection trained on good parts only: PatchCore reproduced, tested across viewing angles and on real photos, with conformal accept/review/reject decisions. Runs in the browser.",
+  "topics": [
+   "anomaly-detection",
+   "computer-vision",
+   "conformal-prediction",
+   "defect-detection",
+   "github-pages",
+   "industrial-inspection",
+   "machine-learning",
+   "onnx",
+   "onnxruntime-web",
+   "patchcore",
+   "pytorch",
+   "quality-control",
+   "reproducible-research"
+  ]
+ },
+ "video": "About 90 seconds, recorded from the live page by Playwright with on-screen captions; attached to the release, not committed.",
+ "author": {
+  "forbidden_in_repo": [
+   "email address",
+   "phone number"
+  ]
+ }
+}
