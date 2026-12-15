@@ -5,5 +5,5 @@ Automated checks: `python -m scripts.verify_phase9 --release` after the tag. The
 - [x] Author read the README and the case study, and agrees with every sentence.
 - [x] Author watched the demo video.
 - [x] Author did the phone check in [PHASE8_CHECKLIST.md](PHASE8_CHECKLIST.md).
-- [ ] Social preview image uploaded (repository Settings, Social preview): `docs/figures/phase9/social_preview.png`.
+- [x] Social preview image uploaded (repository Settings, Social preview): `docs/figures/phase9/social_preview.png`.
 - [x] LinkedIn link in the README opens the right profile.
