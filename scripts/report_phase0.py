@@ -22,7 +22,9 @@ ROLE = {"mvtec_ad": "Pipeline check (Phase 2): reproduce PatchCore's published s
 NAME = {"mvtec_ad": "MVTec AD", "mad_sim": "MAD-Sim", "mad_real": "MAD-Real"}
 SOURCE = {
     "mvtec_ad": ("https://www.mvtec.com/company/research/datasets/mvtec-ad",
-                 "Downloads page lists one full archive (\"about 4.9 GB\") and 15 per-category archives on mydrive.ch."),
+                 "Downloads page lists one full archive (\"about 4.9 GB\") and 15 per-category archives. "
+                 "MVTec moved the files from mydrive.ch to mvtec-datasets.com; the script was updated on 2026-12-15 (same file name and "
+                 "size; the checksum is checked after every download)."),
     "mad_sim": ("https://github.com/EricLee0224/PAD",
                 "Google Drive file 1XlW5v_PCXMH49RSKICkskKjd2A5YDMQq, listed as \"MAD-Sim Dataset with 20 classes (970MB)\"."),
     "mad_real": ("https://github.com/EricLee0224/PAD",

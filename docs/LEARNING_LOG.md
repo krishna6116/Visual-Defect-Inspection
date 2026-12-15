@@ -305,3 +305,10 @@ What we did and why:
 | Second look at the Phase 8 check | Its claim was about to be published | The added toys had been checked on good parts only | One defective image per toy was added: 22 images now agree |
 | Recorded demo | Many readers will not wait for a 167 MB download | The recording shows a good part rejected by mistake | The mistake opens the best interview question |
 | README commands in CI | "Run locally" sections are rarely run | CI now types exactly what the README says | A broken instruction fails the build |
+
+## 2026-12-15 - After the release: a moved download link
+
+- **What happened.** Eighteen days after the first download, the MVTec AD link returned "not found". MVTec had moved its files to a new site.
+- **What changed.** The script uses the new link from MVTec's official page. The file name and size are the same; the checksum is checked at the next full download. If a link breaks again, the script names the official page and where to save the file.
+- **Local data deleted.** The datasets and saved calculations (83 GB) were removed from the laptop. The demo's model files are on Hugging Face, and the checksums stay in the repository.
+- **Lesson:** a link is not a backup. A pinned checksum is what lets anyone prove they found the same file elsewhere.

@@ -115,6 +115,13 @@ def download(key: str, spec: dict, dest: Path) -> None:
     part.replace(dest)
 
 
+def by_hand(spec: dict, arc: Path, error: Exception) -> str:
+    """What to do when a link has moved; the checksum still proves that the right file was found."""
+    return (f"FAIL {spec['archive']} could not be downloaded: {error}\n"
+            f"     If the link has moved, get {spec['archive']} from the official page {spec['page']},\n"
+            f"     save it as {arc.as_posix()} and run this command again: its checksum is checked as usual.")
+
+
 def listing(archive: Path) -> list[str]:
     """Member file names, read from the archive index only (no file contents are opened)."""
     if archive.name.endswith(".zip"):
@@ -162,7 +169,12 @@ def main(argv=None) -> int:
             print(f"OK   {spec['archive']} already present")
         else:
             print(f"Downloading {spec['name']} -> {arc}", flush=True)
-            download(key, spec, arc)
+            try:
+                download(key, spec, arc)
+            except (OSError, RuntimeError) as e:  # dead or moved link, quota page, broken connection
+                print(by_hand(spec, arc, e))
+                bad.append(spec["archive"])
+                continue
         got = sha256_file(arc)
         if want is None and args.record:
             pinned[spec["archive"]] = want = got

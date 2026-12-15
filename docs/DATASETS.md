@@ -17,7 +17,7 @@ SHA-256 of every archive and of each unpacked folder is pinned in `data/checksum
 ## MVTec AD
 
 - **Role:** Pipeline check (Phase 2): reproduce PatchCore's published score.
-- **Source:** https://www.mvtec.com/company/research/datasets/mvtec-ad. Downloads page lists one full archive ("about 4.9 GB") and 15 per-category archives on mydrive.ch.
+- **Source:** https://www.mvtec.com/company/research/datasets/mvtec-ad. Downloads page lists one full archive ("about 4.9 GB") and 15 per-category archives. MVTec moved the files from mydrive.ch to mvtec-datasets.com; the script was updated on 2026-12-15 (same file name and size; the checksum is checked after every download).
 - **License:** CC BY-NC-SA 4.0, as stated on the source page.
 - **Cite:** Bergmann, Fauser, Sattlegger, Steger. *MVTec AD - A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection.* CVPR 2019. Extended version: IJCV 2021, doi:10.1007/s11263-020-01400-4.
 - **Archive SHA-256:** `cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d`

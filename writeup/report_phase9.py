@@ -248,7 +248,7 @@ def readme(v) -> str:
           "python -m scripts.build_web --check", "python -m scripts.report_phase8 --check",
           "python -m writeup.report_phase9 --check", "```", "",
           "To rebuild from the datasets (about 8 GB; non-commercial licenses, see [docs/DATASETS.md](docs/DATASETS.md)):", "",
-          "```bash", "python -m scripts.download_data  # checks every archive against data/checksums.sha256",
+          "```bash", "python -m scripts.download_data  # checks every archive against data/checksums.sha256; if a link moves, it names the official page",
           "python -m scripts.verify_phase0  # independent recount and re-hash", "```", "",
           "## Repository", "",
           "| Folder | What is in it |", "|---|---|",

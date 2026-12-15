@@ -23,25 +23,28 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 SPLITS = ("train", "test", "ground_truth")
 JUNK = ("__MACOSX", ".DS_Store", "Thumbs.db")
 
-# Sources checked on 2026-11-27 (see docs/DATASETS.md).
+# Sources checked on 2026-11-27 (see docs/DATASETS.md). MVTec moved its files from mydrive.ch to mvtec-datasets.com; link updated
+# 2026-12-15 (same file name and size). "page" is the official page to look at if a link breaks.
 DATASETS = {
     "mvtec_ad": {
         "name": "MVTec AD",
         "archive": "mvtec_anomaly_detection.tar.xz",
-        "url": "https://www.mydrive.ch/shares/163178/c8212c2166a9e4dfe22dd1bed476a345/download/"
-               "420938113-1629960298/mvtec_anomaly_detection.tar.xz",
+        "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz",
+        "page": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad/downloads",
         "unpack": True,
     },
     "mad_sim": {
         "name": "MAD-Sim",
         "archive": "MAD-Sim.zip",
         "gdrive_id": "1XlW5v_PCXMH49RSKICkskKjd2A5YDMQq",
+        "page": "https://github.com/EricLee0224/PAD",
         "unpack": True,
     },
     "mad_real": {
         "name": "MAD-Real",
         "archive": "MAD-Real.zip",
         "gdrive_id": "146sKbkUUFW7xJTG2LGm_OgXjMX3fDNxN",
+        "page": "https://github.com/EricLee0224/PAD",
         "unpack": False,  # final test set: opened once, in Phase 6
     },
 }

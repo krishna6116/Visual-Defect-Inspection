@@ -80,3 +80,22 @@ def test_checksums_roundtrip(tmp_path, monkeypatch):
     entries = {"b.zip": "1" * 64, "a/": "2" * 64}
     dl.write_checksums(entries)
     assert dl.read_checksums() == entries
+
+
+def test_dead_link_names_the_official_page_and_keeps_counts(tmp_path, monkeypatch, capsys):
+    counts = tmp_path / "counts.json"
+    counts.write_text('{"mvtec_ad": {"kept": 1}}')
+    monkeypatch.setattr(D, "ARCHIVE_DIR", str(tmp_path / "archives"))
+    monkeypatch.setattr(D, "COUNTS", str(counts))
+
+    def dead(url):
+        raise OSError("HTTP Error 404: Not Found")
+    monkeypatch.setattr(dl, "_open", dead)
+    assert dl.main(["--only", "mvtec_ad"]) == 1
+    out = capsys.readouterr().out
+    assert D.DATASETS["mvtec_ad"]["page"] in out and "mvtec_anomaly_detection.tar.xz" in out
+    assert '"kept": 1' in counts.read_text()
+
+
+def test_every_dataset_names_an_official_page():
+    assert all(s["page"].startswith("https://") for s in D.DATASETS.values())
