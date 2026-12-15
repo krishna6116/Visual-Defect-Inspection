@@ -1,8 +1,8 @@
 {
  "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
  "browser": "Chromium 160.0.8195.19 (Playwright, headless)",
- "run_started": "2026-12-13 17:42:29",
- "run_finished": "2026-12-13 17:45:56",
+ "run_started": "2026-12-15 12:20:27",
+ "run_finished": "2026-12-15 12:24:16",
  "tolerance": 0.001,
  "fixed": [
   {
@@ -14,7 +14,7 @@
    "python_decision": "reject",
    "patch_max_diff": 4.887580871582031e-05,
    "heatmap_max_diff": 2.0094990052066386e-05,
-   "page_ms": 1202.4000000059605
+   "page_ms": 1223.5999999940395
   },
   {
    "file": "samples/08Sabertooth/good_8.png",
@@ -25,7 +25,7 @@
    "python_decision": "reject",
    "patch_max_diff": 2.9824674129486084e-05,
    "heatmap_max_diff": 2.5072118659069664e-05,
-   "page_ms": 1073.199999988079
+   "page_ms": 1174.5999999940395
   },
   {
    "file": "samples/06Bird/good_8.png",
@@ -36,7 +36,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.3560056686401367e-05,
    "heatmap_max_diff": 1.0395529675688575e-05,
-   "page_ms": 1090.3999999910593
+   "page_ms": 1144.7999999821186
   },
   {
    "file": "samples/06Bird/Stains_28.png",
@@ -47,7 +47,7 @@
    "python_decision": "reject",
    "patch_max_diff": 1.7762184143066406e-05,
    "heatmap_max_diff": 9.078028343711964e-06,
-   "page_ms": 1068.8999999910593
+   "page_ms": 1126.8999999761581
   },
   {
    "file": "samples/03Mallard/Burrs_22.png",
@@ -58,7 +58,7 @@
    "python_decision": "reject",
    "patch_max_diff": 3.793835639953613e-05,
    "heatmap_max_diff": 1.6851585173505157e-05,
-   "page_ms": 1105.5
+   "page_ms": 1150.0999999940395
   }
  ],
  "per_toy": [
@@ -72,6 +72,15 @@
    "heatmap_max_diff": 2.96947692954852e-05
   },
   {
+   "file": "samples/10Sheep/Missing_109.png",
+   "page_score": 2.3578288555145264,
+   "python_score": 2.3578290939331055,
+   "abs_diff": 2.384185791015625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 3.154088872966976e-05
+  },
+  {
    "file": "samples/17Scorpion/good_17.png",
    "page_score": 1.609309196472168,
    "python_score": 1.6093074083328247,
@@ -79,6 +88,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 2.025718065146176e-05
+  },
+  {
+   "file": "samples/17Scorpion/Burrs_48.png",
+   "page_score": 1.773074984550476,
+   "python_score": 1.773074984550476,
+   "abs_diff": 0.0,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.916684415681491e-05
   },
   {
    "file": "samples/11Pig/good_11.png",
@@ -90,6 +108,15 @@
    "heatmap_max_diff": 2.6470612607409905e-05
   },
   {
+   "file": "samples/11Pig/Burrs_55.png",
+   "page_score": 2.125004529953003,
+   "python_score": 2.1250054836273193,
+   "abs_diff": 9.5367431640625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 3.856166187732324e-05
+  },
+  {
    "file": "samples/02Unicorn/good_14.png",
    "page_score": 1.3491981029510498,
    "python_score": 1.3491981029510498,
@@ -97,6 +124,15 @@
    "page_decision": "review",
    "python_decision": "review",
    "heatmap_max_diff": 1.3179022326281764e-05
+  },
+  {
+   "file": "samples/02Unicorn/Burrs_39.png",
+   "page_score": 1.7872780561447144,
+   "python_score": 1.7872800827026367,
+   "abs_diff": 2.0265579223632812e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.8625815907946652e-05
   },
   {
    "file": "samples/05Whale/good_21.png",
@@ -108,6 +144,15 @@
    "heatmap_max_diff": 4.091251167415155e-05
   },
   {
+   "file": "samples/05Whale/Burrs_45.png",
+   "page_score": 1.846737265586853,
+   "python_score": 1.8467377424240112,
+   "abs_diff": 4.76837158203125e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 4.20730004409009e-05
+  },
+  {
    "file": "samples/04Turtle/good_13.png",
    "page_score": 1.6020275354385376,
    "python_score": 1.6020275354385376,
@@ -115,6 +160,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 4.401639414650105e-05
+  },
+  {
+   "file": "samples/04Turtle/Missing_92.png",
+   "page_score": 1.9512828588485718,
+   "python_score": 1.9512838125228882,
+   "abs_diff": 9.5367431640625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 5.472327091549101e-05
   },
   {
    "file": "samples/18Obesobeso/good_14.png",
@@ -126,6 +180,15 @@
    "heatmap_max_diff": 3.615912477150651e-05
   },
   {
+   "file": "samples/18Obesobeso/Burrs_63.png",
+   "page_score": 1.947386622428894,
+   "python_score": 1.9473861455917358,
+   "abs_diff": 4.76837158203125e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 3.357725682928692e-05
+  },
+  {
    "file": "samples/16Cat/good_13.png",
    "page_score": 1.596896767616272,
    "python_score": 1.5969074964523315,
@@ -133,6 +196,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 1.639873367001443e-05
+  },
+  {
+   "file": "samples/16Cat/Stains_36.png",
+   "page_score": 2.264984607696533,
+   "python_score": 2.264984369277954,
+   "abs_diff": 2.384185791015625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.4241877274168147e-05
   },
   {
    "file": "samples/19Bear/good_10.png",
@@ -144,6 +216,15 @@
    "heatmap_max_diff": 9.66399562640774e-06
   },
   {
+   "file": "samples/19Bear/Stains_46.png",
+   "page_score": 2.4382894039154053,
+   "python_score": 2.4382922649383545,
+   "abs_diff": 2.86102294921875e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.5304797558068906e-05
+  },
+  {
    "file": "samples/09Swan/good_24.png",
    "page_score": 1.6379663944244385,
    "python_score": 1.637961745262146,
@@ -151,6 +232,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 1.573351337058604e-05
+  },
+  {
+   "file": "samples/09Swan/Stains_26.png",
+   "page_score": 2.3975093364715576,
+   "python_score": 2.397510528564453,
+   "abs_diff": 1.1920928955078125e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.2818976878891117e-05
   },
   {
    "file": "samples/15Parrot/good_10.png",
@@ -162,6 +252,15 @@
    "heatmap_max_diff": 1.2930606095862274e-05
   },
   {
+   "file": "samples/15Parrot/Stains_23.png",
+   "page_score": 1.8692171573638916,
+   "python_score": 1.8692171573638916,
+   "abs_diff": 0.0,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.043892055209051e-05
+  },
+  {
    "file": "samples/13Pheonix/good_27.png",
    "page_score": 1.7568639516830444,
    "python_score": 1.7568714618682861,
@@ -169,6 +268,15 @@
    "page_decision": "accept",
    "python_decision": "accept",
    "heatmap_max_diff": 2.0758648951957337e-05
+  },
+  {
+   "file": "samples/13Pheonix/Burrs_60.png",
+   "page_score": 1.8855568170547485,
+   "python_score": 1.885558843612671,
+   "abs_diff": 2.0265579223632812e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.9284911648386203e-05
   },
   {
    "file": "samples/07Owl/good_20.png",
@@ -180,6 +288,15 @@
    "heatmap_max_diff": 2.115362796265008e-05
   },
   {
+   "file": "samples/07Owl/Missing_79.png",
+   "page_score": 1.8077751398086548,
+   "python_score": 1.8077783584594727,
+   "abs_diff": 3.2186508178710938e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.892450513028444e-05
+  },
+  {
    "file": "samples/20Puppy/good_17.png",
    "page_score": 1.639103651046753,
    "python_score": 1.6391059160232544,
@@ -187,6 +304,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 3.324429613843494e-05
+  },
+  {
+   "file": "samples/20Puppy/Burrs_48.png",
+   "page_score": 1.8223624229431152,
+   "python_score": 1.8223634958267212,
+   "abs_diff": 1.0728836059570312e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.1045720008873161e-05
   },
   {
    "file": "samples/12Zalika/good_12.png",
@@ -198,6 +324,15 @@
    "heatmap_max_diff": 9.76560219978495e-06
   },
   {
+   "file": "samples/12Zalika/Stains_43.png",
+   "page_score": 3.176848888397217,
+   "python_score": 3.176849126815796,
+   "abs_diff": 2.384185791015625e-07,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 2.317827797987393e-05
+  },
+  {
    "file": "samples/14Elephant/good_26.png",
    "page_score": 2.1311850547790527,
    "python_score": 2.131186008453369,
@@ -207,6 +342,15 @@
    "heatmap_max_diff": 1.3098464678673594e-05
   },
   {
+   "file": "samples/14Elephant/Stains_40.png",
+   "page_score": 2.676163673400879,
+   "python_score": 2.67616605758667,
+   "abs_diff": 2.384185791015625e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.6119165233363653e-05
+  },
+  {
    "file": "samples/01Gorilla/good_12.png",
    "page_score": 2.0261924266815186,
    "python_score": 2.026188611984253,
@@ -214,6 +358,15 @@
    "page_decision": "reject",
    "python_decision": "reject",
    "heatmap_max_diff": 1.1967825337522164e-05
+  },
+  {
+   "file": "samples/01Gorilla/Burrs_45.png",
+   "page_score": 2.3262858390808105,
+   "python_score": 2.326284170150757,
+   "abs_diff": 1.6689300537109375e-06,
+   "page_decision": "reject",
+   "python_decision": "reject",
+   "heatmap_max_diff": 1.6353388403000935e-05
   }
  ],
  "uploads": [
@@ -350,44 +503,45 @@
   "hero_chip_z": true
  },
  "desktop": {
-  "page_ready_s": 0.5218842000031145,
+  "page_ready_s": 0.39147390000289306,
   "load_s": {
-   "08Sabertooth": 11.158771300004446,
-   "06Bird": 4.396189599996433,
-   "03Mallard": 2.1746552999975393,
-   "10Sheep": 2.5740125000011176,
-   "17Scorpion": 2.9231397999974433,
-   "11Pig": 4.734079099987866,
-   "02Unicorn": 2.3194333000137703,
-   "05Whale": 3.04410289999214,
-   "04Turtle": 3.647085299991886,
-   "18Obesobeso": 2.2728409999981523,
-   "16Cat": 4.4984988999931375,
-   "19Bear": 4.589377800002694,
-   "09Swan": 2.9012874999898486,
-   "15Parrot": 2.2299863000080222,
-   "13Pheonix": 3.1244697000074666,
-   "07Owl": 2.312170499993954,
-   "20Puppy": 2.7776528999966104,
-   "12Zalika": 3.3737433000060264,
-   "14Elephant": 3.5233843000023626,
-   "01Gorilla": 4.3225664000055986
+   "08Sabertooth": 6.308168799994746,
+   "06Bird": 2.2430594000034034,
+   "03Mallard": 2.3162147999973968,
+   "10Sheep": 2.286335999990115,
+   "17Scorpion": 2.19616419999511,
+   "11Pig": 2.027391699986765,
+   "02Unicorn": 4.981135699985316,
+   "05Whale": 12.66247830001521,
+   "04Turtle": 7.018034599983366,
+   "18Obesobeso": 2.5924748000106774,
+   "16Cat": 2.8245450999820605,
+   "19Bear": 2.767751600011252,
+   "09Swan": 2.482002900011139,
+   "15Parrot": 2.24396330001764,
+   "13Pheonix": 3.9446291999774985,
+   "07Owl": 4.842520400008652,
+   "20Puppy": 2.7178444000019226,
+   "12Zalika": 3.082480199984275,
+   "14Elephant": 2.3296780999808107,
+   "01Gorilla": 2.2384411000239197
   },
+  "download_retries": [],
   "console_errors": []
  },
  "mobile": {
   "viewport": "390 x 844, scale 2, touch",
-  "load_s": 7.899715699997614,
+  "load_s": 5.783066800009692,
   "file": "samples/08Sabertooth/Missing_92.png",
   "score": 1.730159044265747,
   "decision": "reject",
-  "ms": 1291.3999999910593,
+  "ms": 1210.2000000178814,
   "horizontal_scroll": false
  },
  "throttled": {
   "network": "20 Mbit/s down, 5 Mbit/s up, 40 ms latency",
-  "page_ready_s": 0.4960938000003807,
-  "first_model_load_s": 70.57031650000135,
+  "page_ready_s": 0.44013589998940006,
+  "first_model_load_s": 70.49899190000724,
   "score": 1.730159044265747,
   "decision": "reject",
   "attempts": [

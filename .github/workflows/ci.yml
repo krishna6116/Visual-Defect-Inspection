@@ -43,3 +43,19 @@ jobs:
         run: python -m scripts.verify_phase8 --no-data
       - name: Phase 8 report is up to date
         run: python -m scripts.report_phase8 --check
+      - name: Phase 9 write-up is generated from the results files
+        run: python -m writeup.report_phase9 --check
+      - name: Phase 9 verification (every published number recomputed, overclaims, links, honesty, planted errors)
+        run: python -m scripts.verify_phase9
+
+  # The README's "Run locally" commands, exactly as written there, on a fresh runner
+  readme-commands:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: python scripts/readme_commands.py > run.sh && cat run.sh && bash -eo pipefail run.sh

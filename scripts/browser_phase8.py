@@ -117,12 +117,18 @@ def main() -> None:
                 r = run_upload(page, u["path"])
                 uploads.append({"file": u["file"], "toy": toy, "score": r["score"], "decision": r["decision"], "ms": r["ms"]})
         page.screenshot(path=str(shots / "desktop_full.png"), full_page=True)
-        per_toy = []  # post hoc: one image of each of the 17 toys added after the first live check
+        retries = []
+        per_toy = []  # post hoc: two images of each of the 17 toys added after the first live check
         for f in plan.get("per_toy", []):
             toy = f.split("/")[1]
-            loads[toy] = load_toy(page, toy)
+            if toy not in loads:
+                try:
+                    loads[toy] = load_toy(page, toy)
+                except RuntimeError as e:  # one retry per toy if a download breaks off, as a visitor would press again (recorded)
+                    retries.append(f"{toy}: {e}")
+                    loads[toy] = load_toy(page, toy)
             per_toy.append({"file": f, **run_sample(page, f)})
-        out["desktop"].update({"load_s": loads, "console_errors": errors})
+        out["desktop"].update({"load_s": loads, "download_retries": retries, "console_errors": errors})
         out["fixed"], out["uploads"], out["per_toy"] = fixed, uploads, per_toy
         ctx.close()
 

@@ -1,0 +1,20 @@
+{
+ "run": "2026-12-15 12:28",
+ "links": {
+  "checked": 6,
+  "bad": [],
+  "exceptions": [
+   "https://www.linkedin.com/in/krishnakumar-balasundaram-3a92b6422"
+  ]
+ },
+ "demo": {
+  "url": "https://krishna6116.github.io/Visual-Defect-Inspection/",
+  "file": "samples/08Sabertooth/Missing_92.png",
+  "page_score": 1.730159044265747,
+  "python_score": 1.7301605939865112,
+  "page_decision": "reject",
+  "python_decision": "reject",
+  "console_errors": [],
+  "serves_committed_results": true
+ }
+}

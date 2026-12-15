@@ -280,3 +280,28 @@ What we did and why:
 | Good-parts note | Good samples showed Reject | Phase 5 accepts only 5.6% of good parts | Honest demo; Phase 9 explains the trade-off |
 | Phone and throttled runs | Most visitors use phones | 9-13 s Wi-Fi, 71 s at 20 Mbit/s | Size stated up front |
 
+## 2026-12-15 - Phase 9: the write-up
+
+**Concept: a write-up is a result too.** It can be wrong, out of date or too generous. So it got the same treatment as a model: ten pass marks committed first (`prereg/phase9_scorecard.json`), one source for every number (`writeup/facts.py`), and a check that calculates the numbers again by another route (`scripts/verify_phase9.py`).
+
+What we did and why:
+
+- **Rewrote the promise.** The old README said "robust to angle" and "guaranteed maximum miss rate". The results do not support either, so the new first lines give the price (81.2% of good parts rejected) and the weak real-photo result next to the good news. The verifier now refuses those phrases.
+- **Generated documents.** README, case study, results table and release notes come from one renderer. Editing a number by hand fails CI.
+- **The second route paid off.** It got 82.3 where the report said 83.8 for the renders. Neither was a mistake: Phase 6 leaves out burrs, because no real photo shows them. But no document said so. Now they do.
+- **A gap in the Phase 8 check.** For the 17 toys added to the demo, the random picker chose the same position each time, and that was always a good part. No defective image of those toys had been compared. One per toy was added.
+- **Recorded the mistake on purpose.** The demo shows a good part rejected, because an honest demo starts a better conversation than a perfect one.
+- **Lesson:** a second route finds not only wrong numbers but also missing explanations.
+
+### Why we did these tasks
+
+| Task | Why we did it | What we learned | What it changes next |
+|---|---|---|---|
+| Scorecard before writing | It is easy to call a write-up finished because it looks finished | Ten checks, including a ban on overclaims | The old first line promised a "guaranteed" miss rate; it was rewritten |
+| `writeup/facts.py` | One place for every published number, with its source | 92 facts feed five documents | A changed result updates every document at once |
+| Generated README and case study | Hand-typed numbers go stale | The text can stay plain because the numbers are safe | Edit the renderer, never the README |
+| Independent verifier | The renderer could be wrong in the same way as the facts file | It recomputes scores from per-image results. It found that the render score of 83.8 leaves out burrs, which no document said | The rule is now stated where the number appears |
+| Planted errors | A check that never fails proves nothing | Six deliberate errors, each caught | The verifier can be trusted on real edits |
+| Second look at the Phase 8 check | Its claim was about to be published | The added toys had been checked on good parts only | One defective image per toy was added: 22 images now agree |
+| Recorded demo | Many readers will not wait for a 167 MB download | The recording shows a good part rejected by mistake | The mistake opens the best interview question |
+| README commands in CI | "Run locally" sections are rarely run | CI now types exactly what the README says | A broken instruction fails the build |

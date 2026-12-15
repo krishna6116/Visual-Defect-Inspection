@@ -49,7 +49,8 @@ def render() -> str:
          f"- **Ranking.** Pooled AUROC drops from {au(sim['pooled_image_auroc'])} on renders to {au(p['pooled_image_auroc'])} "
          f"on photos; the 95% interval ({au(ci[0])}-{au(ci[1])}) {'only just excludes' if ci[0] > 0.5 else 'includes'} chance (50). "
          f"Mean per-toy AUROC is {au(p['mean_per_toy_image_auroc'])} (5 good photos per toy, so descriptive only); "
-         f"mean per-toy pixel AUROC {au(p['mean_per_toy_pixel_auroc'])}, PRO {au(p['mean_per_toy_pro'])}.",
+         f"mean per-toy pixel AUROC {au(p['mean_per_toy_pixel_auroc'])}, PRO {au(p['mean_per_toy_pro'])}. "
+         "The render column uses the same toys and leaves out burrs, because no real photo shows them.",
          f"- **The guarantee.** {mr['misses']} of {mr['n']} defective photos were accepted, so the pre-registered binomial "
          f"test does not reject 'miss rate at most {pc(r['alpha'], 0)}' (p = {mr['one_sided_binomial_p_rate_gt_alpha']:.2f}): "
          f"**the guarantee holds, but only in a useless way.** Every real photo, good or defective, scores far above the "

@@ -57,7 +57,7 @@ def render() -> str:
     if ev.get("per_toy"):
         p = ev["per_toy"]
         L += ["## The 17 added toys (post hoc)", "",
-              "One sample per added toy (`default_rng(12)` over its five samples), page vs Python, same tolerance.", "",
+              "One good and one defective sample per added toy, page vs Python, same tolerance.", "",
               "| Image | Page score | Python score | Difference | Heatmap max difference | Decision (page / Python) |", "|---|---|---|---|---|---|"]
         L += [f"| {x['file'].split('/', 1)[1]} | {x['page_score']:.6f} | {x['python_score']:.6f} | {x['abs_diff']:.1e} | "
               f"{x['heatmap_max_diff']:.1e} | {x['page_decision']} / {x['python_decision']} |" for x in p]
@@ -106,7 +106,11 @@ def render() -> str:
           "* All 20 toys were added at the author's request (2026-12-13). The plan named three to keep the "
           "download small, but the page fetches only the toy a visitor picks, so the other 17 banks (already exported and hashed in "
           "Phase 7, unchanged) were put on Hugging Face. The three plan toys stay featured; the five fixed images of Q8 are still "
-          "drawn from them alone. A new check (Q12, one image per added toy) was added; uploads stay limited to the featured toys.",
+          "drawn from them alone. A new check (Q12) was added; uploads stay limited to the featured toys.",
+          "* Q12 first drew one sample per added toy. Phase 9 noticed (2026-12-15) that the draw used a fresh generator for every toy and so "
+          "always picked the same position, a good part. One defective sample per added toy was added and the live check re-run. "
+          f"Broken downloads that needed a second press of Load model in that run: {len(d.get('download_retries', []))}; an earlier attempt of the "
+          "check stopped on one, so the checker now presses once more and records it.",
           "* One GitHub Pages deployment (2026-12-13) served `app.js`, `style.css` and `results.json` as empty files although the "
           "commit was complete; the checker caught it. The deployment was re-run, and the Pages workflow now downloads the key "
           "files after every deployment and fails if any is empty or `results.json` does not parse.", ""]

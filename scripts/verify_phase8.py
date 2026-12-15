@@ -94,13 +94,18 @@ def all_toys(demo) -> list[str]:
 
 
 def per_toy_pick(files, demo) -> list[str]:
-    """Post hoc: one sample per added toy, default_rng(12) over that toy's five sorted samples."""
+    """Post hoc: two samples per added toy, one good and one defective.
+
+    First version: default_rng(12) over the toy's five sorted samples. A fresh generator per toy gives the same position every
+    time, and that position is always a good part, so a defective sample (default_rng([12, toy position])) was added in Phase 9."""
     out = []
-    for toy in dict.fromkeys(f.split("/")[1] for f in files):
+    for i, toy in enumerate(dict.fromkeys(f.split("/")[1] for f in files)):
         if toy in demo:
             continue
         own = sorted(f for f in files if f.split("/")[1] == toy)
         out.append(own[int(np.random.default_rng(12).choice(len(own)))])
+        bad = [f for f in own if "/good_" not in f]
+        out.append(bad[int(np.random.default_rng([12, i]).choice(len(bad)))])
     return out
 
 
@@ -221,9 +226,9 @@ def check_evidence(ev, fixed):
     check("Q10 every number the live page shows equals the results files", all(sh.values()), ", ".join(k for k, v in sh.items() if not v) or "headline, note, rule, sizes, toys")
     if "per_toy" in ev:
         p = ev["per_toy"]
-        check("Q12 (post hoc) one image of each of the 17 added toys: page vs Python within 1e-3, same decision, heatmap within 1e-3",
-              len(p) == 17 and all(x["abs_diff"] <= TOL and x["page_decision"] == x["python_decision"] and x["heatmap_max_diff"] <= TOL for x in p),
-              f"{len(p)} toys; worst score {max(x['abs_diff'] for x in p):.1e}, heatmap {max(x['heatmap_max_diff'] for x in p):.1e}; decisions "
+        check("Q12 (post hoc) one good and one defective image of each of the 17 added toys: page vs Python within 1e-3, same decision, heatmap within 1e-3",
+              len(p) == 34 and len({x["file"].split("/")[1] for x in p}) == 17 and sum("/good_" in x["file"] for x in p) == 17 and all(x["abs_diff"] <= TOL and x["page_decision"] == x["python_decision"] and x["heatmap_max_diff"] <= TOL for x in p),
+              f"{len(p)} images; worst score {max(x['abs_diff'] for x in p):.1e}, heatmap {max(x['heatmap_max_diff'] for x in p):.1e}; decisions "
               + ", ".join(f"{k} {sum(x['page_decision'] == k for x in p)}" for k in ("accept", "review", "reject")))
     m, t = ev["mobile"], ev["throttled"]
     shots = all(os.path.exists(os.path.join(SHOTS, s)) for s in ("desktop_full.png", "mobile_top.png", "mobile_result.png"))
