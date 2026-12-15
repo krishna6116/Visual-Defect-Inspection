@@ -91,7 +91,8 @@ def readme(v) -> str:
          f"{v.good_reject} of good parts were rejected, so with the assumed costs a person checking every part is cheaper.",
          f"- **Renders to real photos:** the score fell from {v.render} to {v.real}, and a simple drift check flagged the change "
          "before any defect label was needed.", "",
-         "The honest summary: the method is built correctly and the decision layer keeps its promise on missed defects, but the "
+         f"The honest summary: the method is built correctly and missed defects stayed close to the target ({v.miss} against "
+         f"{v.alpha}, a difference that could be chance), but the "
          "detector underneath is not yet good enough for a real line. The value of the project is knowing exactly where and why.", "",
          "## Project at a glance", "",
          "| | |", "|---|---|",
@@ -126,7 +127,8 @@ def readme(v) -> str:
          f"| Real photos, pooled image AUROC | {v.real} ({v.real_ci}) | {v.render} ({v.render_ci}) on renders of the same toys |",
          f"| Smaller INT8 model | changed {v.int8_changed} of decisions, not shipped | limit of {v.int8_limit} set before export |",
          f"| Browser against Python | same decision on {v.demo_same} of {v.demo_images} images | |", "",
-         "Every number on this page is generated from the results files and recomputed by independent code on every push. "
+         "Every number on this page is generated from the results files and checked on every push; the main scores and rates "
+         "are recomputed by independent code. "
          "Full results with their source files: [docs/RESULTS.md](docs/RESULTS.md).", "",
          "## The problem", "",
          "Factories have thousands of images of good parts and very few of defects, so a normal classifier has little to learn from. "

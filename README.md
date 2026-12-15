@@ -24,7 +24,7 @@ A visual inspector that learns from images of good parts only, marks what looks 
 - **A controlled miss rate, at a price:** 1.05% of defective test parts were accepted for a target of 1%, but 81.2% of good parts were rejected, so with the assumed costs a person checking every part is cheaper.
 - **Renders to real photos:** the score fell from 83.8 to 59.5, and a simple drift check flagged the change before any defect label was needed.
 
-The honest summary: the method is built correctly and the decision layer keeps its promise on missed defects, but the detector underneath is not yet good enough for a real line. The value of the project is knowing exactly where and why.
+The honest summary: the method is built correctly and missed defects stayed close to the target (1.05% against 1%, a difference that could be chance), but the detector underneath is not yet good enough for a real line. The value of the project is knowing exactly where and why.
 
 ## Project at a glance
 
@@ -53,7 +53,7 @@ The honest summary: the method is built correctly and the decision layer keeps i
 | Smaller INT8 model | changed 1.53% of decisions, not shipped | limit of 1% set before export |
 | Browser against Python | same decision on 39 of 39 images | |
 
-Every number on this page is generated from the results files and recomputed by independent code on every push. Full results with their source files: [docs/RESULTS.md](docs/RESULTS.md).
+Every number on this page is generated from the results files and checked on every push; the main scores and rates are recomputed by independent code. Full results with their source files: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## The problem
 
